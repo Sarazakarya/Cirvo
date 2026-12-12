@@ -17,7 +17,7 @@ export function proxy(req: NextRequest) {
   const isDevelopment = process.env.NODE_ENV === "development";
 
   const hasToken =
-    !!req.cookies.get(ENV.ACCESS_TOKEN_KEY)?.value || isDevelopment;
+    Boolean(req.cookies.get(ENV.ACCESS_TOKEN_KEY)?.value) || isDevelopment;
 
   const isGuestPage = guestPages.some(
     (page) => path === page || path.startsWith(`${page}/`),
@@ -25,12 +25,12 @@ export function proxy(req: NextRequest) {
 
   const isPublicPage = publicPages.includes(path);
 
-  // Authenticated user cannot access guest pages
-  if (hasToken && !isDevelopment && isGuestPage) {
+  // Authenticated users cannot access guest pages
+  if (hasToken && isGuestPage) {
     return NextResponse.redirect(new URL("/", req.url));
   }
 
-  // Protect dashboard pages
+  // Guests cannot access protected pages
   if (!hasToken && !isPublicPage && !isGuestPage) {
     return NextResponse.redirect(new URL("/sign-in", req.url));
   }
