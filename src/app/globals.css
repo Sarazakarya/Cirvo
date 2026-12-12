@@ -1,26 +1,425 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Typography */
+  --font-sans: var(--font-plus-jakarta);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-plus-jakarta);
+
+  /* Shadcn Colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Cirvo Brand Colors */
+  --color-brand: var(--color-brand);
+  --color-brand-600: var(--color-brand-600);
+  --color-brand-100: var(--color-brand-100);
+
+  /* Design System */
+  --color-bg: var(--color-bg);
+  --color-bg-card: var(--color-bg-card);
+  --color-bg-muted: var(--color-bg-muted);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-disabled: var(--color-text-disabled);
+
+  /* Status Colors */
+  --color-success: var(--color-success);
+  --color-success-bg: var(--color-success-bg);
+  --color-warning: var(--color-warning);
+  --color-warning-bg: var(--color-warning-bg);
+  --color-danger: var(--color-danger);
+  --color-danger-bg: var(--color-danger-bg);
+  --color-info: var(--color-info);
+  --color-info-bg: var(--color-info-bg);
+
+  /* Extra Colors */
+  --color-purple-bg: var(--color-purple-bg);
+  --color-pink-bg: var(--color-pink-bg);
+  --color-brand-yellow-soft: var(--color-brand-yellow-soft);
+  --color-brand-blue-soft: var(--color-brand-blue-soft);
+  --color-brand-green-soft: var(--color-brand-green-soft);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Base */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+
+  /* Shadcn */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  --primary: #6254e7;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f1f0ff;
+  --secondary-foreground: #383078;
+
+  --muted: #f5f6fa;
+  --muted-foreground: #777b91;
+
+  --accent: #f1f0ff;
+  --accent-foreground: #383078;
+
+  --destructive: #ef4444;
+  --border: #e5e7ef;
+  --input: #e5e7ef;
+  --ring: #6254e7;
+
+  /* Cirvo Brand */
+  --color-brand: #6254e7;
+  --color-brand-600: #5143d5;
+  --color-brand-100: #eeecff;
+
+  /* Backgrounds */
+  --color-bg: #f5f6fa;
+  --color-bg-card: #ffffff;
+  --color-bg-muted: #f1f2f8;
+  --color-bg-blue: #3b82f6;
+  --color-bg-card-role: #1d2050;
+
+  /* Text */
+  --color-text-primary: #171a35;
+  --color-text-secondary: #777b91;
+  --color-text-disabled: #a5a8b8;
+
+  /* Status */
+  --color-success: #16a36a;
+  --color-success-bg: #e8f8f0;
+
+  --color-warning: #e9a23b;
+  --color-warning-bg: #fff5e5;
+
+  --color-danger: #e5484d;
+  --color-danger-bg: #fff0f0;
+
+  --color-info: #3988e8;
+  --color-info-bg: #edf5ff;
+
+  /* Soft Colors */
+  --color-purple-bg: #f1edff;
+  --color-pink-bg: #fff0f6;
+  --color-brand-yellow-soft: #fff7df;
+  --color-brand-blue-soft: #edf5ff;
+  --color-brand-green-soft: #e8f8f0;
+
+  /* Charts */
+  --chart-1: #6254e7;
+  --chart-2: #3988e8;
+  --chart-3: #16a36a;
+  --chart-4: #e9a23b;
+  --chart-5: #e5484d;
+
+  --radius: 0.625rem;
+
+  /* Sidebar */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #171a35;
+  --sidebar-primary: #6254e7;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f0ff;
+  --sidebar-accent-foreground: #383078;
+  --sidebar-border: #e5e7ef;
+  --sidebar-ring: #6254e7;
+}
+
+.dark {
+  --background: #101225;
+  --foreground: #f8f8fc;
+
+  --card: #191c32;
+  --card-foreground: #f8f8fc;
+
+  --popover: #191c32;
+  --popover-foreground: #f8f8fc;
+
+  --primary: #887df5;
+  --primary-foreground: #ffffff;
+
+  --secondary: #292746;
+  --secondary-foreground: #e4e1ff;
+
+  --muted: #24263b;
+  --muted-foreground: #a5a8bd;
+
+  --accent: #292746;
+  --accent-foreground: #e4e1ff;
+
+  --destructive: #f87171;
+  --border: #30334a;
+  --input: #30334a;
+  --ring: #887df5;
+
+  /* Cirvo Brand */
+  --color-brand: #887df5;
+  --color-brand-600: #7568ed;
+  --color-brand-100: #302c55;
+
+  /* Backgrounds */
+  --color-bg: #101225;
+  --color-bg-card: #191c32;
+  --color-bg-muted: #24263b;
+
+  /* Text */
+  --color-text-primary: #f8f8fc;
+  --color-text-secondary: #a5a8bd;
+  --color-text-disabled: #666a80;
+
+  /* Status */
+  --color-success: #4ade80;
+  --color-success-bg: #173b30;
+
+  --color-warning: #fbbf24;
+  --color-warning-bg: #493719;
+
+  --color-danger: #f87171;
+  --color-danger-bg: #48252c;
+
+  --color-info: #60a5fa;
+  --color-info-bg: #1d3454;
+
+  /* Soft Colors */
+  --color-purple-bg: #302c55;
+  --color-pink-bg: #48283c;
+  --color-brand-yellow-soft: #493719;
+  --color-brand-blue-soft: #1d3454;
+  --color-brand-green-soft: #173b30;
+
+  /* Sidebar */
+  --sidebar: #191c32;
+  --sidebar-foreground: #f8f8fc;
+  --sidebar-primary: #887df5;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #292746;
+  --sidebar-accent-foreground: #e4e1ff;
+  --sidebar-border: #30334a;
+  --sidebar-ring: #887df5;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-plus-jakarta), sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Design System Utilities */
+
+@layer utilities {
+  /* Typography Sizes */
+  .ds-text-xs {
+    font-size: 0.75rem; /* 12px */
+    line-height: 1rem;
+  }
+
+  .ds-text-sm {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.25rem;
+  }
+
+  .ds-text-base {
+    font-size: 1rem; /* 16px */
+    line-height: 1.5rem;
+  }
+
+  .ds-text-md {
+    font-size: 1.125rem; /* 18px */
+    line-height: 1.75rem;
+  }
+
+  .ds-text-lg {
+    font-size: 1.25rem; /* 20px */
+    line-height: 1.75rem;
+  }
+  /* Backgrounds */
+  .ds-bg {
+    background-color: var(--color-bg);
+  }
+
+  .ds-bg-card {
+    background-color: var(--color-bg-card);
+  }
+
+  .ds-bg-muted {
+    background-color: var(--color-bg-muted);
+  }
+
+  .ds-bg-brand {
+    background-color: var(--color-brand);
+  }
+
+  .ds-bg-brand-600 {
+    background-color: var(--color-brand-600);
+  }
+
+  .ds-bg-brand-soft {
+    background-color: var(--color-brand-100);
+  }
+
+  .ds-bg-success-soft {
+    background-color: var(--color-success-bg);
+  }
+
+  .ds-bg-warning-soft {
+    background-color: var(--color-warning-bg);
+  }
+
+  .ds-bg-danger-soft {
+    background-color: var(--color-danger-bg);
+  }
+
+  .ds-bg-info-soft {
+    background-color: var(--color-info-bg);
+  }
+
+  .ds-bg-purple-soft {
+    background-color: var(--color-purple-bg);
+  }
+
+  .ds-bg-pink-soft {
+    background-color: var(--color-pink-bg);
+  }
+
+  .ds-bg-yellow-soft {
+    background-color: var(--color-brand-yellow-soft);
+  }
+
+  .ds-bg-blue-soft {
+    background-color: var(--color-brand-blue-soft);
+  }
+
+  .ds-bg-green-soft {
+    background-color: var(--color-brand-green-soft);
+  }
+  .ds-bg-blue {
+    background-color: var(--color-bg-blue);
+  }
+  .ds-bg-role-card {
+    background-color: var(--color-bg-card-role);
+  }
+
+  /* Text Colors */
+  .ds-text-primary {
+    color: var(--color-text-primary);
+  }
+  .ds-text-red {
+    color: #ef4444;
+  }
+
+  .ds-text-secondary {
+    color: var(--color-text-secondary);
+  }
+
+  .ds-text-disabled {
+    color: var(--color-text-disabled);
+  }
+
+  .ds-text-brand {
+    color: var(--color-brand);
+  }
+
+  .ds-text-white {
+    color: #ffffff;
+  }
+
+  .ds-text-success {
+    color: var(--color-success);
+  }
+
+  .ds-text-warning {
+    color: var(--color-warning);
+  }
+
+  .ds-text-danger {
+    color: var(--color-danger);
+  }
+
+  .ds-text-info {
+    color: var(--color-info);
+  }
+
+  .cirvo-toast {
+    border-radius: 12px !important;
+    box-shadow: 0 8px 25px rgba(79, 70, 229, 0.12) !important;
+  }
+
+  .cirvo-toast-title {
+    color: #334155 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+  }
+
+  .cirvo-toast .swal2-timer-progress-bar {
+    background: linear-gradient(to right, #8b5cf6, #3b82f6) !important;
+  }
+  .phone-field .react-international-phone-input-container {
+    display: flex;
+    gap: 8px;
+  }
+
+  .phone-field .react-international-phone-country-selector-button {
+    border-radius: 8px;
+  }
+
+  .phone-field .react-international-phone-input {
+    border-radius: 8px;
+    min-width: 0;
+    line: none !important;
+  }
 }

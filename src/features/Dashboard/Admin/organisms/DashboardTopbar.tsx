@@ -1,0 +1,54 @@
+import { DoorOpen } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import ButtonLink from "@/shared/components/atoms/ButtonLink";
+import { formatDate } from "../data/date";
+import TopbarUser from "../molecules/TopbarUser";
+import SearchBox from "../molecules/SearchBox";
+import ThemeToggle from "../molecules/ThemeToggle";
+import NotificationBell from "../molecules/NotificationBell";
+import { SessionUser } from "../data/session";
+import MobileSidebar from "./MobileSidebar";
+
+const DashboardTopbar = ({ user }: { user: SessionUser }) => {
+  const t = useTranslations("dashboard.shell");
+  const locale = useLocale();
+
+  const today = formatDate(new Date(), locale, {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  });
+
+  return (
+    <header className="bg-background/80 sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border px-4 backdrop-blur sm:px-6">
+      <MobileSidebar user={user} className="lg:hidden" />
+
+      <div className="min-w-0">
+        <h1 className="ds-text-primary truncate text-base font-bold">
+          {t("title")}
+        </h1>
+        <p className="ds-text-xs ds-text-secondary truncate">{today}</p>
+      </div>
+
+      <div className="ms-auto flex items-center gap-1.5 sm:gap-2">
+        <SearchBox className="hidden w-64 xl:block" />
+
+        <ButtonLink
+          href={`/${user.role}/virtual-office`}
+          variant="gradient"
+          size="lg"
+          className="rounded-lg px-3"
+        >
+          <DoorOpen className="size-4" />
+          <span className="hidden sm:inline">{t("enterOffice")}</span>
+        </ButtonLink>
+
+        <ThemeToggle />
+        <NotificationBell />
+        <TopbarUser user={user} />
+      </div>
+    </header>
+  );
+};
+
+export default DashboardTopbar;
