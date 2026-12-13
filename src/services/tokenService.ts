@@ -1,0 +1,25 @@
+import Cookies from "js-cookie";
+import { ENV } from "@/config/env";
+const TOKEN_KEY = ENV.ACCESS_TOKEN_KEY || "access_token";
+
+export const TokenService = {
+  setToken: (token: string, expiresDays = 1) => {
+    Cookies.set(TOKEN_KEY, token, {
+      expires: expiresDays,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+    });
+  },
+
+  getToken: () => {
+    return Cookies.get(TOKEN_KEY);
+  },
+
+  removeToken: () => {
+    Cookies.remove(TOKEN_KEY);
+  },
+
+  hasToken: () => {
+    return !!Cookies.get(TOKEN_KEY);
+  },
+};

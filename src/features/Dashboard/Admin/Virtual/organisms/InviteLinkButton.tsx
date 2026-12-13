@@ -1,0 +1,29 @@
+
+"use client";
+
+import { useState } from "react";
+import { UserPlus } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
+import AccessLinkDialog from "./AccessLinkDialog";
+
+const InviteLinkButton = () => {
+  const t = useTranslations("dashboard.virtualOffice");
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button type="button" size="lg" onClick={() => setOpen(true)}>
+        <UserPlus className="size-4" />
+        {t("invite")}
+      </Button>
+
+      <AccessLinkDialog
+        open={open}
+        onOpenChange={setOpen}
+      />
+    </>
+  );
+};
+
+export default InviteLinkButton;
