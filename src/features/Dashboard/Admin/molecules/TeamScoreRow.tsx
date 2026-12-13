@@ -2,8 +2,13 @@ import { cn } from "@/lib/utils/utils";
 
 interface Props {
   name: string;
+<<<<<<< HEAD
   value: number;
   suffix: string; 
+=======
+  value: number; // %
+  suffix: string; // "punctual"
+>>>>>>> e50aa6456d848db7cc9598b3b2c4bc371b004f83
   colorClass: string;
 }
 

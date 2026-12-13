@@ -5,6 +5,7 @@ interface Props {
   className?: string;
 }
 
+
 const Logo = ({ className }: Props) => (
   <Link href="/" className={cn("text-foreground flex items-center gap-2 font-semibold", className)}>
     <svg viewBox="0 0 200 200" className="size-6" aria-hidden="true">
