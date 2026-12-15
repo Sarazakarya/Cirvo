@@ -1,0 +1,63 @@
+"use client";
+import { useTranslations } from "next-intl";
+import { SessionUser } from "../data/session";
+import WorkspaceSwitcher from "../molecules/WorkspaceSwitcher";
+import SidebarNavItem from "../molecules/SidebarNavItem";
+import SidebarUser from "../molecules/SidebarUser";
+import DriveStatusCard from "../molecules/DriveStatusCard";
+import Logo from "../atoms/Logo";
+import { NAV_BY_ROLE } from "../config/navigation";
+
+interface Props {
+  user: SessionUser;
+  onNavigate?: () => void;
+}
+
+const SidebarContent = ({ user, onNavigate }: Props) => {
+  const t = useTranslations("dashboard");
+  const sections = NAV_BY_ROLE[user.role];
+
+  return (
+    <div className="flex h-full flex-col gap-4 p-4">
+      <Logo />
+
+      <WorkspaceSwitcher
+        name={user.workspace}
+        meta={t("shell.workspaceMeta", {
+          role: t(`shell.roles.${user.role}`),
+          timezone: user.timezone,
+        })}
+      />
+
+      <nav className="-mx-1 flex-1 space-y-4 overflow-y-auto px-1">
+        {sections.map((section, index) => (
+          <div key={section.key ?? index} className="space-y-1">
+            {section.key && (
+              <p className="ds-text-xs ds-text-secondary px-3 pb-1 font-medium">
+                {t(`nav.sections.${section.key}`)}
+              </p>
+            )}
+
+            {section.items.map((item) => (
+              <SidebarNavItem
+                key={item.key}
+                href={item.href}
+                icon={item.icon}
+                label={t(`nav.items.${item.key}`)}
+                exact={item.exact}
+                badge={item.badge}
+                badgeTone={item.badgeTone}
+                onNavigate={onNavigate}
+              />
+            ))}
+          </div>
+        ))}
+      </nav>
+
+      <DriveStatusCard workspace={user.workspace} />
+      <SidebarUser user={user} />
+    </div>
+  );
+};
+
+export default SidebarContent;

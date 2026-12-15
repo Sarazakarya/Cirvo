@@ -1,0 +1,1273 @@
+{
+  "nav": {
+    "home": "Home",
+    "features": "Features",
+    "about": "About",
+    "pricing": "Pricing",
+    "security": "Security",
+    "help": "Help",
+    "signIn": "Sign in",
+    "startFree": "Start free",
+    "openMenu": "Open menu"
+  },
+  "home": {
+    "hero": {
+      "title": "The office your team walks into, and the attendance that proves it.",
+      "description": "Cirvo is a virtual office where meetings and sessions happen in one shared space, and every join, late minute and connected hour is measured and reported.",
+      "primary": "Create your office",
+      "secondary": "See around the office",
+      "visual": {
+        "meetingTitle": "Design Review",
+        "meetingMeta": "Room 4 · 9 people in",
+        "recordingTitle": "Recording uploaded",
+        "recordingMeta": "Saved to Google Drive"
+      }
+    },
+    "partners": {
+      "title": "Trusted by academies, bootcamps and teams"
+    },
+    "steps": {
+      "title": "From schedule to report, without anyone filling a sheet",
+      "subtitle": "Attendance is calculated from what actually happens in the office, not from what was planned.",
+      "items": {
+        "schedule": {
+          "title": "Schedule",
+          "description": "Set a start time and choose who should be in the room."
+        },
+        "join": {
+          "title": "Join",
+          "description": "People walk into the office and Cirvo notes when they arrive and leave."
+        },
+        "measure": {
+          "title": "Measure",
+          "description": "Lateness, absences and connected hours are calculated for you."
+        },
+        "report": {
+          "title": "Report",
+          "description": "Get a clean attendance report as soon as the session ends."
+        }
+      }
+    },
+    "lateness": {
+      "title": "Lateness you can explain to anyone",
+      "description": "Counted lateness is the time after the scheduled start, minus the grace period your organization sets.",
+      "points": {
+        "statuses": "Six clear statuses: On time, Late, Absent, Partial, Excused, Pending review",
+        "reconnects": "Reconnects never double-count time across tabs or devices",
+        "audit": "Every correction needs a reason and lands in the audit log"
+      },
+      "card": {
+        "scheduled": "Scheduled start",
+        "scheduledValue": "6:00 PM",
+        "grace": "Grace (min)",
+        "graceValue": "10",
+        "firstJoin": "First join",
+        "firstJoinValue": "6:15 PM",
+        "late": "Late",
+        "countedMinutes": "counted minutes",
+        "formula": "Raw lateness 15 min − grace 10 min"
+      }
+    },
+    "recordings": {
+      "title": "Recordings land in your Google Drive by themselves",
+      "description": "Connect Drive once, pick a folder, and finished meetings upload in the background with retries.",
+      "points": {
+        "folders": "Organized as Organization / Year / Month / Team / Session",
+        "links": "Links stay private by default",
+        "retry": "Failed uploads alert an admin with a safe retry"
+      },
+      "files": {
+        "standup": {
+          "name": "Frontend standup · Dec 1",
+          "meta": "48 min · 612 MB"
+        },
+        "critique": {
+          "name": "Design critique · Dec 1",
+          "meta": "1h 12m · 1.1 GB"
+        },
+        "office": {
+          "name": "Backend office hours",
+          "meta": "Attempt 2 of 5"
+        }
+      },
+      "status": {
+        "uploaded": "Uploaded",
+        "uploading": "Uploading",
+        "retrying": "Retrying"
+      }
+    },
+    "links": {
+      "title": "Links that open the right door, and only that door",
+      "description": "Private links still require sign-in. Guest links come with expiry, a participant cap and host approval. A guest can never act as a student or mentor.",
+      "cta": "See access links",
+      "active": "Active",
+      "items": {
+        "workspace": {
+          "title": "Private workspace link",
+          "meta": "Still needs sign-in and membership"
+        },
+        "guest": {
+          "title": "Public guest link",
+          "meta": "Expires Dec 8 · max 20 guests · host approval"
+        },
+        "invitation": {
+          "title": "Member invitation",
+          "meta": "For a pending, approved member"
+        },
+        "passwordless": {
+          "title": "Passwordless link",
+          "meta": "Single use · bound to one person · 15 min"
+        }
+      }
+    },
+    "roles": {
+      "title": "Everyone sees what their role allows",
+      "description": "Permissions are checked on the server for every request — hiding a button is never the security.",
+      "items": {
+        "superAdmin": {
+          "title": "Super admin",
+          "description": "Runs the platform, plans and health. Customer content access is audited."
+        },
+        "orgAdmin": {
+          "title": "Organization admin",
+          "description": "Members, schedules, reports, Drive and links — for their own organization only."
+        },
+        "mentor": {
+          "title": "Mentor",
+          "description": "Own schedule, sessions and attendance. Records meetings when allowed."
+        },
+        "student": {
+          "title": "Student",
+          "description": "Joins permitted spaces, sees own schedule and attendance."
+        },
+        "guest": {
+          "title": "Guest",
+          "description": "Limited room, time and features through a guest link."
+        }
+      }
+    },
+    "pricing": {
+      "title": "Priced per seat, billed simply",
+      "subtitle": "Every plan includes the virtual office, attendance and audit log.",
+      "perSeat": "/ seat / month",
+      "popular": "Most teams",
+      "comparison": {
+        "title": "Compare plans in detail",
+        "subtitle": "Compare limits and included features. Prices shown are for monthly billing.",
+        "features": "Plan features",
+        "monthlyBilling": "Monthly billing",
+        "mostPopular": "Most popular",
+        "plans": {
+          "starter": {
+            "name": "Starter",
+            "price": "$0 / seat / month"
+          },
+          "academy": {
+            "name": "Academy",
+            "price": "$8 / seat / month"
+          },
+          "institution": {
+            "name": "Institution",
+            "price": "$14 / seat / month"
+          }
+        },
+        "groups": {
+          "workspace": "Workspace & members",
+          "reporting": "Reporting & recordings",
+          "access": "Access, governance & support"
+        },
+        "features": {
+          "members": "Members",
+          "workspaces": "Workspaces",
+          "rooms": "Rooms",
+          "virtualOffice": "Virtual office",
+          "attendance": "Attendance tracking",
+          "auditLog": "Audit log",
+          "attendanceReports": "Attendance reports",
+          "csvExport": "CSV export",
+          "driveRecordings": "Google Drive recordings",
+          "guestLinks": "Guest & passwordless links",
+          "retention": "Custom retention policies",
+          "analytics": "Advanced analytics",
+          "support": "Dedicated support"
+        },
+        "values": {
+          "members": {
+            "starter": "Up to 15",
+            "academy": "Unlimited",
+            "institution": "Unlimited"
+          },
+          "workspaces": {
+            "starter": "1",
+            "academy": "5",
+            "institution": "5"
+          },
+          "rooms": {
+            "starter": "4",
+            "academy": "Unlimited",
+            "institution": "Unlimited"
+          },
+          "virtualOffice": {
+            "starter": "Included",
+            "academy": "Included",
+            "institution": "Included"
+          },
+          "attendance": {
+            "starter": "Included",
+            "academy": "Included",
+            "institution": "Included"
+          },
+          "auditLog": {
+            "starter": "Included",
+            "academy": "Included",
+            "institution": "Included"
+          },
+          "attendanceReports": {
+            "starter": "Daily",
+            "academy": "Weekly & monthly",
+            "institution": "Weekly & monthly"
+          },
+          "csvExport": {
+            "starter": "Included",
+            "academy": "Not listed",
+            "institution": "Not listed"
+          },
+          "driveRecordings": {
+            "starter": "Not listed",
+            "academy": "Included",
+            "institution": "Included"
+          },
+          "guestLinks": {
+            "starter": "Not listed",
+            "academy": "Included",
+            "institution": "Included"
+          },
+          "retention": {
+            "starter": "Not listed",
+            "academy": "Not listed",
+            "institution": "Included"
+          },
+          "analytics": {
+            "starter": "Not listed",
+            "academy": "Not listed",
+            "institution": "Included"
+          },
+          "support": {
+            "starter": "Not listed",
+            "academy": "Not listed",
+            "institution": "Included"
+          }
+        },
+        "note": "Institution includes everything in Academy, plus additional features.",
+        "featuresTitle": "Plan features"
+      },
+      "plans": {
+        "starter": {
+          "name": "Starter",
+          "description": "For a single cohort getting started.",
+          "features": [
+            "Up to 15 members",
+            "1 workspace, 4 rooms",
+            "Daily attendance report",
+            "CSV export"
+          ],
+          "cta": "Start free"
+        },
+        "academy": {
+          "name": "Academy",
+          "description": "For mentors and students across several teams.",
+          "features": [
+            "Unlimited members",
+            "5 workspaces, unlimited rooms",
+            "Weekly & monthly reports",
+            "Google Drive recordings",
+            "Guest & passwordless links"
+          ],
+          "cta": "Start 14-day trial"
+        },
+        "institution": {
+          "name": "Institution",
+          "description": "For schools and companies with compliance needs.",
+          "features": [
+            "Everything in Academy",
+            "Custom retention policies",
+            "Advanced analytics",
+            "Dedicated support"
+          ],
+          "cta": "Talk to sales"
+        }
+      }
+    },
+    "faq": {
+      "title": "Questions teams ask before switching",
+      "items": {
+        "schedule": {
+          "question": "Does a schedule mark someone present?",
+          "answer": "No. Presence only comes from a verified join. A schedule alone never creates a present event."
+        },
+        "connected": {
+          "question": "Is connected time the same as working time?",
+          "answer": "No. Connected time counts the minutes someone was in the room. Working time follows the rules your organization sets for each session."
+        },
+        "signIn": {
+          "question": "How do people sign in?",
+          "answer": "Students and mentors sign in with their phone number and password. Guests enter through a link that expires."
+        },
+        "recordings": {
+          "question": "Can Organization A see Organization B?",
+          "answer": "No. Each organization has its own isolated workspace and data. Organizations cannot access another organization's data, meetings, or recordings. Access is controlled through secure permissions and authorization."
+        }
+      }
+    }
+  },
+  "testimonials": {
+    "title": "What teams that moved to Cirvo say",
+    "subtitle": "From small bootcamps to academies with hundreds of students.",
+    "items": {
+      "mona": {
+        "quote": "We stopped chasing attendance sheets. The report is ready before the session ends.",
+        "name": "Mona Adel",
+        "role": "Program lead, Masar Bootcamp"
+      },
+      "omar": {
+        "quote": "Students like walking into the office more than any meeting. We feel like one team again.",
+        "name": "Omar Haddad",
+        "role": "Frontend mentor, Masar Bootcamp"
+      },
+      "laila": {
+        "quote": "The grace period and audit log settle any attendance dispute in a minute.",
+        "name": "Laila Mansour",
+        "role": "Academy director, Qimma Tech"
+      }
+    }
+  },
+  "learnMore": {
+    "title": "Learn more about Cirvo",
+    "items": {
+      "features": {
+        "title": "All feature",
+        "description": "Virtual office, attendance, schedules, reports and recordings.",
+        "cta": "See feature"
+      },
+      "security": {
+        "title": "Security & Privacy",
+        "description": "Organization isolation, server-side permissions and an immutable audit log.",
+        "cta": "How we protect your data"
+      },
+      "helpCenter": {
+        "title": "Help center",
+        "description": "Step-by-step guides for admins, mentors and students.",
+        "cta": "Open the help center"
+      }
+    }
+  },
+  "cta": {
+    "title": "Open your office before tomorrow's first session",
+    "subtitle": "14 days free. No card. Bring your team in with a link.",
+    "primaryCta": "Start free",
+    "secondaryCta": "Compare plans"
+  },
+
+  "footer": {
+    "brandName": "cirvo",
+    "tagline": "A virtual office with attendance you can trust.",
+    "columns": {
+      "product": {
+        "title": "Product",
+        "links": {
+          "virtualOffice": "Virtual office",
+          "attendance": "Attendance",
+          "recordings": "Recordings",
+          "pricing": "Pricing"
+        }
+      },
+      "company": {
+        "title": "Company",
+        "links": {
+          "about": "About",
+          "careers": "Careers",
+          "contact": "Contact"
+        }
+      },
+      "trust": {
+        "title": "Trust",
+        "links": {
+          "security": "Security",
+          "privacy": "Privacy",
+          "terms": "Terms"
+        }
+      }
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "description": "Students and companies sign in with their phone number and password.",
+      "phone": "Phone number",
+      "phonePlaceholder": "1X XXX XXXX",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot password?",
+      "phoneRequired": "Phone number is required",
+      "phoneInvalid": "Please enter a valid phone number",
+      "passwordRequired": "Password is required",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "registerCompany": "Register your company",
+      "registrationNote": "Students can register through their company account. If your company has not been registered yet, contact your administrator.",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "brandTitle": "We stopped chasing attendance sheets. The report is ready before the session ends.",
+      "brandDescription": "Manage your team, attendance, and reports in one place.",
+      "or": "OR"
+    },
+    "register": {
+      "backToLogin": "Back to Sign in",
+      "title": "Register Your Company",
+      "description": "Send a request. Once an admin approves it, you can sign in and create accounts for your students.",
+      "companyName": "Company Name",
+      "companyNamePlaceholder": "Enter your company name",
+      "fullName": "Your Full Name",
+      "fullNamePlaceholder": "Enter your full name",
+      "email": "Email Address",
+      "emailPlaceholder": "Enter your email address",
+      "password": "Password",
+      "passwordPlaceholder": "Create a password",
+      "confirmPassword": "Confirm Password",
+      "confirmPasswordPlaceholder": "Re-enter your password",
+      "studentsNumber": "Number of Students",
+      "studentsNumberPlaceholder": "Enter number of students",
+      "agreeTo": "I agree to the",
+      "terms": "Terms & Conditions",
+      "and": "and",
+      "privacy": "Privacy Policy",
+      "submit": "Submit Request",
+      "submitting": "Submitting...",
+      "acceptTermsError": "You must accept the terms and conditions."
+    },
+    "forgotPassword": {
+      "title": "Forgot Password?",
+      "description": "Enter your phone number and we'll send you a verification code to reset your password.",
+      "phone": "Phone Number",
+      "phonePlaceholder": "Enter your phone number",
+      "submit": "Verify",
+      "submitting": "Verifying...",
+      "backToSignIn": "Back to Sign In",
+      "phoneRequired": "Phone number is required",
+      "phoneInvalid": "Please enter a valid phone number"
+    },
+    "resetPassword": {
+      "title": "Reset Password",
+      "description": "Enter the 4-digit code sent to your phone and create a new password.",
+      "code": "4-Digit Code",
+      "codeInvalid": "Please enter a valid 4-digit code",
+      "newPassword": "New Password",
+      "newPasswordPlaceholder": "Enter your new password",
+      "confirmPassword": "Confirm New Password",
+      "confirmPasswordPlaceholder": "Confirm your new password",
+      "passwordMinLength": "Password must be at least 8 characters",
+      "confirmPasswordRequired": "Please confirm your password",
+      "passwordMismatch": "Passwords do not match",
+      "submit": "Reset Password",
+      "submitting": "Resetting...",
+      "success": "Success!",
+      "passwordReset": "Password Reset",
+      "successDescription": "You can sign in with your new password.",
+      "backToSignIn": "Back to Sign In",
+      "alert": {
+        "successTitle": "Password Reset Successful"
+      }
+    }
+  },
+  "features": {
+    "hero": {
+      "badge": "Feature",
+      "title": "Everything your team needs to work together, in one place",
+      "subtitle": "A virtual office you move around in, attendance that counts itself, and recordings saved to Drive without anyone remembering."
+    },
+    "parts": {
+      "title": "Six parts that work together",
+      "subtitle": "Each part feeds the next, so attendance and reports come from what really happened."
+    },
+    "office": {
+      "title": "Virtual office",
+      "description": "Rooms, desks and a lounge. Walk up to someone and audio and video start on their own; private rooms stay locked.",
+      "lobby": "Lobby",
+      "public": "Public",
+      "mentorRoom": "Mentor Room A",
+      "private": "Private",
+      "lounge": "Lounge",
+      "proximity": "Proximity audio",
+      "focusRoom": "Focus room",
+      "quiet": "Quiet",
+      "mentor": "Yusuf, mentor",
+      "student": "Noor, student",
+      "online": "14 online now, 2 talking in the Lobby",
+      "demo": "Walk around the demo"
+    },
+    "attendance": {
+      "title": "Smart attendance",
+      "description": "Every event becomes one clear status.",
+      "events": {
+        "joined": {
+          "label": "Joined",
+          "time": "6:07 PM"
+        },
+        "heartbeat": {
+          "label": "Heartbeat confirmed",
+          "time": "7:00 PM"
+        },
+        "disconnected": {
+          "label": "Disconnected",
+          "time": "7:25 PM"
+        },
+        "reconnected": {
+          "label": "Reconnected, not double counted",
+          "time": "7:31 PM"
+        }
+      },
+      "status": "On time"
+    },
+    "reports": {
+      "title": "Reports",
+      "description": "Daily, weekly and monthly, exportable to CSV.",
+      "caption": "Punctuality, last 8 weeks",
+      "growth": "15%"
+    },
+    "schedules": {
+      "title": "Schedules",
+      "description": "Days, hours, time zone and grace period.",
+      "days": ["S", "S", "M", "T", "W", "T", "F"]
+    },
+    "drive": {
+      "title": "Recordings to Drive",
+      "description": "Uploads to your folder, with retries.",
+      "standup": "Frontend standup",
+      "critique": "Design critique",
+      "uploaded": "Uploaded",
+      "uploading": "Uploading"
+    },
+    "access": {
+      "title": "Access links",
+      "description": "The right door, and only that door.",
+      "private": {
+        "name": "Private",
+        "meta": "sign-in required"
+      },
+      "guest": {
+        "name": "Guest",
+        "meta": "expires Dec 8"
+      },
+      "passwordless": {
+        "name": "Passwordless",
+        "meta": "single use"
+      }
+    },
+    "details": {
+      "title": "The details that make a difference",
+      "subtitle": "Small things that make the numbers in your reports worth trusting.",
+      "usual": "The usual attendance sheet",
+      "withCirvo": "With Cirvo",
+      "items": {
+        "reconnects": {
+          "label": "Reconnects",
+          "usual": "Two tabs or a dropped connection get counted twice.",
+          "cirvo": "Counted once across tabs and devices, with disconnected time kept separate."
+        },
+        "window": {
+          "label": "Verification window",
+          "usual": "Marked absent at 6:01 PM, before anyone had a chance to join.",
+          "cirvo": "Absent only after the session and its verification window end."
+        },
+        "corrections": {
+          "label": "Corrections",
+          "usual": "Cells edited quietly, with no record of who or why.",
+          "cirvo": "Every change needs a reason and lands in the audit log with the actor and time."
+        },
+        "measured": {
+          "label": "What gets measured",
+          "usual": "One number labelled \"hours worked\".",
+          "cirvo": "Connected time, idle time and audio/video participation, each shown honestly on its own."
+        }
+      }
+    }
+  },
+  "about": {
+    "hero": {
+      "badge": "About Cirvo",
+      "title": "Built so remote teams feel like they share one place",
+      "subtitle": "We started when we saw bootcamps and academies losing hours every week on attendance sheets nobody trusted."
+    },
+    "stats": {
+      "orgs": {
+        "value": "120+",
+        "label": "organizations use Cirvo"
+      },
+      "people": {
+        "value": "9,000+",
+        "label": "students and mentors"
+      },
+      "hours": {
+        "value": "4.2M",
+        "label": "connected hours measured"
+      },
+      "uptime": {
+        "value": "99.9%",
+        "label": "uptime"
+      }
+    },
+    "story": {
+      "title": "Our story",
+      "p1": "In 2024 we ran an online bootcamp for 200 students. Every day we spent an hour matching meeting links against the attendance sheet, and the numbers still disagreed.",
+      "p2": "So we built Cirvo: a virtual office people like walking into, with attendance that comes out of it by clear rules anyone can explain.",
+      "imageAlt": "Illustration of the Cirvo virtual office"
+    },
+    "beliefs": {
+      "title": "What we believe",
+      "productLabel": "In the product",
+      "items": {
+        "honest": {
+          "title": "Honest numbers",
+          "subtitle": "Numbers you can explain",
+          "headline": "We call connected time connected time, not productivity.",
+          "description": "In every report, connected, idle and audio/video time sit in separate columns, each with its rule."
+        },
+        "privacy": {
+          "title": "Privacy first",
+          "subtitle": "Your data stays yours",
+          "headline": "Your recordings and reports stay inside your organization.",
+          "description": "Links are private by default, only people you allow can open a recording, and every access is logged."
+        },
+        "simplicity": {
+          "title": "Real simplicity",
+          "subtitle": "One button to start",
+          "headline": "One button to start, nothing to configure first.",
+          "description": "Create your office, invite people with one link, and the very first session is already measured."
+        }
+      },
+      "bars": {
+        "connected": "Connected",
+        "idle": "Idle",
+        "media": "Audio / Video"
+      }
+    },
+    "team": {
+      "title": "The team",
+      "presence": "{status}, {location}",
+      "status": {
+        "available": "Available",
+        "focusing": "Focusing",
+        "inCall": "In a call"
+      },
+      "locations": {
+        "studioA": "Studio A",
+        "focusRoom": "Focus room",
+        "lounge": "Lounge",
+        "lobby": "Lobby"
+      },
+      "members": {
+        "yasmin": {
+          "initials": "YF",
+          "name": "Yasmin Fouad",
+          "role": "Co-founder, CEO",
+          "bio": "Ran a 200-student bootcamp before building Cirvo."
+        },
+        "mohamed": {
+          "initials": "MR",
+          "name": "Mohamed Rashad",
+          "role": "Co-founder, CTO",
+          "bio": "Owns the attendance engine and its rules."
+        },
+        "heba": {
+          "initials": "HS",
+          "name": "Heba Samy",
+          "role": "Head of design",
+          "bio": "Draws every room in the virtual office."
+        },
+        "khaled": {
+          "initials": "KN",
+          "name": "Khaled Nabil",
+          "role": "Customer success",
+          "bio": "Onboards every new academy personally."
+        }
+      }
+    }
+  },
+  "security": {
+    "hero": {
+      "badge": "Security & privacy",
+      "title": "Your data stays yours",
+      "subtitle": "Built from day one on organization isolation, server-side permissions and an audit log nobody can edit."
+    },
+    "features": {
+      "isolation": {
+        "title": "Full organization isolation",
+        "description": "Every request checks the organization on the server. Guessing a record ID shows nothing."
+      },
+      "permissions": {
+        "title": "Server-side permissions",
+        "description": "Nothing is trusted just because it is not secure. Every action is checked by role."
+      },
+      "audit": {
+        "title": "Immutable audit log",
+        "description": "Changes to attendance, roles and links are logged with who, when and why."
+      },
+      "recordings": {
+        "title": "Recordings in your Drive",
+        "description": "Files go to your organization's folder. Private links by default."
+      },
+      "phone": {
+        "title": "Phone sign-in",
+        "description": "12-character passwords and one-time SMS reset codes that expire in 5 minutes."
+      },
+      "retention": {
+        "title": "Retention policies",
+        "description": "Choose how long data stays. It is deleted automatically and logged."
+      }
+    },
+    "protection": {
+      "title": "How we protect data",
+      "items": {
+        "encryption": "Encryption in transit (TLS 1.2+) and at rest",
+        "passwords": "Passwords stored with a strong hash, never as text",
+        "sessions": "Sessions revoked on every device when a password changes",
+        "oneSignIn": "One sign-in error for a wrong number or wrong password",
+        "attemptLimits": "Attempt limits per number and per device",
+        "accessLogs": "Any staff access to customer data is logged"
+      },
+      "report": {
+        "title": "Found a vulnerability?",
+        "description": "Send it to security@cirvo.app and we'll respond within 48 hours.",
+        "button": "Report an issue"
+      }
+    }
+  },
+  "help": {
+    "badge": "Security & privacy",
+    "title": "How can we help?",
+    "subtitle": "Search the guides or pick a topic below.",
+    "searchPlaceholder": "How do I change the grace period?",
+    "articlesCount": "{count} articles",
+    "topics": {
+      "gettingStarted": {
+        "title": "Getting started",
+        "description": "Create your organization and invite your team"
+      },
+      "virtualOffice": {
+        "title": "Virtual office",
+        "description": "Rooms, audio, video and screen sharing"
+      },
+      "attendance": {
+        "title": "Attendance & lateness",
+        "description": "Statuses, grace period and corrections"
+      },
+      "reports": {
+        "title": "Reports",
+        "description": "Reading reports and exporting"
+      },
+      "recordings": {
+        "title": "Recordings & Drive",
+        "description": "Connecting and fixing uploads"
+      },
+      "billing": {
+        "title": "Account & billing",
+        "description": "Plans, payment and seats"
+      }
+    },
+    "mostRead": {
+      "title": "Most read",
+      "items": {
+        "latenessCalc": "How is counted lateness calculated?",
+        "pendingReview": "Why does a student show \"Pending review\"?",
+        "connectDrive": "Connecting Google Drive and picking a folder",
+        "guestLink": "Creating a guest link for an outside speaker",
+        "forgotPassword": "A student forgot their password"
+      }
+    },
+    "supportCard": {
+      "title": "Still need help?",
+      "subtitle": "Support replies during business hours.",
+      "cta": "Contact support"
+    }
+  },
+  "contact": {
+    "badge": "Contact",
+    "title": "Want to try Cirvo with your team? Talk to us",
+    "subtitle": "We reply within one business day. Need a live demo? We will book a time with you.",
+    "form": {
+      "heading": "Send us a message",
+      "nameLabel": "Name",
+      "namePlaceholder": "Your full name",
+      "organizationLabel": "Organization",
+      "organizationPlaceholder": "Your academy or company",
+      "phoneLabel": "Phone number",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@organization.com",
+      "teamSizeLabel": "Team size",
+      "teamSizes": {
+        "1-15": "1-15 members",
+        "16-50": "16-50 members",
+        "51-200": "51-200 members",
+        "200+": "200+ members"
+      },
+      "messageLabel": "Your message",
+      "messagePlaceholder": "Tell us about your team and what you need...",
+      "submit": "Send message",
+      "submitting": "Sending...",
+      "successMessage": "Your message has been sent. We will get back to you within one business day.",
+      "validation": {
+        "nameRequired": "Please enter your name (at least 2 characters).",
+        "organizationRequired": "Please enter your organization name.",
+        "phoneInvalid": "Please enter a valid phone number.",
+        "emailRequired": "Email is required.",
+        "emailInvalid": "Please enter a valid email address.",
+        "teamSizeRequired": "Please select your team size.",
+        "messageMin": "Message must contain at least 10 characters."
+      }
+    },
+    "info": {
+      "email": {
+        "label": "Email"
+      },
+      "phone": {
+        "label": "Phone & WhatsApp"
+      },
+      "hours": {
+        "label": "Reply hours",
+        "value": "Sun – Thu, 9 AM – 6 PM"
+      },
+      "office": {
+        "label": "Office",
+        "value": "Cairo, Egypt"
+      }
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "sections": {
+        "attendance": "Attendance",
+        "workspace": "Workspace",
+        "organization": "Organization"
+      },
+      "items": {
+        "overview": "Overview",
+        "virtualOffice": "Virtual office",
+        "messages": "Messages",
+        "todayAttendance": "Today's attendance",
+        "schedules": "Schedules",
+        "reports": "Reports",
+        "members": "Members",
+        "students": "Students",
+        "rooms": "Rooms",
+        "recordings": "Recordings",
+        "accessLinks": "Access links",
+        "auditLog": "Audit log",
+        "billing": "Plan & Billing",
+        "preferences": "Preferences"
+      }
+    },
+    "shell": {
+      "title": "Dashboard",
+      "searchPlaceholder": "Search members, sessions...",
+      "enterOffice": "Enter office",
+      "notifications": "Notifications",
+      "toggleTheme": "Switch light / dark mode",
+      "openMenu": "Open menu",
+      "logout": "Log out",
+      "workspaceMeta": "{role} · {timezone}",
+      "roles": {
+        "admin": "Admin",
+        "mentor": "Mentor",
+        "student": "Student"
+      },
+      "driveConnected": "Google Drive connected",
+      "driveDescription": "Recordings upload automatically to Drive Recordings / {workspace}."
+    },
+    "overview": {
+      "greeting": {
+        "morning": "Good morning, {name}",
+        "afternoon": "Good afternoon, {name}",
+        "evening": "Good evening, {name}"
+      },
+      "subtitle": "{date} · {count} members expected today",
+      "teams": {
+        "all": "All teams",
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "uiux": "UI/UX"
+      },
+      "kpi": {
+        "presentNow": "Present now",
+        "ofExpected": "of {expected} expected",
+        "onTime": "On time",
+        "late": "Late",
+        "absent": "Absent",
+        "finalAfterWindow": "final after window",
+        "pending": "Pending review",
+        "needsDecision": "needs a decision"
+      },
+      "byDate": {
+        "title": "Attendance by date",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "pickDate": "Pick a date",
+        "late": "Late",
+        "absent": "Absent",
+        "mobile": "Mobile",
+        "none": "No one",
+        "note": "Sample phone numbers shown."
+      },
+      "punctuality": {
+        "title": "Punctuality, last {days} days",
+        "onTime": "On time",
+        "late": "Late",
+        "absent": "Absent"
+      },
+      "review": {
+        "title": "Needs your review",
+        "openAll": "Open all",
+        "chips": {
+          "pending": "Pending review",
+          "partial": "Partial",
+          "late": "Late",
+          "absent": "Absent"
+        },
+        "details": {
+          "laila": "Reconnected 4 times · 2h 30m confirmed",
+          "dina": "Left 1h 40m early",
+          "karim": "Joined 16 min late, asked for correction",
+          "salma": "No join yet · window ends 12:30 PM"
+        }
+      },
+      "live": {
+        "title": "Live in the office now",
+        "enterOffice": "Enter office",
+        "places": {
+          "studioA": "Studio A",
+          "mentorDesks": "Mentor desks",
+          "lounge": "Lounge",
+          "lobby": "Lobby"
+        },
+        "states": {
+          "conversation": "In a conversation",
+          "available": "Available"
+        }
+      },
+      "teamsCompared": {
+        "title": "Teams compared",
+        "period": "This week",
+        "punctual": "punctual",
+        "note": "Connected time shows time connected to the office, not productive work."
+      }
+    },
+    "people": {
+      "karim": {
+        "name": "Karim Saeed",
+        "initials": "KS"
+      },
+      "salma": {
+        "name": "Salma Reda",
+        "initials": "SR"
+      },
+      "laila": {
+        "name": "Laila Mansour",
+        "initials": "LM"
+      },
+      "dina": {
+        "name": "Dina Fouad",
+        "initials": "DF"
+      },
+      "omar": {
+        "name": "Omar Haddad",
+        "initials": "OH"
+      },
+      "sara": {
+        "name": "Sara Nabil",
+        "initials": "SN"
+      },
+      "youssef": {
+        "name": "Youssef Kamal",
+        "initials": "YK"
+      },
+      "nour": {
+        "name": "Nour Hassan",
+        "initials": "NH"
+      },
+      "hany": {
+        "name": "Hany Fathy",
+        "initials": "HF"
+      },
+      "farida": {
+        "name": "Farida Aly",
+        "initials": "FA"
+      }
+    }, "virtualOffice": {
+      "title": "Virtual office",
+      "subtitle": "{workspace} · walk close to someone to start talking",
+      "resetView": "Reset view",
+      "invite": "Invite",
+      "online": "Online · {count}",
+      "youAreIn": "You are in",
+      "rooms": {
+        "lobby": "Lobby",
+        "studioA": "Studio A",
+        "mentorDesks": "Mentor desks",
+        "lounge": "Lounge",
+        "phoneRoom": "Phone room"
+      },
+      "hint": "Move with WASD or click. Hold Shift, drag to rotate, scroll to zoom.",
+      "tiles": {
+        "you": "You",
+        "guest": "Tamer (guest)"
+      },
+      "controls": {
+        "leave": "Leave",
+        "microphone": "Microphone",
+        "camera": "Camera",
+        "raiseHand": "Raise hand",
+        "shareScreen": "Share screen",
+        "chat": "Chat"
+      },
+      "dialog": {
+        "title": "Create access link",
+        "description": "Guests never get a student or mentor identity.",
+        "type": "Type",
+        "typePlaceholder": "Type",
+        "types": {
+          "guest": "Guest link",
+          "member": "Member invitation",
+          "passwordless": "Passwordless link"
+        },
+        "room": "Room",
+        "roomPlaceholder": "Room",
+        "rooms": {
+          "lobby": "Lobby",
+          "studioA": "Studio A",
+          "mentorDesks": "Mentor desks",
+          "lounge": "Lounge"
+        },
+        "expires": "Expires",
+        "cap": "Participant cap",
+        "decrease": "Decrease",
+        "increase": "Increase",
+        "permissions": {
+          "hostApproval": "Host approval",
+          "microphone": "Microphone",
+          "camera": "Camera",
+          "screenShare": "Screen share",
+          "chat": "Chat"
+        },
+        "cancel": "Cancel",
+        "create": "Create link",
+        "creating": "Creating...",
+        "successTitle": "Link created",
+        "successDescription": "Share it with your guest. It stops working on the expiry date.",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "done": "Done",
+        "validation": {
+          "type": "Choose a link type",
+          "room": "Choose a room",
+          "expires": "Pick an expiry date",
+          "expiresPast": "The expiry date can't be in the past",
+          "cap": "Choose between 1 and 100 people"
+        }
+      }
+    },
+    "people": {
+      "omar": {
+        "name": "Omar Haddad",
+        "initials": "OH"
+      },
+      "laila": {
+        "name": "Laila Mansour",
+        "initials": "LM"
+      },
+      "karim": {
+        "name": "Karim Saeed",
+        "initials": "KS"
+      },
+      "nour": {
+        "name": "Nour Hassan",
+        "initials": "NH"
+      },
+      "ahmed": {
+        "name": "Ahmed Sarwat",
+        "initials": "AS"
+      },
+      "farida": {
+        "name": "Farida Aly",
+        "initials": "FA"
+      },
+      "hany": {
+        "name": "Hany Fathy",
+        "initials": "HF"
+      },
+      "dina": {
+        "name": "Dina Fouad",
+        "initials": "DF"
+      }
+    },    "messages": {
+      "title": "Messages",
+      "subtitle": "Channels and direct messages",
+      "conversations": "Conversations",
+      "channels": "Channels",
+      "directMessages": "Direct messages",
+      "channelNames": {
+        "general": "general",
+        "frontend": "frontend",
+        "mentors": "mentors"
+      },
+      "writeMessage": "Write a message",
+      "send": "Send",
+      "empty": "No messages yet. Say hello!",
+      "demo": {
+        "omarStandup": "Good evening everyone, Studio A is open for the standup.",
+        "saraWalking": "On my way, walking over now",
+        "lailaOfficeHours": "Backend office hours moved to the Lounge today.",
+        "meAfterSession": "Okay, I'll come to you after the session",
+        "omarNotes": "Standup notes are in the shared doc.",
+        "saraMentors": "Mentor desks are free after 6 PM.",
+        "lailaReview": "Can we move the review to 7 PM?",
+        "saraThanks": "Thanks for approving the guest link."
+      }
+    },
+   
+"people": {
+  "omar": {
+    "name": "Omar Haddad",
+    "initials": "OH"
+  },
+  "sara": {
+    "name": "Sara Nabil",
+    "initials": "SN"
+  },
+  "youssef": {
+    "name": "Youssef",
+    "initials": "YO"
+  },
+  "laila": {
+    "name": "Laila Mansour",
+    "initials": "LM"
+  },
+  "karim": {
+    "name": "Karim Saeed",
+    "initials": "KS"
+  },
+  "nour": {
+    "name": "Nour Hassan",
+    "initials": "NH"
+  },
+  "hany": {
+    "name": "Hany Fathy",
+    "initials": "HF"
+  },
+  "mariam": {
+    "name": "Mariam",
+    "initials": "MA"
+  },
+  "ahmedSamir": {
+    "name": "Ahmed Samir",
+    "initials": "AS"
+  },
+  "farida": {
+    "name": "Farida Aly",
+    "initials": "FA"
+  },
+  "ziad": {
+    "name": "Ziad",
+    "initials": "ZI"
+  },
+  "salma": {
+    "name": "Salma",
+    "initials": "SA"
+  },
+  "tamer": {
+    "name": "Tamer",
+    "initials": "TA"
+  },
+  "dina": {
+    "name": "Dina Fouad",
+    "initials": "DF"
+  }
+},
+"attendance": {
+  "title": "Today's attendance",
+  "subtitle": "Track your team's attendance, punctuality, and session activity.",
+  "statuses": {
+    "onTime": "On time",
+    "late": "Late",
+    "absent": "Absent",
+    "partial": "Partial",
+    "excused": "Excused",
+    "pending": "Pending"
+  },
+  "columns": {
+    "member": "Member",
+    "team": "Team",
+    "scheduled": "Scheduled",
+    "firstJoin": "First join",
+    "lateness": "Lateness",
+    "connected": "Connected",
+    "disconnects": "Disconnects",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "teams": {
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "uiux": "UI/UX"
+  },
+  "roles": {
+    "mentor": "Mentor",
+    "student": "Student"
+  },
+  "filters": {
+    "date": "Select date",
+    "allTeams": "All teams",
+    "allRoles": "All roles",
+    "allStatuses": "All statuses",
+    "status": "Filter by status",   
+     "team": "Filter by team",
+       "role": "Filter by role"
+  },
+  "duration": {
+    "hoursMinutes": "{hours}h {minutes}m"
+  },
+  "csv": {
+    "title": "CSV ready",
+    "description": "Copy it into a spreadsheet. Your role and timezone are respected.",
+    "close": "Close",
+    "copy": "Copy CSV",
+    "headers": {
+      "member": "Member",
+      "team": "Team",
+      "scheduled_start": "Scheduled start",
+      "first_join": "First join",
+      "counted_lateness_min": "Lateness (min)",
+      "connected_min": "Connected (min)",
+      "disconnects": "Disconnects",
+      "status": "Status",
+      "copied": "Copied"
+    }
+  },
+  "empty": "No attendance records found.",
+  "adjust": "Adjust",
+  "exportCsv": "Export CSV",
+  "csvReady": "CSV ready",
+  "csvDescription": "Copy it into a spreadsheet. Respects your role and timezone.",
+  "copyCsv": "Copy CSV",
+  "close": "Close"
+}
+
+  },
+  "common": {
+    "loginSuccess": "Login successful!",
+    "loginError": "Invalid phone number or password."
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "backToHome": "Back to Home"
+  }
+}
