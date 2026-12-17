@@ -1382,6 +1382,61 @@
         "close": "Cancel",
         "submit": "Save Schedule"
       }
+    },
+    "members": {
+      "title": "Members",
+      "description": "{count} members across all teams",
+      "inviteButton": "Invite members",
+      "searchPlaceholder": "Search members...",
+      "showing": "Showing {count} members",
+      "empty": "No members match your filters.",
+      "resendInvite": "Resend invite",
+      "columns": {
+        "member": "Member",
+        "team": "Team",
+        "role": "Role",
+        "availability": "Availability",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "filters": {
+        "team": "Filter by team",
+        "role": "Filter by role",
+        "status": "Filter by status",
+        "allTeams": "All teams",
+        "allRoles": "All roles",
+        "allStatuses": "All statuses"
+      },
+      "roles": {
+        "mentor": "Mentor",
+        "student": "Student"
+      },
+      "availability": {
+        "online": "Online",
+        "offline": "Offline",
+        "busy": "Busy",
+        "inMeeting": "In a meeting"
+      },
+      "status": {
+        "active": "Active",
+        "pending": "Pending",
+        "inactive": "Inactive"
+      },
+      "invite": {
+        "title": "Invite members",
+        "description": "They will receive an SMS invitation to join your workspace.",
+        "phoneLabel": "Phone numbers, one per line",
+        "phonePlaceholder": "+20 10 5555 0101\n+20 11 5555 0102",
+        "phoneHint": "You can enter multiple phone numbers, separated by new lines or commas.",
+        "team": "Team",
+        "role": "Role",
+        "student": "Student",
+        "mentor": "Mentor",
+        "cancel": "Cancel",
+        "send": "Send invitation",
+        "success": "{count} invitation(s) added successfully.",
+        "resent": "Invitation marked for resend."
+      }
     }
   },
   "common": {

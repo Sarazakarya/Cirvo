@@ -1467,6 +1467,61 @@
         "copyCsv": "نسخ CSV",
         "close": "إغلاق"
       }
+    },
+    "members": {
+      "title": "الأعضاء",
+      "description": "{count} عضوًا في جميع الفرق",
+      "inviteButton": "دعوة أعضاء",
+      "searchPlaceholder": "ابحث عن عضو...",
+      "showing": "عرض {count} عضو",
+      "empty": "لا يوجد أعضاء يطابقون عوامل التصفية.",
+      "resendInvite": "إعادة إرسال الدعوة",
+      "columns": {
+        "member": "العضو",
+        "team": "الفريق",
+        "role": "الدور",
+        "availability": "التواجد",
+        "status": "الحالة",
+        "actions": "الإجراءات"
+      },
+      "filters": {
+        "team": "تصفية حسب الفريق",
+        "role": "تصفية حسب الدور",
+        "status": "تصفية حسب الحالة",
+        "allTeams": "كل الفرق",
+        "allRoles": "كل الأدوار",
+        "allStatuses": "كل الحالات"
+      },
+      "roles": {
+        "mentor": "مشرف",
+        "student": "طالب"
+      },
+      "availability": {
+        "online": "متصل",
+        "offline": "غير متصل",
+        "busy": "مشغول",
+        "inMeeting": "في اجتماع"
+      },
+      "status": {
+        "active": "نشط",
+        "pending": "في انتظار القبول",
+        "inactive": "غير نشط"
+      },
+      "invite": {
+        "title": "دعوة أعضاء",
+        "description": "سيصل إليهم رابط دعوة عبر رسالة نصية للانضمام إلى مساحة العمل.",
+        "phoneLabel": "أرقام الهاتف، رقم في كل سطر",
+        "phonePlaceholder": "+20 10 5555 0101\n+20 11 5555 0102",
+        "phoneHint": "يمكنك إدخال أكثر من رقم، مع الفصل بينها بسطر جديد أو فاصلة.",
+        "team": "الفريق",
+        "role": "الدور",
+        "student": "طالب",
+        "mentor": "مشرف",
+        "cancel": "إلغاء",
+        "send": "إرسال الدعوة",
+        "success": "تمت إضافة {count} دعوة بنجاح.",
+        "resent": "تم تجهيز الدعوة لإعادة الإرسال."
+      }
     }
   },
   "common": {
