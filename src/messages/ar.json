@@ -1522,6 +1522,49 @@
         "success": "تمت إضافة {count} دعوة بنجاح.",
         "resent": "تم تجهيز الدعوة لإعادة الإرسال."
       }
+    },
+    "rooms": {
+      "title": "الغرف",
+      "subtitle": "مساحة عمل Masar HQ · يتم تطبيق صلاحيات الدخول من الخادم",
+      "newRoom": "غرفة جديدة",
+      "insideCount": "{count} بالداخل",
+      "goToRoom": "دخول الغرفة",
+      "accessRules": "قواعد الوصول",
+      "privacy": {
+        "public": "عامة",
+        "private": "خاصة",
+        "invite_only": "خاصة · بدعوة فقط",
+        "guests_allowed": "يُسمح بالضيوف"
+      },
+      "rulesModal": {
+        "subtitle": "من يمكنه الدخول وما الأدوات المسموح باستخدامها.",
+        "fields": {
+          "isPrivate": "غرفة خاصة",
+          "allowGuests": "السماح للضيوف",
+          "microphone": "الميكروفون",
+          "camera": "الكاميرا",
+          "screenShare": "مشاركة الشاشة",
+          "recordingAllowed": "السماح بالتسجيل"
+        },
+        "cancel": "إلغاء",
+        "save": "حفظ القواعد",
+        "saving": "جارٍ الحفظ..."
+      },
+      "newRoomModal": {
+        "title": "غرفة جديدة",
+        "subtitle": "يمكنك رسمها على الخريطة بعد الإنشاء.",
+        "nameLabel": "اسم الغرفة",
+        "namePlaceholder": "استوديو ب",
+        "privacyLabel": "الخصوصية",
+        "cancel": "إلغاء",
+        "create": "إنشاء الغرفة",
+        "creating": "جارٍ الإنشاء...",
+        "validation": {
+          "nameMin": "اسم الغرفة يجب ألا يقل عن حرفين.",
+          "nameMax": "اسم الغرفة يجب ألا يزيد عن 40 حرفًا.",
+          "privacyRequired": "يرجى اختيار مستوى الخصوصية."
+        }
+      }
     }
   },
   "common": {

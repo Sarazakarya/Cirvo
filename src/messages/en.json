@@ -1437,6 +1437,49 @@
         "success": "{count} invitation(s) added successfully.",
         "resent": "Invitation marked for resend."
       }
+    },
+    "rooms": {
+      "title": "Rooms",
+      "subtitle": "Masar HQ workspace · room access is enforced by the server",
+      "newRoom": "New room",
+      "insideCount": "{count} inside",
+      "goToRoom": "go to room",
+      "accessRules": "Access rules",
+      "privacy": {
+        "public": "Public",
+        "private": "Private",
+        "invite_only": "Private · Invite only",
+        "guests_allowed": "Guests allowed"
+      },
+      "rulesModal": {
+        "subtitle": "Who can enter and what they can use.",
+        "fields": {
+          "isPrivate": "Private room",
+          "allowGuests": "Allow guests",
+          "microphone": "Microphone",
+          "camera": "Camera",
+          "screenShare": "Screen share",
+          "recordingAllowed": "Recording allowed"
+        },
+        "cancel": "Cancel",
+        "save": "Save rules",
+        "saving": "Saving..."
+      },
+      "newRoomModal": {
+        "title": "New room",
+        "subtitle": "Draw it on the map after creating.",
+        "nameLabel": "Room name",
+        "namePlaceholder": "Studio B",
+        "privacyLabel": "Privacy",
+        "cancel": "Cancel",
+        "create": "Create room",
+        "creating": "Creating...",
+        "validation": {
+          "nameMin": "Room name must be at least 2 characters.",
+          "nameMax": "Room name must be at most 40 characters.",
+          "privacyRequired": "Please select a privacy option."
+        }
+      }
     }
   },
   "common": {
