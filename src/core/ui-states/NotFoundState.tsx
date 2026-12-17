@@ -34,14 +34,13 @@ export default function NotFoundPage() {
           {t("notFound.description")}
         </p>
       </div>
-
-      <Link
-        href="/"
-        className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-blue-700 hover:shadow-lg"
-      >
-        <Home className="h-4 w-4" />
-        {t("notFound.backToHome")}
-      </Link>
+<Link
+  href="/"
+  className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#7E68FF] via-[#1AA5D3] to-[#2F8BFF] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:opacity-90 hover:shadow-lg"
+>
+  <Home className="h-4 w-4" />
+  {t("notFound.backToHome")}
+</Link>
     </div>
   );
 }

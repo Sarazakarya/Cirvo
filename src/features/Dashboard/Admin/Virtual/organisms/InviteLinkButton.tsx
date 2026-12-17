@@ -13,7 +13,7 @@ const InviteLinkButton = () => {
 
   return (
     <>
-      <Button type="button" size="lg" onClick={() => setOpen(true)}>
+      <Button type="button" variant={"gradient"} size="lg" onClick={() => setOpen(true)}>
         <UserPlus className="size-4" />
         {t("invite")}
       </Button>

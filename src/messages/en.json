@@ -1001,7 +1001,8 @@
         "name": "Farida Aly",
         "initials": "FA"
       }
-    }, "virtualOffice": {
+    },
+    "virtualOffice": {
       "title": "Virtual office",
       "subtitle": "{workspace} · walk close to someone to start talking",
       "resetView": "Reset view",
@@ -1107,7 +1108,8 @@
         "name": "Dina Fouad",
         "initials": "DF"
       }
-    },    "messages": {
+    },
+    "messages": {
       "title": "Messages",
       "subtitle": "Channels and direct messages",
       "conversations": "Conversations",
@@ -1132,134 +1134,255 @@
         "saraThanks": "Thanks for approving the guest link."
       }
     },
-   
-"people": {
-  "omar": {
-    "name": "Omar Haddad",
-    "initials": "OH"
-  },
-  "sara": {
-    "name": "Sara Nabil",
-    "initials": "SN"
-  },
-  "youssef": {
-    "name": "Youssef",
-    "initials": "YO"
-  },
-  "laila": {
-    "name": "Laila Mansour",
-    "initials": "LM"
-  },
-  "karim": {
-    "name": "Karim Saeed",
-    "initials": "KS"
-  },
-  "nour": {
-    "name": "Nour Hassan",
-    "initials": "NH"
-  },
-  "hany": {
-    "name": "Hany Fathy",
-    "initials": "HF"
-  },
-  "mariam": {
-    "name": "Mariam",
-    "initials": "MA"
-  },
-  "ahmedSamir": {
-    "name": "Ahmed Samir",
-    "initials": "AS"
-  },
-  "farida": {
-    "name": "Farida Aly",
-    "initials": "FA"
-  },
-  "ziad": {
-    "name": "Ziad",
-    "initials": "ZI"
-  },
-  "salma": {
-    "name": "Salma",
-    "initials": "SA"
-  },
-  "tamer": {
-    "name": "Tamer",
-    "initials": "TA"
-  },
-  "dina": {
-    "name": "Dina Fouad",
-    "initials": "DF"
-  }
-},
-"attendance": {
-  "title": "Today's attendance",
-  "subtitle": "Track your team's attendance, punctuality, and session activity.",
-  "statuses": {
-    "onTime": "On time",
-    "late": "Late",
-    "absent": "Absent",
-    "partial": "Partial",
-    "excused": "Excused",
-    "pending": "Pending"
-  },
-  "columns": {
-    "member": "Member",
-    "team": "Team",
-    "scheduled": "Scheduled",
-    "firstJoin": "First join",
-    "lateness": "Lateness",
-    "connected": "Connected",
-    "disconnects": "Disconnects",
-    "status": "Status",
-    "actions": "Actions"
-  },
-  "teams": {
-    "frontend": "Frontend",
-    "backend": "Backend",
-    "uiux": "UI/UX"
-  },
-  "roles": {
-    "mentor": "Mentor",
-    "student": "Student"
-  },
-  "filters": {
-    "date": "Select date",
-    "allTeams": "All teams",
-    "allRoles": "All roles",
-    "allStatuses": "All statuses",
-    "status": "Filter by status",   
-     "team": "Filter by team",
-       "role": "Filter by role"
-  },
-  "duration": {
-    "hoursMinutes": "{hours}h {minutes}m"
-  },
-  "csv": {
-    "title": "CSV ready",
-    "description": "Copy it into a spreadsheet. Your role and timezone are respected.",
-    "close": "Close",
-    "copy": "Copy CSV",
-    "headers": {
-      "member": "Member",
-      "team": "Team",
-      "scheduled_start": "Scheduled start",
-      "first_join": "First join",
-      "counted_lateness_min": "Lateness (min)",
-      "connected_min": "Connected (min)",
-      "disconnects": "Disconnects",
-      "status": "Status",
-      "copied": "Copied"
-    }
-  },
-  "empty": "No attendance records found.",
-  "adjust": "Adjust",
-  "exportCsv": "Export CSV",
-  "csvReady": "CSV ready",
-  "csvDescription": "Copy it into a spreadsheet. Respects your role and timezone.",
-  "copyCsv": "Copy CSV",
-  "close": "Close"
-}
 
+    "people": {
+      "omar": {
+        "name": "Omar Haddad",
+        "initials": "OH"
+      },
+      "sara": {
+        "name": "Sara Nabil",
+        "initials": "SN"
+      },
+      "youssef": {
+        "name": "Youssef",
+        "initials": "YO"
+      },
+      "laila": {
+        "name": "Laila Mansour",
+        "initials": "LM"
+      },
+      "karim": {
+        "name": "Karim Saeed",
+        "initials": "KS"
+      },
+      "nour": {
+        "name": "Nour Hassan",
+        "initials": "NH"
+      },
+      "hany": {
+        "name": "Hany Fathy",
+        "initials": "HF"
+      },
+      "mariam": {
+        "name": "Mariam",
+        "initials": "MA"
+      },
+      "ahmedSamir": {
+        "name": "Ahmed Samir",
+        "initials": "AS"
+      },
+      "farida": {
+        "name": "Farida Aly",
+        "initials": "FA"
+      },
+      "ziad": {
+        "name": "Ziad",
+        "initials": "ZI"
+      },
+      "salma": {
+        "name": "Salma",
+        "initials": "SA"
+      },
+      "tamer": {
+        "name": "Tamer",
+        "initials": "TA"
+      },
+      "dina": {
+        "name": "Dina Fouad",
+        "initials": "DF"
+      }
+    },
+    "attendance": {
+      "title": "Today's attendance",
+      "subtitle": "Track your team's attendance, punctuality, and session activity.",
+      "statuses": {
+        "onTime": "On time",
+        "late": "Late",
+        "absent": "Absent",
+        "partial": "Partial",
+        "excused": "Excused",
+        "pending": "Pending"
+      },
+      "columns": {
+        "member": "Member",
+        "team": "Team",
+        "scheduled": "Scheduled",
+        "firstJoin": "First join",
+        "lateness": "Lateness",
+        "connected": "Connected",
+        "disconnects": "Disconnects",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "teams": {
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "uiux": "UI/UX"
+      },
+      "roles": {
+        "mentor": "Mentor",
+        "student": "Student"
+      },
+      "filters": {
+        "date": "Select date",
+        "allTeams": "All teams",
+        "allRoles": "All roles",
+        "allStatuses": "All statuses",
+        "status": "Filter by status",
+        "team": "Filter by team",
+        "role": "Filter by role"
+      },
+      "duration": {
+        "hoursMinutes": "{hours}h {minutes}m"
+      },
+      "csv": {
+        "title": "CSV ready",
+        "description": "Copy it into a spreadsheet. Your role and timezone are respected.",
+        "close": "Close",
+        "copy": "Copy CSV",
+        "headers": {
+          "member": "Member",
+          "team": "Team",
+          "scheduled_start": "Scheduled start",
+          "first_join": "First join",
+          "counted_lateness_min": "Lateness (min)",
+          "connected_min": "Connected (min)",
+          "disconnects": "Disconnects",
+          "status": "Status",
+          "copied": "Copied"
+        }
+      },
+      "empty": "No attendance records found.",
+      "adjust": "Adjust",
+      "exportCsv": "Export CSV",
+      "csvReady": "CSV ready",
+      "csvDescription": "Copy it into a spreadsheet. Respects your role and timezone.",
+      "copyCsv": "Copy CSV",
+      "close": "Close"
+    },
+    "schedules": {
+      "title": "Schedules",
+      "subtitle": "Recurring weekly sessions in {timezone}. Changes apply forward; past reports keep their original policy.",
+      "new": "New schedule",
+      "holiday": "Public holiday",
+      "grace": "{minutes} min grace",
+      "tabs": {
+        "everyone": "Everyone",
+        "mentors": "Mentors",
+        "students": "Students"
+      },
+      "days": {
+        "sat": "Sat",
+        "sun": "Sun",
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri"
+      },
+      "names": {
+        "frontendCohort": "Frontend cohort",
+        "backendCohort": "Backend cohort",
+        "uxStudio": "UX/UI studio",
+        "eveningTrack": "Evening track",
+        "officeHours": "Office hours",
+        "dataReview": "Data review",
+        "labReview": "Lab review"
+      },
+      "dialog": {
+        "title": "New schedule",
+        "description": "Repeats every week until you change it.",
+        "target": "Members or team",
+        "targetPlaceholder": "Members or team",
+        "start": "Start",
+        "end": "End",
+        "grace": "Grace period (min)",
+        "timezone": "Timezone",
+        "timezonePlaceholder": "Timezone",
+        "days": "Repeat on",
+        "decrease": "Decrease",
+        "increase": "Increase",
+        "cancel": "Cancel",
+        "create": "Create Schedule",
+        "creating": "Creating...",
+        "validation": {
+          "target": "Choose who this schedule is for",
+          "start": "Choose a start time",
+          "end": "Choose an end time",
+          "grace": "Grace must be between 0 and 60 minutes",
+          "timezone": "Choose a timezone",
+          "days": "Pick at least one day",
+          "endAfterStart": "End time must be after the start time"
+        }
+      }
+    },
+    "reports": {
+      "title": "Reports",
+      "description": "Track scheduled hours, attendance, punctuality, and connected time.",
+      "periods": {
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      },
+      "labels": {
+        "sat": "Saturday",
+        "sun": "Sunday",
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "week1": "Week 1",
+        "week2": "Week 2",
+        "week3": "Week 3",
+        "week4": "Week 4",
+        "jan": "January",
+        "feb": "February",
+        "mar": "March",
+        "apr": "April",
+        "may": "May",
+        "jun": "June",
+        "jul": "July"
+      },
+      "hours": {
+        "title": "Scheduled Hours vs. Connected Hours",
+        "scheduled": "Scheduled Hours",
+        "connected": "Connected Hours"
+      },
+      "punctuality": {
+        "title": "Punctuality Trend"
+      },
+      "members": {
+        "title": "Member Performance",
+        "columns": {
+          "member": "Member",
+          "role": "Role",
+          "sessions": "Sessions",
+          "punctuality": "Punctuality",
+          "late": "Late Arrivals",
+          "connected": "Connected Time",
+          "disconnects": "Disconnections"
+        }
+      },
+      "roles": {
+        "mentor": "Mentor",
+        "student": "Student"
+      },
+      "email": {
+        "button": "Email Schedule",
+        "title": "Schedule Report",
+        "description": "Choose how often you want to receive this report.",
+        "frequency": "Frequency",
+        "recipients": "Email Address",
+        "emailPlaceholder": "name@company.com",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly",
+        "close": "Cancel",
+        "submit": "Save Schedule"
+      }
+    }
   },
   "common": {
     "loginSuccess": "Login successful!",

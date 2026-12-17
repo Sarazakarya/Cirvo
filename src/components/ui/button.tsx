@@ -7,7 +7,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        default:
+          "bg-linear-to-r from-[#7E68FF] via-[#1AA5D3] to-[#2F8BFF] text-white shadow-xs hover:opacity-90",
 
         gradient:
           "bg-linear-to-r from-[#7E68FF] via-[#1AA5D3] to-[#2F8BFF] text-white shadow-xs hover:opacity-90",
@@ -53,7 +54,7 @@ const buttonVariants = cva(
       variant: "default",
       size: "default",
     },
-  }
+  },
 );
 
 function Button({

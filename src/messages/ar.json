@@ -1001,7 +1001,8 @@
         "name": "فريدة علي",
         "initials": "ف ع"
       }
-    },"virtualOffice": {
+    },
+    "virtualOffice": {
       "title": "المكتب الافتراضي",
       "subtitle": "{workspace} · اقترب من شخص لتبدأ الحديث معه",
       "resetView": "إعادة ضبط العرض",
@@ -1072,45 +1073,46 @@
           "expiresPast": "لا يمكن أن يكون تاريخ الانتهاء في الماضي",
           "cap": "اختر بين 1 و100 شخص"
         }
-      }, "messages": {
-      "title": "الرسائل",
-      "subtitle": "القنوات والرسائل المباشرة",
-      "conversations": "المحادثات",
-      "channels": "القنوات",
-      "directMessages": "الرسائل المباشرة",
-      "channelNames": {
-        "general": "عام",
-        "frontend": "فرونت-إند",
-        "mentors": "المرشدين"
       },
-      "writeMessage": "اكتب رسالة",
-      "send": "إرسال",
-      "empty": "لا توجد رسائل بعد. ابدأ المحادثة!",
-      "demo": {
-        "omarStandup": "مساء الخير جميعًا، الاستوديو أ مفتوح لاجتماع الـ standup.",
-        "saraWalking": "في الطريق، أمشي إليكم الآن",
-        "lailaOfficeHours": "ساعات مكتب الباك إند انتقلت إلى الصالة اليوم.",
-        "meAfterSession": "حسنًا، سآتي إليك بعد الجلسة",
-        "omarNotes": "ملاحظات الاجتماع في المستند المشترك.",
-        "saraMentors": "مكاتب المرشدين متاحة بعد السادسة مساءً.",
-        "lailaReview": "هل يمكن تأجيل المراجعة إلى السابعة مساءً؟",
-        "saraThanks": "شكرًا على الموافقة على رابط الضيف."
+      "messages": {
+        "title": "الرسائل",
+        "subtitle": "القنوات والرسائل المباشرة",
+        "conversations": "المحادثات",
+        "channels": "القنوات",
+        "directMessages": "الرسائل المباشرة",
+        "channelNames": {
+          "general": "عام",
+          "frontend": "فرونت-إند",
+          "mentors": "المرشدين"
+        },
+        "writeMessage": "اكتب رسالة",
+        "send": "إرسال",
+        "empty": "لا توجد رسائل بعد. ابدأ المحادثة!",
+        "demo": {
+          "omarStandup": "مساء الخير جميعًا، الاستوديو أ مفتوح لاجتماع الـ standup.",
+          "saraWalking": "في الطريق، أمشي إليكم الآن",
+          "lailaOfficeHours": "ساعات مكتب الباك إند انتقلت إلى الصالة اليوم.",
+          "meAfterSession": "حسنًا، سآتي إليك بعد الجلسة",
+          "omarNotes": "ملاحظات الاجتماع في المستند المشترك.",
+          "saraMentors": "مكاتب المرشدين متاحة بعد السادسة مساءً.",
+          "lailaReview": "هل يمكن تأجيل المراجعة إلى السابعة مساءً؟",
+          "saraThanks": "شكرًا على الموافقة على رابط الضيف."
+        }
+      },
+      "people": {
+        "omar": {
+          "name": "عمر حداد",
+          "initials": "ع ح"
+        },
+        "sara": {
+          "name": "سارة نبيل",
+          "initials": "س ن"
+        },
+        "laila": {
+          "name": "ليلى منصور",
+          "initials": "ل م"
+        }
       }
-    },
-    "people": {
-      "omar": {
-        "name": "عمر حداد",
-        "initials": "ع ح"
-      },
-      "sara": {
-        "name": "سارة نبيل",
-        "initials": "س ن"
-      },
-      "laila": {
-        "name": "ليلى منصور",
-        "initials": "ل م"
-      }
-    }
     },
     "people": {
       "omar": {
@@ -1145,8 +1147,8 @@
         "name": "دينا فؤاد",
         "initials": "د ف"
       }
-    },  
-      "attendance": {
+    },
+    "attendance": {
       "title": "حضور اليوم",
       "subtitle": "تابع حضور فريقك والالتزام بالمواعيد ونشاط الجلسات.",
       "statuses": {
@@ -1187,163 +1189,285 @@
         "hoursMinutes": "{hours} س {minutes} د"
       },
       "teams": {
-  "frontend": "الواجهة الأمامية",
-  "backend": "الواجهة الخلفية",
-  "uiux": "تصميم UI/UX"
-},
-"status": {
-  "onTime": "في الموعد",
-  "late": "متأخر",
-  "absent": "غائب",
-  "partial": "حضور جزئي",
-  "excused": "غياب بعذر",
-  "pending": "قيد الانتظار"
-},
+        "frontend": "الواجهة الأمامية",
+        "backend": "الواجهة الخلفية",
+        "uiux": "تصميم UI/UX"
+      },
+      "status": {
+        "onTime": "في الموعد",
+        "late": "متأخر",
+        "absent": "غائب",
+        "partial": "حضور جزئي",
+        "excused": "غياب بعذر",
+        "pending": "قيد الانتظار"
+      },
 
       "csv": {
-  "title": "ملف CSV جاهز",
-  "description": "انسخ البيانات إلى جدول بيانات. تتم مراعاة صلاحياتك والمنطقة الزمنية الخاصة بك.",
-  "copy": "نسخ CSV",
-  "headers": {
-    "member": "العضو",
-    "team": "الفريق",
-    "scheduled_start": "موعد البداية",
-    "first_join": "أول انضمام",
-    "counted_lateness_min": "مدة التأخير (دقيقة)",
-    "connected_min": "مدة الاتصال (دقيقة)",
-    "disconnects": "مرات الانقطاع",
-    "status": "الحالة"
-  },"open": "فتح",
-"close": "إغلاق"
-},
-
-"people": {
-  "omar": {
-    "name": "عمر حداد",
-    "initials": "ع ح"
-  },
-  "sara": {
-    "name": "سارة نبيل",
-    "initials": "س ن"
-  },
-  "youssef": {
-    "name": "يوسف",
-    "initials": "يو"
-  },
-  "laila": {
-    "name": "ليلى منصور",
-    "initials": "ل م"
-  },
-  "karim": {
-    "name": "كريم سعيد",
-    "initials": "ك س"
-  },
-  "nour": {
-    "name": "نور حسن",
-    "initials": "ن ح"
-  },
-  "hany": {
-    "name": "هاني فتحي",
-    "initials": "ه ف"
-  },
-  "mariam": {
-    "name": "مريم",
-    "initials": "مر"
-  },
-  "ahmedSamir": {
-    "name": "أحمد سمير",
-    "initials": "أ س"
-  },
-  "farida": {
-    "name": "فريدة علي",
-    "initials": "ف ع"
-  },
-  "ziad": {
-    "name": "زياد",
-    "initials": "زي"
-  },
-  "salma": {
-    "name": "سلمى",
-    "initials": "سل"
-  },
-  "tamer": {
-    "name": "تامر",
-    "initials": "تم"
-  },
-  "dina": {
-    "name": "دينا فؤاد",
-    "initials": "د ف"
-  }
-},
-"attendance": {
-  "title": "حضور اليوم",
-  "subtitle": "تابع حضور فريقك والالتزام بالمواعيد ونشاط الجلسات.",
-  "statuses": {
-    "onTime": "في الموعد",
-    "late": "متأخر",
-    "absent": "غائب",
-    "partial": "حضور جزئي",
-    "excused": "غياب بعذر",
-    "pending": "قيد المراجعة"
-  },
-  "columns": {
-    "member": "العضو",
-    "team": "الفريق",
-    "scheduled": "الموعد المحدد",
-    "firstJoin": "أول انضمام",
-    "lateness": "مدة التأخير",
-    "connected": "مدة الاتصال",
-    "disconnects": "مرات الانقطاع",
-    "status": "الحالة",
-    "actions": "الإجراءات"
-  },
-  "teams": {
-    "frontend": "الواجهة الأمامية",
-    "backend": "الواجهة الخلفية",
-    "uiux": "تصميم UI/UX"
-   
-  },
-  "roles": {
-    "mentor": "مرشد",
-    "student": "طالب"
-  },
-  "filters": {
-    "date": "اختر التاريخ",
-    "allTeams": "كل الفرق",
-    "allRoles": "كل الأدوار",
-    "allStatuses": "كل الحالات", 
-    "status": "تصفية حسب الحالة",
-      "team": "تصفية حسب الفريق",
-        "role": "تصفية حسب الدور"
-  },
-  "duration": {
-    "hoursMinutes": "{hours} س {minutes} د"
-  },
-  "csv": {
-    "title": "ملف CSV جاهز",
-    "description": "انسخ البيانات إلى جدول بيانات. تتم مراعاة صلاحياتك والمنطقة الزمنية الخاصة بك.",
-    "close": "إغلاق",
-    "copy": "نسخ CSV",
-    "headers": {
-      "member": "العضو",
-      "team": "الفريق",
-      "scheduled_start": "موعد البداية",
-      "first_join": "أول انضمام",
-      "counted_lateness_min": "مدة التأخير (دقيقة)",
-      "connected_min": "مدة الاتصال (دقيقة)",
-      "disconnects": "مرات الانقطاع",
-      "status": "الحالة",
-      "copied": "تم النسخ"
+        "title": "ملف CSV جاهز",
+        "description": "انسخ البيانات إلى جدول بيانات. تتم مراعاة صلاحياتك والمنطقة الزمنية الخاصة بك.",
+        "copy": "نسخ CSV",
+        "headers": {
+          "member": "العضو",
+          "team": "الفريق",
+          "scheduled_start": "موعد البداية",
+          "first_join": "أول انضمام",
+          "counted_lateness_min": "مدة التأخير (دقيقة)",
+          "connected_min": "مدة الاتصال (دقيقة)",
+          "disconnects": "مرات الانقطاع",
+          "status": "الحالة"
+        },
+        "open": "فتح",
+        "close": "إغلاق"
+      },
+      "people": {
+        "omar": {
+          "name": "عمر حداد",
+          "initials": "ع ح"
+        },
+        "sara": {
+          "name": "سارة نبيل",
+          "initials": "س ن"
+        },
+        "youssef": {
+          "name": "يوسف",
+          "initials": "يو"
+        },
+        "laila": {
+          "name": "ليلى منصور",
+          "initials": "ل م"
+        },
+        "karim": {
+          "name": "كريم سعيد",
+          "initials": "ك س"
+        },
+        "nour": {
+          "name": "نور حسن",
+          "initials": "ن ح"
+        },
+        "hany": {
+          "name": "هاني فتحي",
+          "initials": "ه ف"
+        },
+        "mariam": {
+          "name": "مريم",
+          "initials": "مر"
+        },
+        "ahmedSamir": {
+          "name": "أحمد سمير",
+          "initials": "أ س"
+        },
+        "farida": {
+          "name": "فريدة علي",
+          "initials": "ف ع"
+        },
+        "ziad": {
+          "name": "زياد",
+          "initials": "زي"
+        },
+        "salma": {
+          "name": "سلمى",
+          "initials": "سل"
+        },
+        "tamer": {
+          "name": "تامر",
+          "initials": "تم"
+        },
+        "dina": {
+          "name": "دينا فؤاد",
+          "initials": "د ف"
+        }
+      },
+      "attendance": {
+        "title": "حضور اليوم",
+        "subtitle": "تابع حضور فريقك والالتزام بالمواعيد ونشاط الجلسات.",
+        "statuses": {
+          "onTime": "في الموعد",
+          "late": "متأخر",
+          "absent": "غائب",
+          "partial": "حضور جزئي",
+          "excused": "غياب بعذر",
+          "pending": "قيد المراجعة"
+        },
+        "columns": {
+          "member": "العضو",
+          "team": "الفريق",
+          "scheduled": "الموعد المحدد",
+          "firstJoin": "أول انضمام",
+          "lateness": "مدة التأخير",
+          "connected": "مدة الاتصال",
+          "disconnects": "مرات الانقطاع",
+          "status": "الحالة",
+          "actions": "الإجراءات"
+        },
+        "teams": {
+          "frontend": "الواجهة الأمامية",
+          "backend": "الواجهة الخلفية",
+          "uiux": "تصميم UI/UX"
+        },
+        "roles": {
+          "mentor": "مرشد",
+          "student": "طالب"
+        },
+        "filters": {
+          "date": "اختر التاريخ",
+          "allTeams": "كل الفرق",
+          "allRoles": "كل الأدوار",
+          "allStatuses": "كل الحالات",
+          "status": "تصفية حسب الحالة",
+          "team": "تصفية حسب الفريق",
+          "role": "تصفية حسب الدور"
+        },
+        "duration": {
+          "hoursMinutes": "{hours} س {minutes} د"
+        },
+        "csv": {
+          "title": "ملف CSV جاهز",
+          "description": "انسخ البيانات إلى جدول بيانات. تتم مراعاة صلاحياتك والمنطقة الزمنية الخاصة بك.",
+          "close": "إغلاق",
+          "copy": "نسخ CSV",
+          "headers": {
+            "member": "العضو",
+            "team": "الفريق",
+            "scheduled_start": "موعد البداية",
+            "first_join": "أول انضمام",
+            "counted_lateness_min": "مدة التأخير (دقيقة)",
+            "connected_min": "مدة الاتصال (دقيقة)",
+            "disconnects": "مرات الانقطاع",
+            "status": "الحالة",
+            "copied": "تم النسخ"
+          },
+          "schedules": {
+            "title": "الجداول",
+            "subtitle": "جلسات أسبوعية متكررة بتوقيت {timezone}. التغييرات تسري مستقبلًا، وتحتفظ التقارير السابقة بسياستها الأصلية.",
+            "new": "جدول جديد",
+            "holiday": "إجازة رسمية",
+            "grace": "سماح {minutes} دقائق",
+            "tabs": {
+              "everyone": "الجميع",
+              "mentors": "المرشدون",
+              "students": "الطلاب"
+            },
+            "days": {
+              "sat": "سبت",
+              "sun": "أحد",
+              "mon": "اثنين",
+              "tue": "ثلاثاء",
+              "wed": "أربعاء",
+              "thu": "خميس",
+              "fri": "جمعة"
+            },
+            "names": {
+              "frontendCohort": "دفعة الفرونت إند",
+              "backendCohort": "دفعة الباك إند",
+              "uxStudio": "استوديو UX/UI",
+              "eveningTrack": "المسار المسائي",
+              "officeHours": "ساعات المكتب",
+              "dataReview": "مراجعة البيانات",
+              "labReview": "مراجعة المعمل"
+            },
+            "dialog": {
+              "title": "جدول جديد",
+              "description": "يتكرر كل أسبوع حتى تغيّره.",
+              "target": "الأعضاء أو الفريق",
+              "targetPlaceholder": "الأعضاء أو الفريق",
+              "start": "البداية",
+              "end": "النهاية",
+              "grace": "فترة السماح (دقيقة)",
+              "timezone": "المنطقة الزمنية",
+              "timezonePlaceholder": "المنطقة الزمنية",
+              "days": "التكرار في",
+              "decrease": "إنقاص",
+              "increase": "زيادة",
+              "cancel": "إلغاء",
+              "create": "إنشاء الجدول",
+              "creating": "جارٍ الإنشاء...",
+              "validation": {
+                "target": "اختر لمن هذا الجدول",
+                "start": "اختر وقت البداية",
+                "end": "اختر وقت النهاية",
+                "grace": "فترة السماح يجب أن تكون بين 0 و 60 دقيقة",
+                "timezone": "اختر المنطقة الزمنية",
+                "days": "اختر يومًا واحدًا على الأقل",
+                "endAfterStart": "وقت النهاية يجب أن يكون بعد وقت البداية"
+              }
+            }
+          },
+          "reports": {
+            "title": "التقارير",
+            "description": "تابع الساعات المجدولة والحضور والالتزام بالمواعيد ووقت الاتصال.",
+            "periods": {
+              "daily": "يومي",
+              "weekly": "أسبوعي",
+              "monthly": "شهري"
+            },
+            "labels": {
+              "sat": "السبت",
+              "sun": "الأحد",
+              "mon": "الإثنين",
+              "tue": "الثلاثاء",
+              "wed": "الأربعاء",
+              "thu": "الخميس",
+              "fri": "الجمعة",
+              "week1": "الأسبوع الأول",
+              "week2": "الأسبوع الثاني",
+              "week3": "الأسبوع الثالث",
+              "week4": "الأسبوع الرابع",
+              "jan": "يناير",
+              "feb": "فبراير",
+              "mar": "مارس",
+              "apr": "أبريل",
+              "may": "مايو",
+              "jun": "يونيو",
+              "jul": "يوليو"
+            },
+            "hours": {
+              "title": "الساعات المجدولة مقابل ساعات الاتصال",
+              "scheduled": "الساعات المجدولة",
+              "connected": "ساعات الاتصال"
+            },
+            "punctuality": {
+              "title": "معدل الالتزام بالمواعيد"
+            },
+            "members": {
+              "title": "أداء الأعضاء",
+              "columns": {
+                "member": "العضو",
+                "role": "الدور",
+                "sessions": "الجلسات",
+                "punctuality": "الالتزام بالمواعيد",
+                "late": "مرات التأخير",
+                "connected": "وقت الاتصال",
+                "disconnects": "مرات الانقطاع"
+              }
+            },
+            "roles": {
+              "mentor": "مشرف",
+              "student": "طالب"
+            },
+            "email": {
+              "button": "جدولة إرسال التقرير",
+              "title": "جدولة التقرير",
+              "description": "اختَر عدد مرات إرسال هذا التقرير.",
+              "frequency": "معدل التكرار",
+              "recipients": "البريد الإلكتروني",
+              "emailPlaceholder": "name@company.com",
+              "daily": "يومي",
+              "weekly": "أسبوعي",
+              "monthly": "شهري",
+              "close": "إلغاء",
+              "submit": "حفظ الجدولة"
+            }
+          }
+        },
+        "empty": "لا توجد سجلات حضور.",
+        "adjust": "تعديل",
+        "exportCsv": "تصدير CSV",
+        "csvReady": "ملف CSV جاهز",
+        "csvDescription": "انسخ البيانات إلى جدول بيانات. تتم مراعاة صلاحياتك والمنطقة الزمنية.",
+        "copyCsv": "نسخ CSV",
+        "close": "إغلاق"
+      }
     }
-  },
-  "empty": "لا توجد سجلات حضور.",
-  "adjust": "تعديل",
-  "exportCsv": "تصدير CSV",
-  "csvReady": "ملف CSV جاهز",
-  "csvDescription": "انسخ البيانات إلى جدول بيانات. تتم مراعاة صلاحياتك والمنطقة الزمنية.",
-  "copyCsv": "نسخ CSV",
-  "close": "إغلاق"
-}}
   },
   "common": {
     "loginSuccess": "تم تسجيل الدخول بنجاح!",
