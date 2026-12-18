@@ -1480,6 +1480,57 @@
           "privacyRequired": "Please select a privacy option."
         }
       }
+    },
+    "recordings": {
+      "title": "Recordings",
+      "description": "Finished recordings are uploaded to Google Drive automatically.",
+      "drive": {
+        "connectedTitle": "Google Drive connected",
+        "disconnectedTitle": "Google Drive disconnected",
+        "disconnectedHint": "Connect your Google Drive to upload recordings.",
+        "connected": "Connected",
+        "notConnected": "Not connected",
+        "connect": "Connect Google Drive",
+        "changeFolder": "Change folder",
+        "disconnect": "Disconnect"
+      },
+      "columns": {
+        "recording": "Recording",
+        "host": "Host",
+        "duration": "Duration",
+        "size": "Size",
+        "upload": "Upload"
+      },
+      "units": {
+        "min": "min",
+        "mb": "MB",
+        "hoursMinutes": "hr",
+        "gb": "GB"
+      },
+      "status": {
+        "uploaded": "Uploaded",
+        "uploading": "Uploading",
+        "retrying": "Retrying",
+        "failed": "Failed",
+        "queued": "Queued"
+      },
+      "retryInfo": "Attempt {attempt} of {max}. Retrying in {seconds} seconds.",
+      "actions": {
+        "openInDrive": "Open in Drive",
+        "retryUpload": "Retry upload",
+        "retry": "Retry"
+      },
+      "errors": {
+        "driveFull": "Drive storage is full. Free up space, then retry."
+      },
+      "subtitle": "Manage your recordings and Google Drive uploads.",
+      "disconnectDialog": {
+        "title": "Disconnect Google Drive?",
+        "description": "New recordings will wait until you reconnect. Files already uploaded to Drive will remain there.",
+        "cancel": "Keep connected",
+        "confirm": "Disconnect",
+        "keep": "Keep connected"
+      }
     }
   },
   "common": {

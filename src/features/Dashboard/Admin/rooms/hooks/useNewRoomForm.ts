@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
+
 import { createNewRoomSchema, NewRoomFormValues } from "../schemas/roomSchema";
 
 interface UseNewRoomFormOptions {
@@ -40,5 +41,7 @@ export const useNewRoomForm = ({
     errors: form.formState.errors,
     isSubmitting: form.formState.isSubmitting,
     onSubmit,
+    setValue: form.setValue,
+    watch: form.watch,
   };
 };

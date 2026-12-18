@@ -1,8 +1,12 @@
 "use client";
-
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { cn } from "@/lib/utils/utils";
+import { Button } from "@/components/ui/button";
+
+import Title from "@/shared/components/atoms/Title";
+import Text from "@/shared/components/atoms/Text";
+
 import { RoomItem } from "../types/RoomType";
 
 interface RoomCardProps {
@@ -38,9 +42,9 @@ const RoomCard = ({ room, onOpenRules }: RoomCardProps) => {
 
       {/* Card Body */}
       <div className="p-4">
-        <h3 className="ds-text-sm ds-text-primary font-semibold">
+        <Title size="sm" variant="primary">
           {room.name}
-        </h3>
+        </Title>
 
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <span
@@ -54,9 +58,9 @@ const RoomCard = ({ room, onOpenRules }: RoomCardProps) => {
             {t(`privacy.${room.privacy}`)}
           </span>
 
-          <span className="ds-text-xs ds-text-secondary">
+          <Text size="xs" variant="secondary">
             {t("insideCount", { count: room.insideCount })}
-          </span>
+          </Text>
 
           {room.avatars.length > 0 && (
             <div className="flex -space-x-1.5 rtl:space-x-reverse">
@@ -75,22 +79,22 @@ const RoomCard = ({ room, onOpenRules }: RoomCardProps) => {
           )}
         </div>
 
-        {/* Actions */}
         <div className="mt-4 flex items-center gap-2">
-          <Link
-            href={`/office/${room.id}`}
-            className="border-border ds-text-primary hover:ds-bg-muted flex h-8 flex-1 items-center justify-center rounded-lg border text-xs font-medium transition"
+          <Button
+            variant="outline"
+            className="h-8 flex-1 rounded-lg border-border text-xs font-medium"
           >
-            {t("goToRoom")}
-          </Link>
+            <Link href={`/office/${room.id}`}>{t("goToRoom")}</Link>
+          </Button>
 
-          <button
+          <Button
             type="button"
+            variant="outline"
             onClick={() => onOpenRules(room)}
-            className="border-border ds-text-primary hover:ds-bg-muted flex h-8 flex-1 items-center justify-center rounded-lg border text-xs font-medium transition"
+            className="h-8 flex-1 rounded-lg border-border text-xs font-medium"
           >
             {t("accessRules")}
-          </button>
+          </Button>
         </div>
       </div>
     </div>

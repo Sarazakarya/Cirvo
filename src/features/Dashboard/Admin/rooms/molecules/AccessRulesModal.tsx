@@ -2,7 +2,21 @@
 
 import { Controller } from "react-hook-form";
 import { useTranslations } from "next-intl";
+
 import { cn } from "@/lib/utils/utils";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Switch } from "@/components/ui/switch";
+
+import Title from "@/shared/components/atoms/Title";
+import Text from "@/shared/components/atoms/Text";
+
 import { useAccessRulesForm } from "../hooks/useAccessRulesForm";
 import { RoomRulesFormValues } from "../schemas/roomSchema";
 import { RoomItem } from "../types/RoomType";
@@ -13,7 +27,7 @@ interface AccessRulesModalProps {
   onSave: (roomId: string, rules: RoomRulesFormValues) => void | Promise<void>;
 }
 
-const ruleKeys: (keyof RoomRulesFormValues)[] = [
+const RULE_KEYS: (keyof RoomRulesFormValues)[] = [
   "isPrivate",
   "allowGuests",
   "microphone",
@@ -22,18 +36,20 @@ const ruleKeys: (keyof RoomRulesFormValues)[] = [
   "recordingAllowed",
 ];
 
+const DEFAULT_RULES: RoomRulesFormValues = {
+  isPrivate: false,
+  allowGuests: false,
+  microphone: false,
+  camera: true,
+  screenShare: true,
+  recordingAllowed: true,
+};
+
 const AccessRulesModal = ({ room, onClose, onSave }: AccessRulesModalProps) => {
   const t = useTranslations("dashboard.rooms.rulesModal");
 
   const { control, isSubmitting, onSubmit } = useAccessRulesForm({
-    defaultValues: room?.rules ?? {
-      isPrivate: false,
-      allowGuests: false,
-      microphone: false,
-      camera: true,
-      screenShare: true,
-      recordingAllowed: true,
-    },
+    defaultValues: room?.rules ?? DEFAULT_RULES,
     onSave: async (values) => {
       if (!room) return;
       await onSave(room.id, values);
@@ -44,61 +60,46 @@ const AccessRulesModal = ({ room, onClose, onSave }: AccessRulesModalProps) => {
   if (!room) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 p-4 backdrop-blur-[1px]"
-      onClick={onClose}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="access-rules-title"
-        onClick={(e) => e.stopPropagation()}
-        className="ds-bg-card border-border w-full max-w-md rounded-2xl border p-6 shadow-xl"
-      >
-        <h2
-          id="access-rules-title"
-          className="ds-text-lg ds-text-primary font-bold"
-        >
-          {room.name}
-        </h2>
-        <p className="ds-text-xs ds-text-secondary mt-1">{t("subtitle")}</p>
+    <Dialog open={!!room} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="ds-bg-card max-w-md rounded-2xl border-border p-6">
+        <DialogHeader className="space-y-1 text-start">
+          <DialogTitle>
+            <Title size="lg" variant="primary">
+              {room.name}
+            </Title>
+          </DialogTitle>
 
-        <form onSubmit={onSubmit} className="mt-5">
-          <div className="divide-border divide-y">
-            {ruleKeys.map((key) => (
+          <DialogDescription>
+            <Text size="xs" variant="secondary">
+              {t("subtitle")}
+            </Text>
+          </DialogDescription>
+        </DialogHeader>
+
+        <form onSubmit={onSubmit} className="mt-2">
+          <div className="divide-y divide-border">
+            {RULE_KEYS.map((key) => (
               <div
                 key={key}
-                className="flex items-center justify-between py-3.5"
+                className="flex items-center justify-between gap-4 py-3.5"
               >
-                <span className="ds-text-sm ds-text-primary font-medium">
+                <Text size="sm" variant="primary" className="font-medium">
                   {t(`fields.${key}`)}
-                </span>
+                </Text>
 
                 <Controller
                   name={key}
                   control={control}
                   render={({ field }) => (
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={field.value}
-                      onClick={() => field.onChange(!field.value)}
+                    <Switch
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                      aria-label={t(`fields.${key}`)}
                       className={cn(
-                        "relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors",
-                        field.value
-                          ? "bg-[#3b82f6]"
-                          : "bg-[#cbd5e1] dark:bg-[#334155]",
+                        "shrink-0",
+                        "data-[state=checked]:bg-[#3b82f6]",
                       )}
-                    >
-                      <span
-                        className={cn(
-                          "inline-block size-3.5 transform rounded-full bg-white shadow-xs transition-transform",
-                          field.value
-                            ? "translate-x-[18px] rtl:-translate-x-[18px]"
-                            : "translate-x-[3px] rtl:-translate-x-[3px]",
-                        )}
-                      />
-                    </button>
+                    />
                   )}
                 />
               </div>
@@ -106,25 +107,26 @@ const AccessRulesModal = ({ room, onClose, onSave }: AccessRulesModalProps) => {
           </div>
 
           <div className="mt-6 flex items-center justify-end gap-2.5">
-            <button
+            <Button
               type="button"
+              variant="outline"
               onClick={onClose}
-              className="border-border ds-text-primary hover:ds-bg-muted h-9 rounded-lg border px-4 text-xs font-medium transition"
+              className="h-9 rounded-lg px-4 text-xs"
             >
               {t("cancel")}
-            </button>
+            </Button>
 
-            <button
+            <Button
               type="submit"
               disabled={isSubmitting}
-              className="h-9 rounded-lg bg-gradient-to-r from-[#6254e7] to-[#3b82f6] px-4 text-xs font-semibold text-white shadow-xs transition hover:opacity-95 disabled:opacity-60"
+              className="h-9 rounded-lg bg-gradient-to-r from-[#6254e7] to-[#3b82f6] px-4 text-xs font-semibold text-white shadow-xs transition hover:opacity-95"
             >
               {isSubmitting ? t("saving") : t("save")}
-            </button>
+            </Button>
           </div>
         </form>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };
 

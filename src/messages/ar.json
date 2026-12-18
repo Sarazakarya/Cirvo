@@ -1565,6 +1565,55 @@
           "privacyRequired": "يرجى اختيار مستوى الخصوصية."
         }
       }
+    },
+    "recordings": {
+      "title": "التسجيلات",
+      "description": "يتم رفع التسجيلات المكتملة إلى Google Drive تلقائيًا.",
+      "columns": {
+        "recording": "التسجيل",
+        "host": "المضيف",
+        "duration": "المدة",
+        "size": "الحجم",
+        "upload": "الرفع"
+      },
+      "units": {
+        "min": "دقيقة",
+        "mb": "ميجابايت",
+        "hoursMinutes": "ساعة",
+        "gb": "جيجابايت"
+      },
+      "status": {
+        "uploaded": "تم الرفع",
+        "uploading": "جارٍ الرفع",
+        "retrying": "إعادة المحاولة",
+        "failed": "فشل الرفع",
+        "queued": "في قائمة الانتظار"
+      },
+      "retryInfo": "المحاولة {attempt} من {max}. إعادة المحاولة خلال {seconds} ثانية.",
+      "actions": {
+        "openInDrive": "فتح في Drive",
+        "retryUpload": "إعادة الرفع"
+      },
+      "errors": {
+        "driveFull": "مساحة التخزين على Drive ممتلئة. أفرغ بعض المساحة ثم أعد المحاولة."
+      },
+      "subtitle": "إدارة التسجيلات وعمليات الرفع إلى Google Drive.",
+      "disconnectDialog": {
+        "title": "قطع الاتصال بـ Google Drive؟",
+        "description": "ستظل التسجيلات الجديدة في انتظار إعادة الاتصال. وستبقى الملفات التي تم رفعها بالفعل على Drive.",
+        "cancel": "الاحتفاظ بالاتصال",
+        "confirm": "قطع الاتصال"
+      },
+      "drive": {
+        "connectedTitle": "Google Drive متصل",
+        "disconnectedTitle": "Google Drive غير متصل",
+        "disconnectedHint": "قم بتوصيل Google Drive لرفع التسجيلات.",
+        "connected": "متصل",
+        "notConnected": "غير متصل",
+        "connect": "توصيل Google Drive",
+        "changeFolder": "تغيير المجلد",
+        "disconnect": "قطع الاتصال"
+      }
     }
   },
   "common": {
