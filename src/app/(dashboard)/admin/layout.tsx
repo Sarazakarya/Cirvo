@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { getCurrentUser } from "@/services/session";
-import DashboardTemplate from "@/features/Dashboard/Admin/templates/DashboardTemplate";
+import DashboardTemplate from "@/features/Dashboard/Admin/AdminHome/templates/DashboardTemplate";
 
 export default async function AdminLayout({
   children,

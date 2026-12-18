@@ -1534,7 +1534,8 @@
         "public": "عامة",
         "private": "خاصة",
         "invite_only": "خاصة · بدعوة فقط",
-        "guests_allowed": "يُسمح بالضيوف"
+        "guests_allowed": "يُسمح بالضيوف",
+        "description": "اختار مين يقدر يدخل الغرفة"
       },
       "rulesModal": {
         "subtitle": "من يمكنه الدخول وما الأدوات المسموح باستخدامها.",
@@ -1613,6 +1614,259 @@
         "connect": "توصيل Google Drive",
         "changeFolder": "تغيير المجلد",
         "disconnect": "قطع الاتصال"
+      }
+    },
+    "accessLinks": {
+      "title": "روابط الوصول",
+      "description": "كل رابط له صلاحيات محددة، ويمكن تحديد مدة صلاحيته أو إلغاؤه.",
+      "stats": {
+        "active": "الروابط النشطة",
+        "guests": "الضيوف هذا الشهر",
+        "revoked": "الروابط الملغاة"
+      },
+      "columns": {
+        "link": "الرابط",
+        "type": "النوع",
+        "destination": "الوجهة",
+        "expires": "تاريخ الانتهاء",
+        "usage": "الاستخدام",
+        "status": "الحالة",
+        "actions": "الإجراءات"
+      },
+      "types": {
+        "privateSpace": "مساحة خاصة",
+        "publicGuest": "ضيف عام",
+        "memberInvite": "دعوة عضو",
+        "passwordless": "بدون كلمة مرور"
+      },
+      "status": {
+        "active": "نشط",
+        "used": "مُستخدم",
+        "expired": "منتهي",
+        "revoked": "ملغي"
+      },
+      "expiry": {
+        "never": "لا تنتهي صلاحيته",
+        "dec8": "8 ديسمبر",
+        "dec5": "5 ديسمبر",
+        "15minutes": "15 دقيقة",
+        "nov28": "28 نوفمبر"
+      },
+      "actions": {
+        "create": "إنشاء رابط",
+        "revoke": "إلغاء"
+      },
+      "note": "الرابط الخاص يتطلب تسجيل الدخول والعضوية. رابط الضيف له مدة صلاحية وحد أقصى للمشاركين وموافقة المضيف. رابط الدخول بدون كلمة مرور يعمل مرة واحدة لشخص واحد.",
+      "empty": "لا توجد روابط وصول.",
+      "createDialog": {
+        "title": "إنشاء رابط وصول",
+        "description": "أنشئ رابطًا جديدًا لمشاركة الوصول إلى وجهة معينة.",
+        "destination": "الوجهة",
+        "destinationPlaceholder": "أدخل اسم الوجهة",
+        "type": "نوع الرابط",
+        "typePlaceholder": "اختر نوع الرابط",
+        "expiration": "مدة الصلاحية",
+        "cancel": "إلغاء",
+        "submit": "إنشاء الرابط"
+      }
+    },
+    "students": {
+      "title": "الطلاب",
+      "subtitle": "يتم رفع التسجيلات المنتهية إلى جوجل درايف تلقائيًا.",
+      "inviteStudents": "دعوة الطلاب",
+      "csvExport": "تصدير CSV",
+      "searchPlaceholder": "ابحث عن طالب",
+      "cohorts": {
+        "all": "الكل",
+        "Frontend": "Frontend",
+        "Backend": "Backend",
+        "UI/UX": "UI/UX"
+      },
+      "kpi": {
+        "total": {
+          "label": "إجمالي الطلاب",
+          "delta": "▲ 4 هذا الشهر"
+        },
+        "avgAttendance": {
+          "label": "متوسط الحضور",
+          "note": "الحد الأدنى 80%"
+        },
+        "belowMin": {
+          "label": "أقل من الحد الأدنى",
+          "note": "يحتاج متابعة"
+        },
+        "lateWeek": {
+          "label": "متأخرون هذا الأسبوع",
+          "note": "▼ 3 مقارنة بالأسبوع الماضي"
+        }
+      },
+      "table": {
+        "student": "الطالب",
+        "cohort": "المسار",
+        "mentor": "المرشد",
+        "attendance": "الحضور",
+        "late": "التأخير",
+        "status": "الحالة"
+      },
+      "status": {
+        "on_track": "منتظم",
+        "below_min": "أقل من الحد",
+        "watching": "قيد المتابعة",
+        "under_review": "قيد المراجعة"
+      },
+      "details": {
+        "subtitle": "طالب · مسار {cohort}",
+        "mentor": "المرشد",
+        "mobile": "رقم الجوال",
+        "joined": "تاريخ الانضمام",
+        "lastSeen": "آخر ظهور",
+        "attendance": "الحضور",
+        "connected": "ساعات الاتصال",
+        "late": "التأخير",
+        "last4Weeks": "آخر 4 أسابيع",
+        "openReport": "فتح تقرير الطالب",
+        "sendMessage": "إرسال رسالة"
+      },
+      "legend": {
+        "onTime": "في الموعد",
+        "late": "متأخر",
+        "absent": "غائب"
+      }
+    },
+    "auditLog": {
+      "title": "سجل التدقيق",
+      "subtitle": "للقراءة والإضافة فقط. يعرض من قام بالتغيير وماذا تغيّر ومتى ولماذا.",
+      "times": {
+        "yesterday": "أمس"
+      },
+      "values": {
+        "Late": "متأخر",
+        "Excused": "بعذر",
+        "Student": "طالب",
+        "Mentor": "مرشد"
+      },
+      "items": {
+        "attendanceEdited": {
+          "title": "عدّلت منى عادل سجل حضور يوسف كمال",
+          "reason": "السبب: انقطاع الإنترنت، تذكرة #4471"
+        },
+        "recordingStarted": {
+          "title": "بدأ هاني فتحي تسجيلًا في استوديو أ"
+        },
+        "scheduleChanged": {
+          "title": "غيّرت منى عادل جدول مسار Frontend"
+        },
+        "driveReconnected": {
+          "title": "أعادت منى عادل ربط جوجل درايف"
+        },
+        "promotedToMentor": {
+          "title": "تمت ترقية ليلى منصور إلى مرشدة"
+        },
+        "guestLinkExpired": {
+          "title": "انتهت صلاحية رابط الضيف cirvo.app/g/nov-demo"
+        },
+        "sessionsRevoked": {
+          "title": "ألغت منى عادل جلسات زياد مرسي على جميع الأجهزة",
+          "reason": "السبب: تم تغيير الهاتف"
+        }
+      }
+    },
+    "billing": {
+      "title": "الخطط والفوترة",
+      "subtitle": "أنت حاليًا على الفترة التجريبية لخطة Academy.",
+      "usage": {
+        "title": "الاستخدام هذا الشهر",
+        "items": {
+          "seats": "المقاعد",
+          "spaces": "المساحات",
+          "recordingStorage": "مساحة التسجيلات",
+          "guestMinutes": "دقائق الضيوف"
+        }
+      },
+      "currentPlan": {
+        "label": "الخطة الحالية",
+        "name": "Academy، تجريبية",
+        "note": "متبقي 9 أيام. ثم 8 دولارات لكل مقعد شهريًا.",
+        "addPayment": "إضافة طريقة دفع",
+        "comparePlans": "مقارنة الخطط"
+      },
+      "invoices": {
+        "title": "الفواتير",
+        "columns": {
+          "month": "الشهر",
+          "plan": "الخطة",
+          "amount": "المبلغ",
+          "status": "الحالة",
+          "action": "تحميل"
+        },
+        "status": {
+          "trial": "تجريبية",
+          "paid": "مدفوعة"
+        },
+        "downloadPdf": "PDF"
+      }
+    },
+    "preferences": {
+      "title": "التفضيلات",
+      "subtitle": "إعدادات المؤسسة التي تتحكم في الحضور والصلاحيات.",
+      "saveChange": "حفظ التغييرات",
+      "saving": "جارٍ الحفظ...",
+      "savedMessage": "تم حفظ التفضيلات بنجاح.",
+      "attendance": {
+        "title": "سياسة الحضور",
+        "timezone": "المنطقة الزمنية",
+        "gracePeriod": "فترة السماح (بالدقائق)",
+        "heartbeat": "الفاصل الزمني للتحديث (بالثواني)",
+        "minimumAttendance": "الحد الأدنى للحضور (%)",
+        "toggles": {
+          "trackIdleSeparately": {
+            "label": "تسجيل وقت الخمول بشكل منفصل",
+            "desc": "يتم تسجيله كوقت خمول وليس كغياب."
+          },
+          "allowBreaks": {
+            "label": "السماح بالاستراحات",
+            "desc": "يمكن للأعضاء بدء الاستراحة وإنهاؤها."
+          },
+          "latenessAlerts": {
+            "label": "تنبيهات التأخير للموجهين"
+          }
+        }
+      },
+      "security": {
+        "title": "المظهر والأمان",
+        "toggles": {
+          "darkMode": {
+            "label": "الوضع الداكن"
+          },
+          "arabicInterface": {
+            "label": "الواجهة العربية"
+          },
+          "recordingConsentNotice": {
+            "label": "إشعار الموافقة على التسجيل",
+            "desc": "يظهر للجميع عند بدء التسجيل."
+          },
+          "dailyEmailSummary": {
+            "label": "ملخص يومي عبر البريد الإلكتروني",
+            "desc": "يُرسل الساعة 8:00 صباحًا إلى 3 مستلمين كحد أقصى."
+          },
+          "twoStepVerification": {
+            "label": "التحقق بخطوتين",
+            "desc": "قريبًا."
+          }
+        }
+      },
+      "dangerZone": {
+        "title": "منطقة الخطر",
+        "label": "حذف بيانات الحضور الأقدم من عام",
+        "desc": "لا يمكن التراجع عن هذا الإجراء، وسيتم تسجيله في سجل التدقيق.",
+        "button": "حذف البيانات",
+        "confirm": "اضغط مرة أخرى للتأكيد"
+      },
+      "validation": {
+        "timezone": "المنطقة الزمنية مطلوبة.",
+        "gracePeriod": "يجب أن تكون فترة السماح صفرًا أو أكثر.",
+        "heartbeatSec": "يجب ألا يقل الفاصل الزمني للتحديث عن ثانية واحدة.",
+        "minimumAttendance": "يجب أن تكون نسبة الحد الأدنى للحضور بين 0 و100."
       }
     }
   },

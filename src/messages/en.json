@@ -1449,7 +1449,8 @@
         "public": "Public",
         "private": "Private",
         "invite_only": "Private · Invite only",
-        "guests_allowed": "Guests allowed"
+        "guests_allowed": "Guests allowed",
+        "description": "Choose who can access this room"
       },
       "rulesModal": {
         "subtitle": "Who can enter and what they can use.",
@@ -1530,6 +1531,259 @@
         "cancel": "Keep connected",
         "confirm": "Disconnect",
         "keep": "Keep connected"
+      }
+    },
+    "accessLinks": {
+      "title": "Access links",
+      "description": "Every link is scoped, can expire and can be revoked.",
+      "stats": {
+        "active": "Active links",
+        "guests": "Guests this month",
+        "revoked": "Revoked links"
+      },
+      "columns": {
+        "link": "Link",
+        "type": "Type",
+        "destination": "Destination",
+        "expires": "Expires",
+        "usage": "Usage",
+        "status": "Status",
+        "actions": " "
+      },
+      "types": {
+        "privateSpace": "Private space",
+        "publicGuest": "Public guest",
+        "memberInvite": "Member invite",
+        "passwordless": "Passwordless"
+      },
+      "status": {
+        "active": "Active",
+        "used": "Used",
+        "expired": "Expired",
+        "revoked": "Revoked"
+      },
+      "expiry": {
+        "never": "Never expires",
+        "dec8": "Dec 8",
+        "dec5": "Dec 5",
+        "15minutes": "15 minutes",
+        "nov28": "Nov 28"
+      },
+      "actions": {
+        "create": "Create link",
+        "revoke": "Revoke"
+      },
+      "note": "A private link still requires sign-in and membership. A guest link has an expiry, a participant cap and host approval. A passwordless link works once, for one person.",
+      "empty": "No access links found.",
+      "createDialog": {
+        "title": "Create access link",
+        "description": "Create a new link to share access to a destination.",
+        "destination": "Destination",
+        "destinationPlaceholder": "Enter destination name",
+        "type": "Link type",
+        "typePlaceholder": "Select link type",
+        "expiration": "Expiration",
+        "cancel": "Cancel",
+        "submit": "Create link"
+      }
+    },
+    "students": {
+      "title": "Students",
+      "subtitle": "Finished recordings upload to Google Drive automatically.",
+      "inviteStudents": "Invite students",
+      "csvExport": "CSV export",
+      "searchPlaceholder": "Search students",
+      "cohorts": {
+        "all": "All",
+        "Frontend": "Frontend",
+        "Backend": "Backend",
+        "UI/UX": "UI/UX"
+      },
+      "kpi": {
+        "total": {
+          "label": "Total students",
+          "delta": "▲ 4 this month"
+        },
+        "avgAttendance": {
+          "label": "Avg. attendance",
+          "note": "Minimum 80%"
+        },
+        "belowMin": {
+          "label": "Below minimum",
+          "note": "Need follow-up"
+        },
+        "lateWeek": {
+          "label": "Late arrivals this week",
+          "note": "▼ 3 vs last week"
+        }
+      },
+      "table": {
+        "student": "Student",
+        "cohort": "Cohort",
+        "mentor": "Mentor",
+        "attendance": "Attendance",
+        "late": "Late",
+        "status": "Status"
+      },
+      "status": {
+        "on_track": "On track",
+        "below_min": "Below min.",
+        "watching": "Watching",
+        "under_review": "Under review"
+      },
+      "details": {
+        "subtitle": "Student, {cohort} cohort",
+        "mentor": "Mentor",
+        "mobile": "Mobile",
+        "joined": "Joined",
+        "lastSeen": "Last seen",
+        "attendance": "Attendance",
+        "connected": "Connected",
+        "late": "Late",
+        "last4Weeks": "Last 4 weeks",
+        "openReport": "Open student report",
+        "sendMessage": "Send message"
+      },
+      "legend": {
+        "onTime": "On time",
+        "late": "Late",
+        "absent": "Absent"
+      }
+    },
+    "auditLog": {
+      "title": "Audit log",
+      "subtitle": "Append-only. Shows who changed what, when, and why.",
+      "times": {
+        "yesterday": "Yesterday"
+      },
+      "values": {
+        "Late": "Late",
+        "Excused": "Excused",
+        "Student": "Student",
+        "Mentor": "Mentor"
+      },
+      "items": {
+        "attendanceEdited": {
+          "title": "Mona Adel edited Youssef Kamal's attendance",
+          "reason": "Reason: internet outage, ticket #4471"
+        },
+        "recordingStarted": {
+          "title": "Hany Fathy started a recording in Studio A"
+        },
+        "scheduleChanged": {
+          "title": "Mona Adel changed the Frontend schedule"
+        },
+        "driveReconnected": {
+          "title": "Mona Adel reconnected Google Drive"
+        },
+        "promotedToMentor": {
+          "title": "Layla Mansour was promoted to mentor"
+        },
+        "guestLinkExpired": {
+          "title": "Guest link cirvo.app/g/nov-demo expired"
+        },
+        "sessionsRevoked": {
+          "title": "Mona Adel revoked Ziad Morsy's sessions on all devices",
+          "reason": "Reason: phone changed"
+        }
+      }
+    },
+    "billing": {
+      "title": "Plan & billing",
+      "subtitle": "You're on the Academy trial.",
+      "usage": {
+        "title": "Usage this month",
+        "items": {
+          "seats": "Seats",
+          "spaces": "Spaces",
+          "recordingStorage": "Recording storage",
+          "guestMinutes": "Guest minutes"
+        }
+      },
+      "currentPlan": {
+        "label": "Current plan",
+        "name": "Academy, trial",
+        "note": "9 days left. Then $8 per seat per month.",
+        "addPayment": "Add payment method",
+        "comparePlans": "Compare plans"
+      },
+      "invoices": {
+        "title": "Invoices",
+        "columns": {
+          "month": "Month",
+          "plan": "Plan",
+          "amount": "Amount",
+          "status": "Status",
+          "action": "Download"
+        },
+        "status": {
+          "trial": "Trial",
+          "paid": "Paid"
+        },
+        "downloadPdf": "PDF"
+      }
+    },
+    "preferences": {
+      "title": "Preferences",
+      "subtitle": "Organization rules that shape attendance and access.",
+      "saveChange": "Save changes",
+      "saving": "Saving...",
+      "savedMessage": "Preferences saved successfully.",
+      "attendance": {
+        "title": "Attendance policy",
+        "timezone": "Time zone",
+        "gracePeriod": "Grace period (min)",
+        "heartbeat": "Heartbeat interval (sec)",
+        "minimumAttendance": "Minimum attendance (%)",
+        "toggles": {
+          "trackIdleSeparately": {
+            "label": "Track idle time separately",
+            "desc": "Shown as idle, not absent."
+          },
+          "allowBreaks": {
+            "label": "Allow breaks",
+            "desc": "Members can start and end a break."
+          },
+          "latenessAlerts": {
+            "label": "Lateness alerts for mentors"
+          }
+        }
+      },
+      "security": {
+        "title": "Appearance & security",
+        "toggles": {
+          "darkMode": {
+            "label": "Dark mode"
+          },
+          "arabicInterface": {
+            "label": "Arabic interface"
+          },
+          "recordingConsentNotice": {
+            "label": "Recording consent notice",
+            "desc": "Shown to everyone when a recording starts."
+          },
+          "dailyEmailSummary": {
+            "label": "Daily email summary",
+            "desc": "Sent at 8:00 AM to up to 3 recipients."
+          },
+          "twoStepVerification": {
+            "label": "Two-step verification",
+            "desc": "Coming soon."
+          }
+        }
+      },
+      "dangerZone": {
+        "title": "Danger zone",
+        "label": "Delete attendance data older than one year",
+        "desc": "This action cannot be undone and will be recorded in the audit log.",
+        "button": "Delete data",
+        "confirm": "Click again to confirm"
+      },
+      "validation": {
+        "timezone": "Time zone is required.",
+        "gracePeriod": "Grace period must be 0 or higher.",
+        "heartbeatSec": "Heartbeat interval must be at least 1 second.",
+        "minimumAttendance": "Minimum attendance must be between 0 and 100."
       }
     }
   },

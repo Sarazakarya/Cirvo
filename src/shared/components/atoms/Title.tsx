@@ -11,7 +11,9 @@ interface Props {
     | "white"
     | "black"
     | "purple"
-    | "blue";
+    | "blue"
+    | "green"
+    | "orange";
   className?: string;
   children: React.ReactNode;
   isCenter?: boolean;
@@ -45,12 +47,14 @@ export default function Title({
     black: "ds-text-black",
     purple: "ds-text-purple",
     blue: "ds-text-blue",
+    green: "text-[#16a36a]",
+    orange: "text-[#d97706]",
   };
 
   return (
     <Tag
       className={cn(
-        "font-extrabold  capitalize",
+        "font-extrabold capitalize",
         sizes[size],
         variants[variant],
         isCenter && "text-center",
