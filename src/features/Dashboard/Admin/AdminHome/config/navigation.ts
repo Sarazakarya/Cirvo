@@ -1,7 +1,9 @@
 import {
+  CheckCircle2,
   CreditCard,
   DoorOpen,
   GraduationCap,
+  Home,
   LayoutDashboard,
   ListChecks,
   Link2,
@@ -27,7 +29,13 @@ export interface NavItemConfig {
 }
 
 export interface NavSection {
-  key: "attendance" | "workspace" | "organization" | null;
+  key:
+    | "attendance"
+    | "workspace"
+    | "organization"
+    | "myWork"
+    | "myAccount"
+    | null;
   items: NavItemConfig[];
 }
 
@@ -80,8 +88,50 @@ const ADMIN_NAV: NavSection[] = [
   },
 ];
 
+const MENTOR_NAV: NavSection[] = [
+  {
+    key: null,
+    items: [
+      { key: "home", href: "/mentor", icon: Home, exact: true },
+      { key: "virtualOffice", href: "/mentor/virtual-office", icon: Building2 },
+      {
+        key: "message",
+        href: "/mentor/messages",
+        icon: MessageSquare,
+        badge: 2,
+        badgeTone: "brand",
+      },
+    ],
+  },
+  {
+    key: "myWork",
+    items: [
+      { key: "mySessions", href: "/mentor/my-sessions", icon: CalendarDays },
+      {
+        key: "studentAttendance",
+        href: "/mentor/student-attendance",
+        icon: ListChecks,
+        badge: 2,
+        badgeTone: "warning",
+      },
+      { key: "recording", href: "/mentor/recording", icon: Video },
+    ],
+  },
+  {
+    key: "myAccount",
+    items: [
+      {
+        key: "myAttendance",
+        href: "/mentor/my-attendance",
+        icon: CheckCircle2,
+      },
+      { key: "preferences", href: "/mentor/preferences", icon: Settings },
+    ],
+  },
+];
+
 export const NAV_BY_ROLE: Record<Role, NavSection[]> = {
   admin: ADMIN_NAV,
-  mentor: [],
+  mentor: MENTOR_NAV,
   student: [],
 };

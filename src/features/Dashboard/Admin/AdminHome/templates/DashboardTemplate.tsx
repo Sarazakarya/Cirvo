@@ -1,19 +1,21 @@
 import type { ReactNode } from "react";
 import DashboardTopbar from "../organisms/DashboardTopbar";
 import SidebarContent from "../organisms/SidebarContent";
-import { SessionUser } from "../data/session";
+import { Role, SessionUser } from "../data/session";
 
 const DashboardTemplate = ({
   user,
+  role,
   children,
 }: {
   user: SessionUser;
+  role?: Role;
   children: ReactNode;
 }) => (
   <div className="bg-background flex min-h-screen">
     <aside className="bg-sidebar hidden w-64 shrink-0 border-e border-border lg:block">
       <div className="sticky top-0 h-screen">
-        <SidebarContent user={user} />
+        <SidebarContent user={user} role={role ?? user.role} />
       </div>
     </aside>
 

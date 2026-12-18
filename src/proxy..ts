@@ -25,12 +25,10 @@ export function proxy(req: NextRequest) {
 
   const isPublicPage = publicPages.includes(path);
 
-  // Authenticated users cannot access guest pages
   if (hasToken && isGuestPage) {
     return NextResponse.redirect(new URL("/", req.url));
   }
 
-  // Guests cannot access protected pages
   if (!hasToken && !isPublicPage && !isGuestPage) {
     return NextResponse.redirect(new URL("/sign-in", req.url));
   }

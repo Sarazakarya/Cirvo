@@ -8,7 +8,21 @@
     "help": "المساعدة",
     "signIn": "تسجيل الدخول",
     "startFree": "ابدأ مجانًا",
-    "openMenu": "فتح القائمة"
+    "openMenu": "فتح القائمة",
+    "sections": {
+      "myWork": "عملي",
+      "myAccount": "حسابي"
+    },
+    "items": {
+      "home": "الرئيسية",
+      "virtualOffice": "المكتب الافتراضي",
+      "message": "الرسائل",
+      "mySessions": "جلساتي",
+      "studentAttendance": "حضور الطلاب",
+      "recording": "التسجيلات",
+      "myAttendance": "حضوري",
+      "preferences": "التفضيلات"
+    }
   },
   "home": {
     "hero": {
@@ -1867,6 +1881,51 @@
         "gracePeriod": "يجب أن تكون فترة السماح صفرًا أو أكثر.",
         "heartbeatSec": "يجب ألا يقل الفاصل الزمني للتحديث عن ثانية واحدة.",
         "minimumAttendance": "يجب أن تكون نسبة الحد الأدنى للحضور بين 0 و100."
+      }
+    },
+    "mentorHome": {
+      "greeting": "مساء الخير، {{name}}",
+      "subtitle": "لديك {{sessionsCount}} جلسات اليوم و{{studentsCount}} طلاب في دفعة الواجهة الأمامية (Frontend).",
+      "nextSession": {
+        "nextIn": "جلستك القادمة بعد {minutes} دقيقة",
+        "title": "{cohort}، {start} – {end}",
+        "meta": "{room}، يُتوقع حضور {expected} طلاب، فترة سماح {grace} دقائق",
+        "join": "انضم إلى الجلسة",
+        "viewStudents": "عرض الطلاب"
+      },
+      "stats": {
+        "presentNow": "طلابك الحاضرون الآن",
+        "ofTotal": "من أصل {total}",
+        "lateToday": "متأخرون اليوم",
+        "afterGrace": "بعد فترة السماح",
+        "attendanceMonth": "حضورك هذا الشهر",
+        "minimum": "الحد الأدنى {value}%",
+        "recordings": "تسجيلات هذا الأسبوع",
+        "uploadedToDrive": "تم رفعها إلى Drive"
+      },
+      "sessions": {
+        "title": "جلسات اليوم",
+        "officeHours": "ساعات مكتبية",
+        "frontendCohort": "دفعة الواجهة الأمامية",
+        "slot": "{start} – {end}، {room}",
+        "status": {
+          "done": "مكتملة",
+          "next": "التالية"
+        }
+      },
+      "followUp": {
+        "title": "طلاب يحتاجون إلى متابعة",
+        "viewAll": "عرض الكل",
+        "details": {
+          "lateTwice": "تأخرت {minutes} دقيقة مرتين هذا الأسبوع",
+          "belowMinimum": "نسبة الحضور {percent}%، أقل من الحد الأدنى",
+          "reviewRequest": "طلبت مراجعة حضور {date}"
+        },
+        "chips": {
+          "late": "متأخر",
+          "belowMinimum": "أقل من الحد الأدنى",
+          "underReview": "قيد المراجعة"
+        }
       }
     }
   },

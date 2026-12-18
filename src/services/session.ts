@@ -8,11 +8,13 @@ export interface SessionUser {
   timezone: string;
 }
 
-export async function getCurrentUser(): Promise<SessionUser> {
+export async function getCurrentUser(
+  role: Role = "admin",
+): Promise<SessionUser> {
   return {
     name: "Sara Al-Amri",
     initials: "SA",
-    role: "admin",
+    role,
     workspace: "Mentorship HQ",
     timezone: "Asia/Riyadh",
   };

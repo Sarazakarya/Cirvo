@@ -8,7 +8,21 @@
     "help": "Help",
     "signIn": "Sign in",
     "startFree": "Start free",
-    "openMenu": "Open menu"
+    "openMenu": "Open menu",
+    "sections": {
+      "myWork": "My work",
+      "myAccount": "My account"
+    },
+    "items": {
+      "home": "Home",
+      "virtualOffice": "Virtual office",
+      "message": "Message",
+      "mySessions": "My sessions",
+      "studentAttendance": "Student attendance",
+      "recording": "Recording",
+      "myAttendance": "My attendance",
+      "preferences": "Preferences"
+    }
   },
   "home": {
     "hero": {
@@ -1784,6 +1798,60 @@
         "gracePeriod": "Grace period must be 0 or higher.",
         "heartbeatSec": "Heartbeat interval must be at least 1 second.",
         "minimumAttendance": "Minimum attendance must be between 0 and 100."
+      }
+    },
+    "mentorHome": {
+      "greeting": {
+        "morning": "Good morning, {name}",
+        "afternoon": "Good afternoon, {name}",
+        "evening": "Good evening, {name}"
+      },
+      "subtitle": "لديك {sessions} جلسات اليوم و{students} طلاب في دفعة {cohort}.",
+      "nextSession": {
+        "nextIn": "Your next session, in {minutes} min",
+        "title": "{cohort}, {start} – {end}",
+        "meta": "{room}, {expected} students expected, {grace} min grace",
+        "join": "Join session",
+        "viewStudents": "view students"
+      },
+      "stats": {
+        "presentNow": "Your students present now",
+        "ofTotal": "of {total}",
+        "lateToday": "Late today",
+        "afterGrace": "After grace",
+        "attendanceMonth": "Your attendance this month",
+        "minimum": "Minimum {value}%",
+        "recordings": "This week's recordings",
+        "uploadedToDrive": "Uploaded to Drive"
+      },
+      "followUp": {
+        "title": "Students needing follow-up",
+        "viewAll": "View all",
+        "details": {
+          "lateTwice": "Late {minutes} min twice this week",
+          "belowMinimum": "{percent}% attendance, below the minimum",
+          "reviewRequest": "Requested a review of {date} attendance"
+        },
+        "chips": {
+          "late": "Late",
+          "belowMinimum": "Below minimum",
+          "underReview": "Under review"
+        }
+      },
+      "sessions": {
+        "title": "Today's sessions",
+        "officeHours": "Office hours",
+        "frontendCohort": "Frontend cohort",
+        "slot": "{start} – {end}, {room}",
+        "status": {
+          "done": "Done",
+          "next": "Next"
+        }
+      },
+      "chips": {
+        "late": "Late",
+        "belowMinimum": "Below minimum",
+        "underReview": "Under review"
       }
     }
   },
