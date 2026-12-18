@@ -1,8 +1,6 @@
-
 import { getSeoMetadata } from "@/core/seo/getSeoMetadata";
-import VirtualOfficeTemplate from "@/features/Dashboard/Admin/Virtual/templates/VirtualOfficeTemplate";
+import VirtualOfficeTemplate from "@/features/Dashboard/(Admin)/Virtual/templates/VirtualOfficeTemplate";
 import { getCurrentUser } from "@/services/session";
-
 
 export const metadata = getSeoMetadata({
   title: "Virtual · Cirvo",

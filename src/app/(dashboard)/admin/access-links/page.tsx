@@ -1,5 +1,6 @@
 import { getSeoMetadata } from "@/core/seo/getSeoMetadata";
-import AccessLinksTemplate from "@/features/Dashboard/Admin/AccessLinks/templates/AccessLinksTemplate";
+import AccessLinksTemplate from "@/features/Dashboard/(Admin)/AccessLinks/templates/AccessLinksTemplate";
+
 export const metadata = getSeoMetadata({
   title: "Access Link · Cirvo",
 });
