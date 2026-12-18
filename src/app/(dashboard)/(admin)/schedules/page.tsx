@@ -1,5 +1,5 @@
 import { getSeoMetadata } from "@/core/seo/getSeoMetadata";
-import SchedulesTemplate from "@/features/Dashboard/(Admin)/Schedules/templates/SchedulesTemplate";
+import SchedulesTemplate from "@/features/Dashboard/Admin/Schedules/templates/SchedulesTemplate";
 import { getCurrentUser } from "@/services/session";
 
 export const metadata = getSeoMetadata({

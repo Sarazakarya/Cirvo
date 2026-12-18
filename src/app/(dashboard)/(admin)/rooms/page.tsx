@@ -1,5 +1,5 @@
 import { getSeoMetadata } from "@/core/seo/getSeoMetadata";
-import RoomsTemplate from "@/features/Dashboard/(Admin)/rooms/templates/RoomsTemplate";
+import RoomsTemplate from "@/features/Dashboard/Admin/rooms/templates/RoomsTemplate";
 
 export const metadata = getSeoMetadata({
   title: "Rooms · Cirvo",
