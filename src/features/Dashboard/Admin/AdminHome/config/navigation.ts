@@ -114,7 +114,7 @@ const MENTOR_NAV: NavSection[] = [
         badge: 2,
         badgeTone: "warning",
       },
-      { key: "recording", href: "/mentor/recording", icon: Video },
+      { key: "recordings", href: "/mentor/recordings", icon: Video },
     ],
   },
   {

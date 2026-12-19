@@ -19,7 +19,7 @@
       "message": "Message",
       "mySessions": "My sessions",
       "studentAttendance": "Student attendance",
-      "recording": "Recording",
+      "recordings": "Recording",
       "myAttendance": "My attendance",
       "preferences": "Preferences"
     }
@@ -1852,6 +1852,133 @@
         "late": "Late",
         "belowMinimum": "Below minimum",
         "underReview": "Under review"
+      }
+    },
+    "mySessions": {
+      "title": "My sessions",
+      "subtitle": "Sessions you host this week. Recording is available when your organization allows it.",
+      "tabs": {
+        "thisWeek": "This week",
+        "nextWeek": "Next week",
+        "past": "Past"
+      },
+      "status": {
+        "done": "Done",
+        "today": "Today",
+        "upcoming": "Upcoming"
+      },
+      "timeAndRoom": "{range}, {room}",
+      "summary": {
+        "attended": "{attended} of {total} attended",
+        "joined": "{count, plural, =0 {No students joined} one {# student joined} other {# students joined}}",
+        "expected": "{count} expected"
+      },
+      "actions": {
+        "recording": "Recording",
+        "join": "Join",
+        "details": "Details"
+      },
+      "empty": "No sessions here yet."
+    },
+    "mentorAttendance": {
+      "title": "Attendance",
+      "subtitle": "Your punctuality, sessions attended, and attendance history.",
+      "kpi": {
+        "punctuality": {
+          "label": "Punctuality rate",
+          "delta": "▲ 2%"
+        },
+        "sessions": {
+          "label": "Sessions attended"
+        },
+        "avgLateness": {
+          "label": "Avg. lateness",
+          "value": "1 min"
+        },
+        "connectedHours": {
+          "label": "Connected hours"
+        }
+      },
+      "calendar": {
+        "monthTitle": "December 2026",
+        "days": {
+          "sat": "Sat",
+          "sun": "Sun",
+          "mon": "Mon",
+          "tue": "Tue",
+          "wed": "Wed",
+          "thu": "Thu",
+          "fri": "Fri"
+        }
+      },
+      "sessions": {
+        "title": "Recent sessions"
+      },
+      "status": {
+        "excused": "Excused",
+        "partial": "Partial",
+        "absent": "Absent",
+        "late": "Late",
+        "lateMinutes": "Late {minutes} min",
+        "on_time": "On time"
+      }
+    },
+    "studentsAttendance": {
+      "title": "Students' attendance",
+      "subtitle": "Frontend cohort, today. Admins make changes; you can request one with a reason.",
+      "exportCsv": "Export CV",
+      "roleStudent": "Student",
+      "requestEdit": "Request edit",
+      "requested": "Requested",
+      "minutesValue": "{count} min",
+      "requestSentNotice": "Edit request sent for {name} ({status}).",
+      "kpi": {
+        "present": {
+          "label": "Present",
+          "ofTotal": "of {total}"
+        },
+        "late": {
+          "label": "Late"
+        },
+        "absent": {
+          "label": "Absent"
+        },
+        "avgConnected": {
+          "label": "Avg. connected"
+        }
+      },
+      "table": {
+        "student": "Student",
+        "schedule": "Schedule",
+        "firstJoin": "First join",
+        "lateness": "Lateness",
+        "connected": "Connected",
+        "status": "Status",
+        "action": "Action"
+      },
+      "status": {
+        "on_time": "On time",
+        "excused": "Excused",
+        "late": "Late",
+        "absent": "Absent",
+        "partial": "Partial"
+      },
+      "requestModal": {
+        "successMessage": "Your attendance edit request has been submitted successfully.",
+        "errorMessage": "Something went wrong. Please try again.",
+        "title": "Request attendance edit",
+        "subtitle": "Send a change request for {name} to an admin.",
+        "statusLabel": "Requested status",
+        "reasonLabel": "Reason",
+        "reasonPlaceholder": "Explain why this attendance record should be updated...",
+        "cancel": "Cancel",
+        "submit": "Send request",
+        "submitting": "Sending...",
+        "validation": {
+          "statusRequired": "Please select a status.",
+          "reasonMin": "Reason must be at least 5 characters.",
+          "reasonMax": "Reason must be at most 300 characters."
+        }
       }
     }
   },

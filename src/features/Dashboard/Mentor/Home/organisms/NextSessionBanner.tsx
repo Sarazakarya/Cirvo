@@ -12,13 +12,13 @@ const NextSessionBanner = () => {
   const locale = useLocale();
 
   return (
-    <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-gradient-to-r from-[#0e7490] via-[#0b3a5c] to-[#0b1230] p-5 text-white sm:p-6">
+    <section className=" flex flex-wrap items-center justify-between gap-4 rounded-xl bg-gradient-to-r from-[#0e7490] via-[#0b3a5c] to-[#0b1230] p-5 text-white sm:p-6">
       <div className="space-y-1">
         <Text size="xs" className="text-white/70">
           {t("nextIn", { minutes: NEXT_SESSION.startsInMinutes })}
         </Text>
 
-        <Title as="h3" size="xl" className="font-bold text-white">
+        <Title as="h3" size="xl" variant="white">
           {t("title", {
             cohort: tt(NEXT_SESSION.cohort),
             start: formatClock(NEXT_SESSION.start, locale),

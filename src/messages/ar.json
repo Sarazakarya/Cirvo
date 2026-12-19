@@ -19,7 +19,7 @@
       "message": "الرسائل",
       "mySessions": "جلساتي",
       "studentAttendance": "حضور الطلاب",
-      "recording": "التسجيلات",
+      "recordings": "التسجيلات",
       "myAttendance": "حضوري",
       "preferences": "التفضيلات"
     }
@@ -1925,6 +1925,133 @@
           "late": "متأخر",
           "belowMinimum": "أقل من الحد الأدنى",
           "underReview": "قيد المراجعة"
+        }
+      }
+    },
+    "mySessions": {
+      "title": "جلساتي",
+      "subtitle": "الجلسات التي تستضيفها هذا الأسبوع. التسجيل متاح عندما تسمح به مؤسستك.",
+      "tabs": {
+        "thisWeek": "هذا الأسبوع",
+        "nextWeek": "الأسبوع القادم",
+        "past": "السابقة"
+      },
+      "status": {
+        "done": "منتهية",
+        "today": "اليوم",
+        "upcoming": "قادمة"
+      },
+      "timeAndRoom": "{range}، {room}",
+      "summary": {
+        "attended": "حضر {attended} من {total}",
+        "joined": "{count, plural, =0 {لم ينضم أي طالب} one {انضم طالب واحد} two {انضم طالبان} few {انضم # طلاب} many {انضم # طالبًا} other {انضم # طالب}}",
+        "expected": "المتوقع {count}"
+      },
+      "actions": {
+        "recording": "التسجيل",
+        "join": "انضمام",
+        "details": "التفاصيل"
+      },
+      "empty": "لا توجد جلسات هنا بعد."
+    },
+    "mentorAttendance": {
+      "title": "الحضور",
+      "subtitle": "معدل التزامك بالمواعيد، الجلسات التي حضرتها، وسجل الحضور.",
+      "kpi": {
+        "punctuality": {
+          "label": "معدل الالتزام",
+          "delta": "▲ 2%"
+        },
+        "sessions": {
+          "label": "الجلسات المحضورة"
+        },
+        "avgLateness": {
+          "label": "متوسط التأخير",
+          "value": "1 دقيقة"
+        },
+        "connectedHours": {
+          "label": "ساعات الاتصال"
+        }
+      },
+      "calendar": {
+        "monthTitle": "ديسمبر 2026",
+        "days": {
+          "sat": "سبت",
+          "sun": "أحد",
+          "mon": "إثنين",
+          "tue": "ثلاثاء",
+          "wed": "أربعاء",
+          "thu": "خميس",
+          "fri": "جمعة"
+        }
+      },
+      "sessions": {
+        "title": "الجلسات الأخيرة"
+      },
+      "status": {
+        "excused": "بعذر",
+        "partial": "جزئي",
+        "absent": "غائب",
+        "late": "متأخر",
+        "lateMinutes": "تأخر {minutes} د",
+        "on_time": "في الموعد"
+      }
+    },
+    "studentsAttendance": {
+      "title": "حضور الطلاب",
+      "subtitle": "مسار Frontend، اليوم. يقوم المسؤولون بالتعديلات؛ يمكنك إرسال طلب تعديل مع ذكر السبب.",
+      "exportCsv": "تصدير CSV",
+      "roleStudent": "طالب",
+      "requestEdit": "طلب تعديل",
+      "requested": "تم الطلب",
+      "minutesValue": "{count} د",
+      "requestSentNotice": "تم إرسال طلب التعديل الخاص بـ {name} ({status}).",
+      "kpi": {
+        "present": {
+          "label": "الحضور",
+          "ofTotal": "من {total}"
+        },
+        "late": {
+          "label": "المتأخرون"
+        },
+        "absent": {
+          "label": "الغياب"
+        },
+        "avgConnected": {
+          "label": "متوسط الاتصال"
+        }
+      },
+      "table": {
+        "student": "الطالب",
+        "schedule": "الموعد",
+        "firstJoin": "أول دخول",
+        "lateness": "التأخير",
+        "connected": "مدة الاتصال",
+        "status": "الحالة",
+        "action": "إجراء"
+      },
+      "status": {
+        "on_time": "في الموعد",
+        "excused": "بعذر",
+        "late": "متأخر",
+        "absent": "غائب",
+        "partial": "جزئي"
+      },
+      "requestModal": {
+        "successMessage": "تم إرسال طلب تعديل الحضور بنجاح.",
+        "errorMessage": "حدث خطأ أثناء إرسال الطلب. برجاء المحاولة مرة أخرى.",
+        "title": "طلب تعديل حضور",
+        "subtitle": "إرسال طلب تغيير سجل {name} إلى المسؤول.",
+        "statusLabel": "الحالة المطلوبة",
+        "reasonLabel": "السبب",
+        "reasonPlaceholder": "وضّح سبب طلب تعديل سجل الحضور...",
+        "cancel": "إلغاء",
+        "submit": "إرسال الطلب",
+        "submitting": "جارٍ الإرسال...",
+        "validation": {
+          "statusRequired": "يرجى اختيار الحالة.",
+          "reasonMin": "يجب أن يحتوي السبب على 5 أحرف على الأقل.",
+          "reasonMax": "يجب ألا يزيد السبب عن 300 حرف."
         }
       }
     }
