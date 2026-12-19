@@ -13,7 +13,7 @@ const MentorAttendanceSection = () => {
   const t = useTranslations("dashboard.mentorAttendance");
 
   return (
-    <section className="mx-auto w-full max-w-6xl space-y-6 px-6 py-8">
+    <section className="space-y-6 ">
       <div>
         <Title
           as="h1"
