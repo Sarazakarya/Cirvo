@@ -11,9 +11,11 @@
     "openMenu": "فتح القائمة",
     "sections": {
       "myWork": "عملي",
-      "myAccount": "حسابي"
+      "myAccount": "حسابي",
+      "myStudies": "دراستي"
     },
     "items": {
+      "overview": "نظرة عامة",
       "home": "الرئيسية",
       "virtualOffice": "المكتب الافتراضي",
       "message": "الرسائل",
@@ -21,7 +23,8 @@
       "studentAttendance": "حضور الطلاب",
       "recordings": "التسجيلات",
       "myAttendance": "حضوري",
-      "preferences": "التفضيلات"
+      "preferences": "التفضيلات",
+      "mySchedules": "جدولي"
     }
   },
   "home": {
@@ -2049,6 +2052,152 @@
         "submit": "إرسال الطلب",
         "submitting": "جارٍ الإرسال...",
         "validation": {
+          "statusRequired": "يرجى اختيار الحالة.",
+          "reasonMin": "يجب أن يحتوي السبب على 5 أحرف على الأقل.",
+          "reasonMax": "يجب ألا يزيد السبب عن 300 حرف."
+        }
+      }
+    },
+    "studentHome": {
+      "greeting": "أهلًا {name}",
+      "subtitle": "مسار Frontend. المرشد الخاص بك هو عمر حداد.",
+      "banner": {
+        "countdown": "جلستك القادمة بعد 25 دقيقة",
+        "sessionTitle": "مسار Frontend، 6:00 مساءً – 10:00 مساءً",
+        "meta": "استوديو A مع عمر حداد، فترة سماح 10 دقائق",
+        "cta": "دخول المكتب"
+      },
+      "kpi": {
+        "rate": {
+          "label": "نسبة حضوري",
+          "threshold": "أعلى من الحد الأدنى 80%"
+        },
+        "timesLate": {
+          "label": "مرات التأخير",
+          "period": "هذا الشهر"
+        },
+        "connectedHours": {
+          "label": "ساعات الاتصال",
+          "scheduled": "من 76 ساعة مجدولة"
+        },
+        "sessionsLeft": {
+          "label": "الجلسات المتبقية هذا الأسبوع"
+        }
+      },
+      "scheduleToday": {
+        "title": "جدولي اليوم",
+        "fullSchedule": "الجدول الكامل",
+        "sessionName": "مسار Frontend",
+        "sessionMeta": "6:00 مساءً – 10:00 مساءً، استوديو A",
+        "nextBadge": "التالي",
+        "attendanceNote": "يُحتسب الحضور من أول دخول موثّق. إذا انقطع الاتصال يمكنك إعادة الدخول — ولن يُحتسب الوقت مرتين."
+      },
+      "fromMentor": {
+        "title": "رسالة من المرشد",
+        "mentorName": "عمر حداد",
+        "timeAgo": "منذ ساعتين",
+        "message": "اليوم سنراجع مشروع الداشبورد. جهّز الشاشة التي ستعرضها قبل الساعة 6."
+      },
+      "newRecordings": {
+        "title": "تسجيلات جديدة",
+        "allRecordings": "كل التسجيلات",
+        "watch": "مشاهدة",
+        "items": {
+          "nov29": "مسار Frontend، 29 نوفمبر",
+          "nov28": "مسار Frontend، 28 نوفمبر"
+        }
+      }
+    },
+    "studentSchedule": {
+      "title": "جدولي",
+      "subtitle": "مواعيدك الأسبوعية بتوقيت القاهرة. ستصلك إشعارات في حال حدوث أي تغيير.",
+      "close": "إغلاق",
+      "enterOffice": "دخول المكتب",
+      "switcher": {
+        "label": "أسبوع الجدول",
+        "thisWeek": "هذا الأسبوع",
+        "nextWeek": "الأسبوع القادم"
+      },
+      "days": {
+        "sat": "سبت",
+        "sun": "أحد",
+        "mon": "إثنين",
+        "tue": "ثلاثاء",
+        "wed": "أربعاء",
+        "thu": "خميس",
+        "fri": "جمعة"
+      },
+      "events": {
+        "frontendCohort": "مسار Frontend",
+        "officeHoursOptional": "ساعات مكتبية (اختياري)",
+        "projectReview": "مراجعة المشروع"
+      },
+      "locations": {
+        "studioA": "استوديو A مع عمر حداد",
+        "mentorDesk": "مكتب المرشد · أسئلة اختيارية",
+        "reviewRoom": "غرفة المراجعة B"
+      }
+    },
+    "studentAttendanceReview": {
+      "title": "حضوري",
+      "subtitle": "إذا بدت الحالة غير صحيحة، أرسل طلب مراجعة مع ذكر السبب ليصل إلى المسؤول.",
+      "requestReview": "طلب مراجعة",
+      "recentSessionsTitle": "الجلسات الأخيرة",
+      "lateMinutesBadge": "متأخر {count} د",
+      "reviewRequestSent": "تم إرسال طلب المراجعة",
+      "reviewSentNotice": "تم إرسال طلب مراجعة ليوم {date} ({status}).",
+      "periods": {
+        "this_month": "هذا الشهر",
+        "last_month": "الشهر الماضي"
+      },
+      "kpi": {
+        "rate": {
+          "label": "نسبة الحضور",
+          "sub": "أعلى من الحد الأدنى"
+        },
+        "onTime": "في الموعد",
+        "late": "متأخر",
+        "absent": "غائب",
+        "excused": "بعذر"
+      },
+      "calendar": {
+        "monthTitle": "ديسمبر 2026",
+        "days": {
+          "sat": "سبت",
+          "sun": "أحد",
+          "mon": "إثنين",
+          "tue": "ثلاثاء",
+          "wed": "أربعاء",
+          "thu": "خميس",
+          "fri": "جمعة"
+        }
+      },
+      "sessions": {
+        "cohortJoin858": "مسار Frontend، أول دخول 8:58 ص",
+        "cohortJoin912": "مسار Frontend، أول دخول 9:12 ص",
+        "projectReview603": "مراجعة المشروع، أول دخول 6:03 م",
+        "cohortConnected140": "مسار Frontend، مدة الاتصال 1 س 40 د",
+        "cohortNoJoin": "مسار Frontend، لم يتم الدخول"
+      },
+      "status": {
+        "excused": "بعذر",
+        "partial": "جزئي",
+        "absent": "غائب",
+        "late": "متأخر",
+        "on_time": "في الموعد"
+      },
+      "modal": {
+        "title": "طلب مراجعة حضور",
+        "subtitle": "اختر الجلسة ووضّح سبب طلب مراجعة الحالة من قِبل المسؤول.",
+        "sessionLabel": "الجلسة",
+        "statusLabel": "الحالة المطلوبة",
+        "reasonLabel": "السبب",
+        "reasonPlaceholder": "وضّح ما حدث مع اتصالك أو حضورك...",
+        "cancel": "إلغاء",
+        "submit": "إرسال طلب المراجعة",
+        "submitting": "جارٍ الإرسال...",
+        "validation": {
+          "sessionRequired": "يرجى اختيار الجلسة.",
           "statusRequired": "يرجى اختيار الحالة.",
           "reasonMin": "يجب أن يحتوي السبب على 5 أحرف على الأقل.",
           "reasonMax": "يجب ألا يزيد السبب عن 300 حرف."

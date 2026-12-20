@@ -1,21 +1,21 @@
 import {
+  Building2,
+  CalendarDays,
   CheckCircle2,
   CreditCard,
   DoorOpen,
   GraduationCap,
   Home,
   LayoutDashboard,
-  ListChecks,
   Link2,
+  ListChecks,
   type LucideIcon,
   MessageSquare,
-  CalendarDays,
   ScrollText,
   Settings,
   TrendingUp,
   Users,
   Video,
-  Building2,
 } from "lucide-react";
 import { Role } from "../data/session";
 
@@ -34,6 +34,7 @@ export interface NavSection {
     | "workspace"
     | "organization"
     | "myWork"
+    | "myStudies"
     | "myAccount"
     | null;
   items: NavItemConfig[];
@@ -130,8 +131,47 @@ const MENTOR_NAV: NavSection[] = [
   },
 ];
 
+const STUDENT_NAV: NavSection[] = [
+  {
+    key: null,
+    items: [
+      { key: "overview", href: "/student", icon: LayoutDashboard, exact: true },
+      {
+        key: "virtualOffice",
+        href: "/student/virtual-office",
+        icon: Building2,
+      },
+      {
+        key: "message",
+        href: "/student/messages",
+        icon: MessageSquare,
+        badge: 1,
+        badgeTone: "brand",
+      },
+    ],
+  },
+  {
+    key: "myStudies",
+    items: [
+      { key: "mySchedules", href: "/student/my-schedules", icon: CalendarDays },
+      {
+        key: "myAttendance",
+        href: "/student/my-attendance",
+        icon: CheckCircle2,
+      },
+      { key: "recordings", href: "/student/recordings", icon: Video },
+    ],
+  },
+  {
+    key: "myAccount",
+    items: [
+      { key: "preferences", href: "/student/preferences", icon: Settings },
+    ],
+  },
+];
+
 export const NAV_BY_ROLE: Record<Role, NavSection[]> = {
   admin: ADMIN_NAV,
   mentor: MENTOR_NAV,
-  student: [],
+  student: STUDENT_NAV,
 };

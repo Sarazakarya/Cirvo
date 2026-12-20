@@ -11,9 +11,11 @@
     "openMenu": "Open menu",
     "sections": {
       "myWork": "My work",
-      "myAccount": "My account"
+      "myAccount": "My account",
+      "myStudies": "My studies"
     },
     "items": {
+      "overview": "Overview",
       "home": "Home",
       "virtualOffice": "Virtual office",
       "message": "Message",
@@ -21,7 +23,8 @@
       "studentAttendance": "Student attendance",
       "recordings": "Recording",
       "myAttendance": "My attendance",
-      "preferences": "Preferences"
+      "preferences": "Preferences",
+      "mySchedules": "My schedules"
     }
   },
   "home": {
@@ -1976,6 +1979,152 @@
         "submitting": "Sending...",
         "validation": {
           "statusRequired": "Please select a status.",
+          "reasonMin": "Reason must be at least 5 characters.",
+          "reasonMax": "Reason must be at most 300 characters."
+        }
+      }
+    },
+    "studentHome": {
+      "greeting": "Hi {name}",
+      "subtitle": "Frontend cohort. Your mentor is Omar Haddad.",
+      "banner": {
+        "countdown": "Your next session, in 25 min",
+        "sessionTitle": "Frontend cohort, 6:00 PM – 10:00 PM",
+        "meta": "Studio A with Omar Haddad, 10 min grace",
+        "cta": "Enter the office"
+      },
+      "kpi": {
+        "rate": {
+          "label": "My attendance rate",
+          "threshold": "Above the 80% minimum"
+        },
+        "timesLate": {
+          "label": "Times late",
+          "period": "This month"
+        },
+        "connectedHours": {
+          "label": "Connected hours",
+          "scheduled": "of 76h scheduled"
+        },
+        "sessionsLeft": {
+          "label": "Sessions left this week"
+        }
+      },
+      "scheduleToday": {
+        "title": "My schedule today",
+        "fullSchedule": "Full schedule",
+        "sessionName": "Frontend cohort",
+        "sessionMeta": "6:00 PM – 10:00 PM, Studio A",
+        "nextBadge": "Next",
+        "attendanceNote": "Attendance counts from your first verified join. If your connection drops, just rejoin — time won't be counted twice."
+      },
+      "fromMentor": {
+        "title": "From your mentor",
+        "mentorName": "Omar Haddad",
+        "timeAgo": "2 hours ago",
+        "message": "Today we'll review the dashboard project. Have the screen you'll present ready before 6."
+      },
+      "newRecordings": {
+        "title": "New recordings",
+        "allRecordings": "All recordings",
+        "watch": "watch",
+        "items": {
+          "nov29": "Frontend cohort, Nov 29",
+          "nov28": "Frontend cohort, Nov 28"
+        }
+      }
+    },
+    "studentSchedule": {
+      "title": "My schedule",
+      "subtitle": "Your weekly times in Cairo time. You'll get a notification if anything changes.",
+      "close": "Close",
+      "enterOffice": "Enter the office",
+      "switcher": {
+        "label": "Schedule week",
+        "thisWeek": "This week",
+        "nextWeek": "Next week"
+      },
+      "days": {
+        "sat": "Sat",
+        "sun": "Sun",
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri"
+      },
+      "events": {
+        "frontendCohort": "Frontend cohort",
+        "officeHoursOptional": "Office hours (optional)",
+        "projectReview": "Project review"
+      },
+      "locations": {
+        "studioA": "Studio A with Omar Haddad",
+        "mentorDesk": "Mentor Desk · Optional Q&A",
+        "reviewRoom": "Review Room B"
+      }
+    },
+    "studentAttendanceReview": {
+      "title": "My attendance",
+      "subtitle": "If a status looks wrong, request a review with a reason and it goes to the admin.",
+      "requestReview": "Request review",
+      "recentSessionsTitle": "Recent sessions",
+      "lateMinutesBadge": "Late {count} min",
+      "reviewRequestSent": "Review request sent",
+      "reviewSentNotice": "Review request sent for {date} ({status}).",
+      "periods": {
+        "this_month": "This month",
+        "last_month": "Last month"
+      },
+      "kpi": {
+        "rate": {
+          "label": "Attendance rate",
+          "sub": "Above minimum"
+        },
+        "onTime": "On time",
+        "late": "Late",
+        "absent": "Absent",
+        "excused": "Excused"
+      },
+      "calendar": {
+        "monthTitle": "December 2026",
+        "days": {
+          "sat": "Sat",
+          "sun": "Sun",
+          "mon": "Mon",
+          "tue": "Tue",
+          "wed": "Wed",
+          "thu": "Thu",
+          "fri": "Fri"
+        }
+      },
+      "sessions": {
+        "cohortJoin858": "Frontend cohort, first join 8:58 AM",
+        "cohortJoin912": "Frontend cohort, first join 9:12 AM",
+        "projectReview603": "Project review, first join 6:03 PM",
+        "cohortConnected140": "Frontend cohort, connected 1h 40m",
+        "cohortNoJoin": "Frontend cohort, no join"
+      },
+      "status": {
+        "excused": "Excused",
+        "partial": "Partial",
+        "absent": "Absent",
+        "late": "Late",
+        "on_time": "On time"
+      },
+      "modal": {
+        "title": "Request attendance review",
+        "subtitle": "Select the session and explain why the status should be reviewed by an admin.",
+        "sessionLabel": "Session",
+        "statusLabel": "Requested status",
+        "reasonLabel": "Reason",
+        "reasonPlaceholder": "Explain what happened with your connection or attendance...",
+        "cancel": "Cancel",
+        "submit": "Send review request",
+        "submitting": "Sending...",
+        "validation": {
+          "sessionRequired": "Please choose a session.",
+          "statusRequired": "Please choose a status.",
           "reasonMin": "Reason must be at least 5 characters.",
           "reasonMax": "Reason must be at most 300 characters."
         }

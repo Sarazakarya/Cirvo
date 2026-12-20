@@ -19,14 +19,14 @@ const SidebarContent = ({ user, role, onNavigate }: Props) => {
   const tNav = useTranslations("nav");
   const activeRole = role ?? user.role;
   const sections = NAV_BY_ROLE[activeRole] ?? [];
+  const useRoleNavNamespace =
+    activeRole === "mentor" || activeRole === "student";
 
   const getSectionLabel = (key: string) =>
-    activeRole === "mentor"
-      ? tNav(`sections.${key}`)
-      : t(`nav.sections.${key}`);
+    useRoleNavNamespace ? tNav(`sections.${key}`) : t(`nav.sections.${key}`);
 
   const getItemLabel = (key: string) =>
-    activeRole === "mentor" ? tNav(`items.${key}`) : t(`nav.items.${key}`);
+    useRoleNavNamespace ? tNav(`items.${key}`) : t(`nav.items.${key}`);
 
   return (
     <div className="flex h-full flex-col gap-4 p-4">
