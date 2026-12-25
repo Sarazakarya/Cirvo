@@ -1,9 +1,9 @@
-import { getSeoMetadata } from "@/core/seo/getSeoMetadata";
 import ReportsPage from "@/features/Dashboard/Admin/Reports/organisms/ReportsPage";
+import { getServerUser } from "@/services/session";
 
-export const metadata = getSeoMetadata({
-  title: "Reports · Cirvo",
-});
-export default async function AdminSreportssPage() {
-  return <ReportsPage />;
+export default async function AdminReportsPage() {
+  const user = await getServerUser();
+  if (!user?.organizationId) return null;
+
+  return <ReportsPage orgId={user.organizationId} />;
 }

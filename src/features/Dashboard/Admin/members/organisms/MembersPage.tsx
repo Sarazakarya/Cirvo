@@ -1,45 +1,26 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { useState } from "react";
-import { InviteMembersValues, Member } from "../types/member";
-import { useAlert } from "@/shared/hooks/useAlert";
+import { ErrorState } from "@/core/ui-states";
+import { useMembers } from "../hooks/useMembers";
 import MembersHeader from "./MembersHeader";
 import InviteMembersDialog from "./InviteMembersDialog";
 import MembersContent from "./MembersContent";
-import { INITIAL_MEMBERS } from "../data/members";
-export default function MembersPage() {
-  const t = useTranslations("dashboard.members");
-  const { showAlert } = useAlert();
+import MembersSkeleton from "../molecules/MembersSkeleton";
 
-  const [members, setMembers] = useState<Member[]>(INITIAL_MEMBERS);
-  const [dialogOpen, setDialogOpen] = useState(false);
+export default function MembersPage({ orgId }: { orgId: string }) {
+  const {
+    members,
+    isPending,
+    isError,
+    refetch,
+    dialogOpen,
+    setDialogOpen,
+    handleInvite,
+    handleResend,
+  } = useMembers(orgId);
 
-  const handleInvite = (values: InviteMembersValues) => {
-    const newMembers: Member[] = values.phones.map((phone, index) => {
-      const initials = phone.slice(-2);
-
-      return {
-        id: `${Date.now()}-${index}`,
-        name: phone,
-        phone,
-        team: values.team,
-        role: values.role,
-        availability: "offline",
-        status: "pending",
-        initials,
-        color: "bg-purple-100 text-purple-700",
-      };
-    });
-
-    setMembers((current) => [...newMembers, ...current]);
-    setDialogOpen(false);
-    showAlert("success", t("invite.success", { count: newMembers.length }));
-  };
-
-  const handleResend = () => {
-    showAlert("error", t("invite.resent"));
-  };
+  if (isPending) return <MembersSkeleton />;
+  if (isError) return <ErrorState onRetry={() => void refetch()} />;
 
   return (
     <div>

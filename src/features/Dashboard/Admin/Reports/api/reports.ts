@@ -1,52 +1,35 @@
 import apiClient from "@/services/ApiClient";
-import type { ReportFilters, ReportPeriod } from "../types/report";
+import { addDays, toYMD } from "@/shared/utils/data";
+import type { ReportPeriod } from "../types/report";
 
-export interface ReportSettings {
-  send_time?: string;
-  weekly_day?: number; // 1-7
-}
-
-export interface ReportRecipientPayload {
-  email: string;
-  daily_summary?: boolean;
-  weekly_summary?: boolean;
-  alerts?: boolean;
-}
-
-const mapPeriodToApi = (period?: ReportPeriod): string | undefined => {
-  if (!period) return undefined;
-  if (period === "daily") return "day";
-  if (period === "weekly") return "week";
-  if (period === "monthly") return "month";
-  return period;
+const API_PERIOD: Record<ReportPeriod, "day" | "week" | "month"> = {
+  daily: "day",
+  weekly: "week",
+  monthly: "month",
 };
 
-export const getAttendanceDashboard = (orgId: string) =>
-  apiClient.get<{ data: Record<string, unknown> }>(
-    `/orgs/${orgId}/attendance/dashboard`,
-  );
+const DAYS_BACK: Record<ReportPeriod, number> = {
+  daily: 0,
+  weekly: 6,
+  monthly: 29,
+};
 
-export const getAttendanceSummary = (
-  orgId: string,
-  period?: ReportPeriod,
-  _filters?: ReportFilters,
-) =>
-  apiClient.get<{ data: unknown[] }>(
-    `/orgs/${orgId}/attendance/summary`,
-    period ? { period: mapPeriodToApi(period) } : undefined,
-  );
+export type Recipient = {
+  email: string;
+  daily_summary: boolean;
+  weekly_summary: boolean;
+};
 
-export const updateReportSettings = (orgId: string, payload: ReportSettings) =>
-  apiClient.put<{ data: ReportSettings }>(
-    `/orgs/${orgId}/report-settings`,
-    payload,
-  );
+export function getSummary(orgId: string, period: ReportPeriod) {
+  const today = new Date();
 
-export const addReportRecipient = (
-  orgId: string,
-  payload: ReportRecipientPayload,
-) =>
-  apiClient.post<{ data: Record<string, unknown> }>(
-    `/orgs/${orgId}/report-recipients`,
-    payload,
-  );
+  return apiClient.get<{ data: unknown }>(`/orgs/${orgId}/attendance/summary`, {
+    period: API_PERIOD[period],
+    from: toYMD(addDays(today, -DAYS_BACK[period])),
+    to: toYMD(today),
+  });
+}
+
+export function postRecipient(orgId: string, recipient: Recipient) {
+  return apiClient.post(`/orgs/${orgId}/report-recipients`, recipient);
+}
