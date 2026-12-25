@@ -8,10 +8,7 @@ export const SignUpSchema = z
 
     fullName: z.string().min(3, "Full name must be at least 3 characters"),
 
-    email: z
-      .string()
-      .min(1, "Email is required")
-      .email("Invalid email address"),
+    phone: z.string().regex(/^\+[1-9]\d{7,14}$/, "Enter a valid phone number"),
 
     password: z.string().min(8, "Password must be at least 8 characters"),
 
@@ -30,4 +27,5 @@ export const SignUpSchema = z
     message: "Passwords do not match",
     path: ["confirmPassword"],
   });
+
 export type SignUpValues = z.infer<typeof SignUpSchema>;

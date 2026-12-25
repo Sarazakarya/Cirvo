@@ -30,19 +30,21 @@ const NeedsReviewCard = () => {
         }
       />
 
-      <ul className="space-y-5">
-        {REVIEW_ITEMS.map((item) => (
-          <ReviewItem
-            key={item.person}
-            name={tp(`${item.person}.name`)}
-            initials={tp(`${item.person}.initials`)}
-            colorClass={item.color}
-            chipLabel={t(`chips.${item.chip}`)}
-            chipVariant={CHIP_VARIANT[item.chip]}
-            detail={t(`details.${item.person}`)}
-          />
-        ))}
-      </ul>
+      <div className="max-h-64 overflow-y-auto pe-2">
+        <ul className="space-y-5">
+          {REVIEW_ITEMS.map((item) => (
+            <ReviewItem
+              key={item.person}
+              name={tp(`${item.person}.name`)}
+              initials={tp(`${item.person}.initials`)}
+              colorClass={item.color}
+              chipLabel={t(`chips.${item.chip}`)}
+              chipVariant={CHIP_VARIANT[item.chip]}
+              detail={t(`details.${item.person}`)}
+            />
+          ))}
+        </ul>
+      </div>
     </Panel>
   );
 };

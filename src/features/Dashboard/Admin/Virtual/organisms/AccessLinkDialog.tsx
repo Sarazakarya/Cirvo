@@ -1,4 +1,5 @@
 "use client";
+
 import { Controller } from "react-hook-form";
 import { Check, Copy } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -22,7 +23,11 @@ import {
 
 import { toYMD } from "@/shared/utils/data";
 import useAccessLinkForm from "../hooks/useAccessLinkForm";
-import { LINK_PERMISSIONS, LINK_ROOMS, LINK_TYPES } from "../data/virtualOffice";
+import {
+  LINK_PERMISSIONS,
+  LINK_ROOMS,
+  LINK_TYPES,
+} from "../data/virtualOffice";
 import FieldAccess from "../atoms/FieldAccess";
 import StepperInput from "../molecules/StepperInput";
 import SwitchRow from "../molecules/SwitchRow";
@@ -30,9 +35,10 @@ import SwitchRow from "../molecules/SwitchRow";
 interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  orgId: string;
 }
 
-const AccessLinkDialog = ({ open, onOpenChange }: Props) => {
+const AccessLinkDialog = ({ open, onOpenChange, orgId }: Props) => {
   const t = useTranslations("dashboard.virtualOffice.dialog");
 
   const {
@@ -43,9 +49,10 @@ const AccessLinkDialog = ({ open, onOpenChange }: Props) => {
     isSubmitting,
     createdLink,
     copied,
+    submitError,
     onSubmit,
     copyLink,
-  } = useAccessLinkForm(open);
+  } = useAccessLinkForm(orgId);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -56,36 +63,23 @@ const AccessLinkDialog = ({ open, onOpenChange }: Props) => {
           </DialogTitle>
 
           <DialogDescription>
-            {createdLink
-              ? t("successDescription")
-              : t("description")}
+            {createdLink ? t("successDescription") : t("description")}
           </DialogDescription>
         </DialogHeader>
 
         {createdLink ? (
           <div className="space-y-4">
             <div className="flex gap-2">
-              <Input
-                readOnly
-                dir="ltr"
-                value={createdLink}
-                className="h-10"
-              />
+              <Input readOnly dir="ltr" value={createdLink} className="h-10" />
 
-              <Button
-                type="button"
-                variant="outline"
-                onClick={copyLink}
-              >
+              <Button type="button" variant="outline" onClick={copyLink}>
                 {copied ? <Check /> : <Copy />}
                 {copied ? t("copied") : t("copy")}
               </Button>
             </div>
 
             <DialogFooter>
-              <Button onClick={() => onOpenChange(false)}>
-                {t("done")}
-              </Button>
+              <Button onClick={() => onOpenChange(false)}>{t("done")}</Button>
             </DialogFooter>
           </div>
         ) : (
@@ -209,6 +203,12 @@ const AccessLinkDialog = ({ open, onOpenChange }: Props) => {
               ))}
             </div>
 
+            {submitError && (
+              <p className="text-sm text-destructive" role="alert">
+                {t("error")}
+              </p>
+            )}
+
             <DialogFooter>
               <Button
                 type="button"
@@ -218,7 +218,7 @@ const AccessLinkDialog = ({ open, onOpenChange }: Props) => {
                 {t("cancel")}
               </Button>
 
-              <Button type="submit" variant={"gradient"} disabled={isSubmitting}>
+              <Button type="submit" variant="gradient" disabled={isSubmitting}>
                 {isSubmitting ? t("creating") : t("create")}
               </Button>
             </DialogFooter>

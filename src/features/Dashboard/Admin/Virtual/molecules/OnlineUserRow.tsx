@@ -18,7 +18,7 @@ const OnlineUserRow = ({ name, initials, colorClass, room }: Props) => (
     />
 
     <div className="min-w-0">
-      <Title as="h3" size="sm" className="truncate">
+      <Title as="h3" size="sm" variant="white">
         {name}
       </Title>
 

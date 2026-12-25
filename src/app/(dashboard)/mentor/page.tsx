@@ -1,8 +1,11 @@
+import { redirect } from "next/navigation";
 import MentorHomeTemplate from "@/features/Dashboard/Mentor/Home/templates/MentorHomeTemplate";
-import { getCurrentUser } from "@/services/session";
+import { getServerUser } from "@/services/session";
 
 export default async function MentorHomePage() {
-  const user = await getCurrentUser("mentor");
+  const user = await getServerUser();
+
+  if (!user) redirect("/sign-in");
 
   return <MentorHomeTemplate name={user.name.split(" ")[0]} />;
 }

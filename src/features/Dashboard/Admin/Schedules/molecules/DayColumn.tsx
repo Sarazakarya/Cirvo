@@ -1,4 +1,3 @@
-
 import { useLocale, useTranslations } from "next-intl";
 import HolidayBlock from "../atoms/HolidayBlock";
 import { HOUR_HEIGHT, HOURS } from "../data/schedules";
@@ -39,17 +38,23 @@ const DayColumn = ({ events, holidays }: Props) => {
         />
       ))}
 
-      {events.map((event) => (
-        <CalendarEvent
-          key={event.id}
-          title={t(`names.${event.target}`)}
-          timeRange={`${formatTime(event.start, locale)} – ${formatTime(event.end, locale)}`}
-          graceLabel={t("grace", { minutes: event.grace })}
-          colorClass={getColorClass(event.target)}
-          top={getTop(event.start) + 2}
-          height={getHeight(event.start, event.end) - 4}
-        />
-      ))}
+      {events.map((event) => {
+        const title =
+          event.title ?? event.memberName ?? event.target ?? "Schedule";
+        const colorTarget = event.target ?? "officeHours";
+
+        return (
+          <CalendarEvent
+            key={event.id}
+            title={title}
+            timeRange={`${formatTime(event.start, locale)} – ${formatTime(event.end, locale)}`}
+            graceLabel={t("grace", { minutes: event.grace })}
+            colorClass={getColorClass(colorTarget)}
+            top={getTop(event.start) + 2}
+            height={getHeight(event.start, event.end) - 4}
+          />
+        );
+      })}
     </div>
   );
 };

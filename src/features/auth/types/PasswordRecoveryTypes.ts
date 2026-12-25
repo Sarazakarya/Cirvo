@@ -1,29 +1,20 @@
-export interface ApiSuccessResponse<T> {
-  success: boolean;
-  message: string;
-  data: T;
-}
-
 export interface ForgotPasswordPayload {
-  email: string;
+  phone: string;
+  country?: string;
 }
 
-export type ForgotPasswordResponse = ApiSuccessResponse<{
-  expires_in_minutes: number;
-}>;
-
-export interface VerifyResetOtpPayload {
-  email: string;
-  otp: string;
+export interface ForgotPasswordResponse {
+  message?: string;
 }
-
-export type VerifyResetOtpResponse = ApiSuccessResponse<null>;
 
 export interface ResetPasswordPayload {
-  email: string;
-  otp: string;
+  phone: string;
+  code: string;
   password: string;
   password_confirmation: string;
+  country?: string;
 }
 
-export type ResetPasswordResponse = ApiSuccessResponse<null>;
+export interface ResetPasswordResponse {
+  message?: string;
+}

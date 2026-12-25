@@ -1,21 +1,54 @@
-export type Role = "admin" | "mentor" | "student";
+// services/getServerUser.ts  (server only)
+import { cookies } from "next/headers";
 
-export interface SessionUser {
-  name: string;
-  initials: string;
-  role: Role;
-  workspace: string;
-  timezone: string;
-}
+const BACKEND_URL = "https://web-production-80f2e45c.up.railway.app";
+const APP_URL = process.env.APP_URL ?? "http://localhost:5173";
 
-export async function getCurrentUser(
-  role: Role = "admin",
-): Promise<SessionUser> {
+export async function getServerUser() {
+  const cookieStore = await cookies();
+
+  const res = await fetch(`${BACKEND_URL}/api/v1/me`, {
+    headers: {
+      Accept: "application/json",
+      Cookie: cookieStore.toString(),
+      Referer: `${APP_URL}/`,
+    },
+    cache: "no-store",
+  });
+
+  if (res.status === 401) return null;
+  if (!res.ok) throw new Error(`GET /me failed: ${res.status}`);
+
+  const { data } = await res.json();
+  const memberships = (data.memberships ?? []).filter(
+    (m: { status: string }) => m.status === "active",
+  );
+  const selectedId = cookieStore.get("orgId")?.value;
+  const membership =
+    memberships.find(
+      (m: { organization: { id: string } }) => m.organization.id === selectedId,
+    ) ?? memberships[0];
+  const name = data.name as string;
+
   return {
-    name: "Sara Al-Amri",
-    initials: "SA",
-    role,
-    workspace: "Mentorship HQ",
-    timezone: "Asia/Riyadh",
+    id: data.id as string,
+    organizationId: membership?.organization?.id as string | undefined,
+    organizations: memberships.map(
+      (m: { role: string; organization: { id: string; name: string } }) => ({
+        id: m.organization.id,
+        name: m.organization.name,
+        role: m.role,
+      }),
+    ) as { id: string; name: string; role: string }[],
+    name,
+    role: membership?.role as string | undefined,
+    initials: name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((word) => word[0]?.toUpperCase())
+      .join(""),
+    workspace: (membership?.organization?.name ?? "") as string,
+    timezone: (membership?.organization?.timezone ?? "Africa/Cairo") as string,
   };
 }

@@ -1,11 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { ENV } from "@/config/env";
 
 const guestPages = [
   "/sign-in",
   "/sign-up",
   "/forgot-password",
   "/reset-password",
+  "/verify-code",
   "/verify-otp",
 ];
 
@@ -13,11 +13,7 @@ const publicPages = ["/"];
 
 export function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname;
-
-  const isDevelopment = process.env.NODE_ENV === "development";
-
-  const hasToken =
-    Boolean(req.cookies.get(ENV.ACCESS_TOKEN_KEY)?.value) || isDevelopment;
+  const hasCookie = req.cookies.has("XSRF-TOKEN");
 
   const isGuestPage = guestPages.some(
     (page) => path === page || path.startsWith(`${page}/`),
@@ -25,11 +21,7 @@ export function proxy(req: NextRequest) {
 
   const isPublicPage = publicPages.includes(path);
 
-  if (hasToken && isGuestPage) {
-    return NextResponse.redirect(new URL("/", req.url));
-  }
-
-  if (!hasToken && !isPublicPage && !isGuestPage) {
+  if (!hasCookie && !isPublicPage && !isGuestPage) {
     return NextResponse.redirect(new URL("/sign-in", req.url));
   }
 
@@ -37,5 +29,7 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
+  matcher: [
+    "/((?!api|sanctum|_next/static|_next/image|favicon.ico|.*\\..*).*)",
+  ],
 };

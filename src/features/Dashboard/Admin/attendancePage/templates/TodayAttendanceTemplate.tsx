@@ -1,8 +1,8 @@
 import TodayAttendanceView from "../organisms/TodayAttendanceView";
 
-const TodayAttendanceTemplate = () => (
+const TodayAttendanceTemplate = ({ orgId }: { orgId: string }) => (
   <div>
-    <TodayAttendanceView />
+    <TodayAttendanceView orgId={orgId} />
   </div>
 );
 

@@ -1,4 +1,5 @@
 "use client";
+
 import { useTranslations } from "next-intl";
 import { useAttendance } from "../hooks/useAttendance";
 import ExportCsvDialog from "../molecules/ExportCsvDialog";
@@ -8,10 +9,14 @@ import AttendanceStats from "../molecules/AttendanceStats";
 import AttendanceTable from "../molecules/AttendanceTable";
 import Title from "@/shared/components/atoms/Title";
 import Text from "@/shared/components/atoms/Text";
+import AttendanceSkeleton from "../molecules/AttendanceSkeleton";
 
-const TodayAttendanceView = () => {
+const TodayAttendanceView = ({ orgId }: { orgId: string }) => {
   const t = useTranslations("dashboard.attendance");
-  const { filters, setFilter, rows, stats } = useAttendance();
+  const { filters, setFilter, rows, stats, teams, isPending } =
+    useAttendance(orgId);
+
+  if (isPending) return <AttendanceSkeleton />;
 
   return (
     <div className="space-y-6">
@@ -32,7 +37,11 @@ const TodayAttendanceView = () => {
       <AttendanceStats stats={stats} />
 
       <Panel className="space-y-4">
-        <AttendanceFilters filters={filters} onChange={setFilter} />
+        <AttendanceFilters
+          filters={filters}
+          onChange={setFilter}
+          teams={teams}
+        />
         <AttendanceTable rows={rows} />
       </Panel>
     </div>

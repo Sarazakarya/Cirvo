@@ -77,11 +77,12 @@ export function AuthBrandPanel() {
             className="absolute left-20 top-60"
           />
           <Image
-            src={orangeCircle}
-            alt=""
-            width={30}
-            height={30}
-            className="absolute bottom-8 right-8"
+            src={Logo3D}
+            alt="Cirvo 3D logo"
+            fill
+            sizes="288px"
+            className="object-contain"
+            priority
           />
         </div>
       </div>

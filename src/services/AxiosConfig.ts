@@ -1,16 +1,19 @@
-// services/axiosConfig.ts
-import axios, { AxiosInstance, AxiosResponse } from "axios";
+// services/AxiosConfig.ts
+import axios, { AxiosInstance } from "axios";
 import { ENV } from "@/config/env";
-import { TokenService } from "./tokenService";
 
 /**
  * ===============================
  * Axios Instance
  * ===============================
+ * Auth is cookie based (Laravel Sanctum), so there is no access token.
+ * The browser stores and sends the cookies automatically.
  */
 const axiosInstance: AxiosInstance = axios.create({
   baseURL: ENV.API_URL,
-  timeout: ENV.API_TIMEOUT ?? 15000,
+  timeout: ENV.API_TIMEOUT ?? 30000,
+  withCredentials: true,
+  withXSRFToken: true,
   headers: {
     Accept: "application/json",
   },
@@ -20,31 +23,18 @@ const axiosInstance: AxiosInstance = axios.create({
  * ===============================
  * Request Interceptor
  * ===============================
- * - Attach access token if exists
+ * - Get the CSRF cookie before any request that changes data
+ * - Axios then sends the X-XSRF-TOKEN header by itself
  */
-axiosInstance.interceptors.request.use(
-  config => {
-    const token = TokenService.getToken();
-    config.headers = config.headers || {};
+axiosInstance.interceptors.request.use(async (config) => {
+  const method = config.method?.toLowerCase() ?? "get";
 
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
-  error => Promise.reject(error)
-);
+  if (["post", "put", "patch", "delete"].includes(method)) {
+    // Plain axios: the path is outside /api/v1
+    await axios.get("/sanctum/csrf-cookie", { timeout: config.timeout });
+  }
 
-/**
- * ===============================
- * Response Interceptor
- * ===============================
- * - Just return response
- * - No error handling here (handled in ApiClient)
- */
-axiosInstance.interceptors.response.use(
-  (response: AxiosResponse) => response,
-  error => Promise.reject(error)
-);
+  return config;
+});
 
 export default axiosInstance;

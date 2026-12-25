@@ -2,18 +2,25 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { isAxiosError } from "axios";
 import { useTranslations } from "next-intl";
-
+import { useApiMutation } from "@/shared/hooks/useApiMutation";
+import type { ApiErrorResponse } from "@/shared/types/api-error-response";
 import { useAlert } from "@/shared/hooks/useAlert";
-
 import {
   ResetPasswordSchema,
   type ResetPasswordValues,
 } from "../schema/ResetPasswordSchema";
+import type {
+  ResetPasswordPayload,
+  ResetPasswordResponse,
+} from "../types/PasswordRecoveryTypes";
+import { postResetPassword } from "../api/postResetPassword";
 
 const useResetPasswordForm = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const t = useTranslations("auth.resetPassword");
   const { showAlert } = useAlert();
 
@@ -21,7 +28,7 @@ const useResetPasswordForm = () => {
     register,
     control,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<ResetPasswordValues>({
     resolver: zodResolver(ResetPasswordSchema),
     defaultValues: {
@@ -30,11 +37,35 @@ const useResetPasswordForm = () => {
     },
   });
 
-  const onSubmit = async (data: ResetPasswordValues) => {
-    console.log(data);
-    showAlert("success", t("alert.successTitle"));
+  const { isPending, mutate } = useApiMutation<
+    ResetPasswordPayload,
+    ResetPasswordResponse
+  >({
+    mutationFn: (data) => postResetPassword({ data }),
+    options: {
+      onSuccess: (response) => {
+        showAlert("success", response?.message ?? t("alert.successTitle"));
+        router.push("/reset-password/success");
+      },
+      onError: (error) => {
+        const message = isAxiosError<ApiErrorResponse>(error)
+          ? (error.response?.data?.message ?? t("alert.errorTitle"))
+          : t("alert.errorTitle");
+        showAlert("error", message);
+      },
+    },
+  });
 
-    router.push("/reset-password/success");
+  const onSubmit = (data: ResetPasswordValues) => {
+    const phone = searchParams.get("phone") ?? "";
+
+    mutate({
+      phone,
+      code: data.code,
+      password: data.newPassword,
+      password_confirmation: data.newPassword,
+      country: "EG",
+    });
   };
 
   return {
@@ -42,7 +73,7 @@ const useResetPasswordForm = () => {
     control,
     handleSubmit,
     errors,
-    isSubmitting,
+    isSubmitting: isPending,
     onSubmit,
   };
 };

@@ -1,11 +1,28 @@
+"use client";
+
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+} from "recharts";
 import { useTranslations } from "next-intl";
 import Panel from "../atoms/Panel";
 import PanelHeader from "../molecules/PanelHeader";
 import LegendItem from "../molecules/LegendItem";
-import { KPI, PUNCTUALITY_DAYS } from "../data/adminOverview";
+import { PUNCTUALITY_DAYS } from "../data/adminOverview";
 
 const PunctualityCard = () => {
   const t = useTranslations("dashboard.overview.punctuality");
+
+  const chartData = PUNCTUALITY_DAYS.map(([onTime, late, absent], index) => ({
+    day: index + 1,
+    onTime,
+    late,
+    absent,
+  }));
 
   return (
     <Panel className="space-y-4">
@@ -20,34 +37,36 @@ const PunctualityCard = () => {
         }
       />
 
-      <div className="relative h-48" dir="ltr" aria-hidden="true">
-        <div className="absolute inset-0 flex flex-col justify-between">
-          {[0, 1, 2, 3, 4].map((line) => (
-            <span key={line} className="border-t border-border" />
-          ))}
-        </div>
+      <div className="h-48 w-full" dir="ltr">
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart
+            data={chartData}
+            margin={{ top: 5, right: 0, left: 0, bottom: 0 }}
+            barCategoryGap="30%"
+          >
+            <CartesianGrid vertical={false} stroke="var(--border)" />
 
-        <div className="relative flex h-full items-stretch gap-1.5 sm:gap-2.5">
-          {PUNCTUALITY_DAYS.map(([onTime, late, absent], index) => (
-            <div
-              key={index}
-              className="flex flex-1 flex-col-reverse justify-start"
-            >
-              <span
-                className="bg-[#2f7bff]"
-                style={{ height: `${(onTime / KPI.expected) * 100}%` }}
-              />
-              <span
-                className="bg-[#b45309]"
-                style={{ height: `${(late / KPI.expected) * 100}%` }}
-              />
-              <span
-                className="rounded-t-sm bg-[#dc2626]"
-                style={{ height: `${(absent / KPI.expected) * 100}%` }}
-              />
-            </div>
-          ))}
-        </div>
+            <XAxis
+              dataKey="day"
+              tick={false}
+              axisLine={false}
+              tickLine={false}
+            />
+
+            <Tooltip cursor={{ fill: "var(--muted)", opacity: 0.3 }} />
+
+            <Bar dataKey="onTime" stackId="attendance" fill="#2f7bff" />
+
+            <Bar dataKey="late" stackId="attendance" fill="#b45309" />
+
+            <Bar
+              dataKey="absent"
+              stackId="attendance"
+              fill="#dc2626"
+              radius={[3, 3, 0, 0]}
+            />
+          </BarChart>
+        </ResponsiveContainer>
       </div>
     </Panel>
   );

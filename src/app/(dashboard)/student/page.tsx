@@ -1,13 +1,16 @@
+import { redirect } from "next/navigation";
 import { getSeoMetadata } from "@/core/seo/getSeoMetadata";
 import StudentHomeTemplate from "@/features/Dashboard/Student/Overview/templates/StudentHomeTemplate";
-import { getCurrentUser } from "@/services/session";
+import { getServerUser } from "@/services/session";
 
 export const metadata = getSeoMetadata({
   title: "Overview · Cirvo",
 });
 
 export default async function StudentHomePage() {
-  const user = await getCurrentUser("student");
+  const user = await getServerUser();
+
+  if (!user) redirect("/sign-in");
 
   return <StudentHomeTemplate name={user.name.split(" ")[0]} />;
 }

@@ -1,5 +1,10 @@
-
-import { COLOR_CLASSES, FIRST_HOUR, HOUR_HEIGHT, LAST_HOUR, TARGETS } from "../data/schedules";
+import {
+  COLOR_CLASSES,
+  FIRST_HOUR,
+  HOUR_HEIGHT,
+  LAST_HOUR,
+  TARGETS,
+} from "../data/schedules";
 import { DAY_KEYS, type TargetKey, type WeekDay } from "../types/ScheduleType";
 
 export const getWeekDays = (today: Date): WeekDay[] => {
@@ -19,14 +24,32 @@ export const getWeekDays = (today: Date): WeekDay[] => {
   });
 };
 
-export const toHours = (time: string) => {
-  const [hours, minutes] = time.split(":").map(Number);
+export const toHours = (time?: string | number | null): number => {
+  if (typeof time === "number") {
+    return Number.isFinite(time) ? time : 0;
+  }
+
+  if (typeof time !== "string" || !time.trim()) {
+    return 0;
+  }
+
+  const timePart = time.includes("T") ? time.split("T")[1] : time;
+  const [hoursStr, minutesStr = "0"] = timePart.split(":");
+
+  const hours = Number(hoursStr);
+  const minutes = Number(minutesStr);
+
+  if (!Number.isFinite(hours) || !Number.isFinite(minutes)) {
+    return 0;
+  }
+
   return hours + minutes / 60;
 };
 
 export const formatTime = (hours: number, locale: string) => {
+  const safeHours = Number.isFinite(hours) ? hours : 0;
   const date = new Date(2000, 0, 1);
-  date.setHours(hours, (hours % 1) * 60);
+  date.setHours(safeHours, (safeHours % 1) * 60);
 
   return date.toLocaleTimeString(locale, {
     hour: "numeric",
@@ -59,5 +82,5 @@ export const getHeight = (start: number, end: number) => {
   const sessionStart = Math.max(start, FIRST_HOUR);
   const sessionEnd = Math.min(end, LAST_HOUR);
 
-  return (sessionEnd - sessionStart) * HOUR_HEIGHT;
+  return Math.max(0, (sessionEnd - sessionStart) * HOUR_HEIGHT);
 };

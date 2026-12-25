@@ -1,19 +1,27 @@
 "use client";
+
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { SignInSchema, SignInValues } from "../schema/SignInSchema";
-
-import { useAlert } from "@/shared/hooks/useAlert";
 import { useRouter } from "next/navigation";
+import { isAxiosError } from "axios";
+import { useTranslations } from "next-intl";
+import { useApiMutation } from "@/shared/hooks/useApiMutation";
+import type { ApiErrorResponse } from "@/shared/types/api-error-response";
+import { useAlert } from "@/shared/hooks/useAlert";
+import { SignInSchema, type SignInValues } from "../schema/SignInSchema";
+import type { LoginPayload, LoginResponse } from "../types/SignInType";
+import { postSignin } from "../api/postSignin";
 
 const useSignInForm = () => {
   const { showAlert } = useAlert();
-  const router =useRouter()
+  const router = useRouter();
+  const t = useTranslations("auth.login");
+
   const {
     register,
     control,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<SignInValues>({
     resolver: zodResolver(SignInSchema),
     defaultValues: {
@@ -22,16 +30,41 @@ const useSignInForm = () => {
     },
   });
 
-  const onSubmit = async (values: SignInValues) => {
-    showAlert("success", "Login successful!");
-    router.push("/admin")
-  };
+  const { isPending, mutate } = useApiMutation<LoginPayload, LoginResponse>({
+    mutationFn: (data) => postSignin({ data }),
+    options: {
+      onSuccess: (response) => {
+        if (!response?.data) {
+          showAlert("success", response?.message ?? t("loginSuccess"));
+          router.push("/verify-code");
+          return;
+        }
 
+        showAlert("success", t("loginSuccess"));
+
+        const role = response.data.memberships?.[0]?.role;
+        router.replace(role ? `/${role}` : "/admin");
+      },
+      onError: (error) => {
+        const message = isAxiosError<ApiErrorResponse>(error)
+          ? (error.response?.data?.message ?? t("loginError"))
+          : t("loginError");
+        showAlert("error", message);
+      },
+    },
+  });
+
+  const onSubmit = (values: SignInValues) => {
+    mutate({
+      phone: values.phone,
+      password: values.password,
+    });
+  };
   return {
     register,
     handleSubmit,
     errors,
-    isSubmitting,
+    isSubmitting: isPending,
     onSubmit,
     control,
   };

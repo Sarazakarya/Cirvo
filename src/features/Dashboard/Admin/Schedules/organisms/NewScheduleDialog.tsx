@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Controller } from "react-hook-form";
@@ -31,20 +30,20 @@ import DayCheckbox from "../molecules/DayCheckbox";
 interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onCreate: (values: ScheduleValues) => void;
+  onCreate: (values: ScheduleValues) => void | Promise<void>;
+  timezone?: string;
 }
 
-const NewScheduleDialog = ({ open, onOpenChange, onCreate }: Props) => {
+const NewScheduleDialog = ({
+  open,
+  onOpenChange,
+  onCreate,
+  timezone,
+}: Props) => {
   const t = useTranslations("dashboard.schedules");
 
-  const {
-    register,
-    handleSubmit,
-    control,
-    errors,
-    isSubmitting,
-    onSubmit,
-  } = useNewScheduleForm(open, onCreate);
+  const { register, handleSubmit, control, errors, isSubmitting, onSubmit } =
+    useNewScheduleForm(open, onCreate, timezone);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -54,7 +53,11 @@ const NewScheduleDialog = ({ open, onOpenChange, onCreate }: Props) => {
           <DialogDescription>{t("dialog.description")}</DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+          className="space-y-4"
+        >
           <FieldAccess
             label={t("dialog.target")}
             htmlFor="target"
@@ -142,7 +145,9 @@ const NewScheduleDialog = ({ open, onOpenChange, onCreate }: Props) => {
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
                     <SelectTrigger id="timezone" className="h-10 w-full">
-                      <SelectValue placeholder={t("dialog.timezonePlaceholder")} />
+                      <SelectValue
+                        placeholder={t("dialog.timezonePlaceholder")}
+                      />
                     </SelectTrigger>
 
                     <SelectContent>
@@ -176,7 +181,7 @@ const NewScheduleDialog = ({ open, onOpenChange, onCreate }: Props) => {
                         field.onChange(
                           checked
                             ? [...field.value, day]
-                            : field.value.filter((item) => item !== day)
+                            : field.value.filter((item) => item !== day),
                         )
                       }
                     />
@@ -186,9 +191,7 @@ const NewScheduleDialog = ({ open, onOpenChange, onCreate }: Props) => {
             />
 
             {errors.days && (
-              <p className="text-sm text-destructive">
-                {errors.days.message}
-              </p>
+              <p className="text-sm text-destructive">{errors.days.message}</p>
             )}
           </fieldset>
 
@@ -201,7 +204,7 @@ const NewScheduleDialog = ({ open, onOpenChange, onCreate }: Props) => {
               {t("dialog.cancel")}
             </Button>
 
-            <Button type="submit" disabled={isSubmitting} variant={"gradient"}>
+            <Button type="submit" disabled={isSubmitting} variant="gradient">
               {isSubmitting ? t("dialog.creating") : t("dialog.create")}
             </Button>
           </DialogFooter>

@@ -1,28 +1,47 @@
 import { redirect } from "next/navigation";
-import type { ReactNode } from "react";
-import { getCurrentUser } from "@/services/session";
-import DashboardTemplate from "@/features/Dashboard/Admin/AdminHome/templates/DashboardTemplate";
+import { Suspense, type ReactNode } from "react";
 
-export default async function StudentLayout({
+import DashboardTemplate from "@/features/Dashboard/Admin/AdminHome/templates/DashboardTemplate";
+import DashboardLoading from "@/core/ui-states/Loading";
+import { getServerUser } from "@/services/session";
+
+type Params = Promise<{ locale?: string }>;
+
+async function StudentGuard({
   children,
   params,
 }: {
   children: ReactNode;
-  params?: Promise<{ locale?: string }>;
+  params?: Params;
 }) {
-  const user = await getCurrentUser("student");
-  const resolvedParams = params ? await params : undefined;
-  const localePrefix = resolvedParams?.locale
-    ? `/${resolvedParams.locale}`
-    : "";
+  const user = await getServerUser();
+  const locale = (await params)?.locale;
+  const localePrefix = locale ? `/${locale}` : "";
 
-  if (user.role !== "student") {
+  if (!user || user.role !== "student") {
     redirect(`${localePrefix}/sign-in`);
   }
 
   return (
-    <DashboardTemplate user={user} role="student">
+    <DashboardTemplate
+      user={{ ...user, role: "student" as const }}
+      role="student"
+    >
       {children}
     </DashboardTemplate>
+  );
+}
+
+export default function StudentLayout({
+  children,
+  params,
+}: {
+  children: ReactNode;
+  params?: Params;
+}) {
+  return (
+    <Suspense fallback={<DashboardLoading />}>
+      <StudentGuard params={params}>{children}</StudentGuard>
+    </Suspense>
   );
 }

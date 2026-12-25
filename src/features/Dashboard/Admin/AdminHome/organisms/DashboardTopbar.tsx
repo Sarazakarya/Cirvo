@@ -1,6 +1,9 @@
+"use client";
+
 import { DoorOpen } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import ButtonLink from "@/shared/components/atoms/ButtonLink";
+import { useLogout } from "@/features/auth/hooks/useLogout";
 import { formatDate } from "../data/date";
 import TopbarUser from "../molecules/TopbarUser";
 import SearchBox from "../molecules/SearchBox";
@@ -12,6 +15,7 @@ import MobileSidebar from "./MobileSidebar";
 const DashboardTopbar = ({ user }: { user: SessionUser }) => {
   const t = useTranslations("dashboard.shell");
   const locale = useLocale();
+  const { logout, isLoggingOut } = useLogout();
 
   const today = formatDate(new Date(), locale, {
     weekday: "long",
@@ -45,7 +49,7 @@ const DashboardTopbar = ({ user }: { user: SessionUser }) => {
 
         <ThemeToggle />
         <NotificationBell />
-        <TopbarUser user={user} />
+        <TopbarUser user={user} onLogout={logout} isLoggingOut={isLoggingOut} />
       </div>
     </header>
   );

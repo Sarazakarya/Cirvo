@@ -13,14 +13,21 @@ import {
 import Panel from "@/features/Dashboard/Admin/AdminHome/atoms/Panel";
 import Text from "@/shared/components/atoms/Text";
 import { HOURS_DATA } from "../data/reports";
-import type { ReportPeriod } from "../types/report";
+import type { HoursData, ReportPeriod } from "../types/report";
 
 interface Props {
   period: ReportPeriod;
+  data?: HoursData[];
 }
 
-const HoursChart = ({ period }: Props) => {
+const HoursChart = ({ period, data }: Props) => {
   const t = useTranslations("dashboard.reports");
+  const chartData = data && data.length > 0 ? data : HOURS_DATA[period];
+
+  const formatLabel = (value: unknown) => {
+    const key = String(value ?? "");
+    return t.has(`labels.${key}`) ? t(`labels.${key}`) : key;
+  };
 
   return (
     <Panel className="space-y-4">
@@ -30,7 +37,7 @@ const HoursChart = ({ period }: Props) => {
 
       <div className="h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={HOURS_DATA[period]} barGap={6}>
+          <BarChart data={chartData} barGap={6}>
             <CartesianGrid
               stroke="var(--color-border)"
               strokeDasharray="3 3"
@@ -38,7 +45,7 @@ const HoursChart = ({ period }: Props) => {
             />
             <XAxis
               dataKey="label"
-              tickFormatter={(value) => t(`labels.${value}`)}
+              tickFormatter={formatLabel}
               axisLine={false}
               tickLine={false}
               tick={{ fill: "var(--color-muted-foreground)", fontSize: 11 }}
@@ -49,7 +56,7 @@ const HoursChart = ({ period }: Props) => {
               tick={{ fill: "var(--color-muted-foreground)", fontSize: 11 }}
             />
             <Tooltip
-              labelFormatter={(value) => t(`labels.${value}`)}
+              labelFormatter={formatLabel}
               contentStyle={{
                 background: "var(--color-card)",
                 border: "1px solid var(--color-border)",

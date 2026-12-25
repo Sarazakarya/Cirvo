@@ -12,4 +12,3 @@ export const SignInSchema = z.object({
   password: z.string().min(1, "passwordRequired"),
 });
 export type SignInValues = z.infer<typeof SignInSchema>;
-6

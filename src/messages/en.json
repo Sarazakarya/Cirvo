@@ -436,7 +436,9 @@
       "hidePassword": "Hide password",
       "brandTitle": "We stopped chasing attendance sheets. The report is ready before the session ends.",
       "brandDescription": "Manage your team, attendance, and reports in one place.",
-      "or": "OR"
+      "or": "OR",
+      "loginSuccess": "Signed in successfully",
+      "loginError": "Login failed, please check your credentials"
     },
     "register": {
       "backToLogin": "Back to Sign in",
@@ -460,7 +462,9 @@
       "privacy": "Privacy Policy",
       "submit": "Submit Request",
       "submitting": "Submitting...",
-      "acceptTermsError": "You must accept the terms and conditions."
+      "acceptTermsError": "You must accept the terms and conditions.",
+      "registerSuccess": "Registration request submitted successfully",
+      "registerError": "Could not submit registration request"
     },
     "forgotPassword": {
       "title": "Forgot Password?",
@@ -471,7 +475,9 @@
       "submitting": "Verifying...",
       "backToSignIn": "Back to Sign In",
       "phoneRequired": "Phone number is required",
-      "phoneInvalid": "Please enter a valid phone number"
+      "phoneInvalid": "Please enter a valid phone number",
+      "codeSent": "Verification code sent to your phone",
+      "codeError": "Could not send verification code"
     },
     "resetPassword": {
       "title": "Reset Password",
@@ -492,8 +498,14 @@
       "successDescription": "You can sign in with your new password.",
       "backToSignIn": "Back to Sign In",
       "alert": {
-        "successTitle": "Password Reset Successful"
+        "successTitle": "Password Reset Successful",
+        "errorTitle": "Could not reset password"
       }
+    },
+    "logout": {
+      "button": "Logout",
+      "success": "Logged out successfully",
+      "error": "Could not log out"
     }
   },
   "features": {
@@ -551,6 +563,7 @@
       "caption": "Punctuality, last 8 weeks",
       "growth": "15%"
     },
+
     "schedules": {
       "title": "Schedules",
       "description": "Days, hours, time zone and grace period.",
@@ -774,6 +787,7 @@
         "title": "Virtual office",
         "description": "Rooms, audio, video and screen sharing"
       },
+
       "attendance": {
         "title": "Attendance & lateness",
         "description": "Statuses, grace period and corrections"
@@ -1048,6 +1062,7 @@
       },
       "dialog": {
         "title": "Create access link",
+        "error": "Something went wrong while creating the access link. Please try again.",
         "description": "Guests never get a student or mentor identity.",
         "type": "Type",
         "typePlaceholder": "Type",
@@ -1342,6 +1357,11 @@
         "weekly": "Weekly",
         "monthly": "Monthly"
       },
+      "filters": {
+        "allTeams": "All teams",
+        "allWorkspaces": "All workspaces",
+        "allRoles": "All roles"
+      },
       "labels": {
         "sat": "Saturday",
         "sun": "Sunday",
@@ -1362,6 +1382,7 @@
         "jun": "June",
         "jul": "July"
       },
+
       "hours": {
         "title": "Scheduled Hours vs. Connected Hours",
         "scheduled": "Scheduled Hours",
@@ -1380,13 +1401,16 @@
           "late": "Late Arrivals",
           "connected": "Connected Time",
           "disconnects": "Disconnections"
-        }
+        },
+        "empty": "No members found."
       },
+
       "roles": {
         "mentor": "Mentor",
         "student": "Student"
       },
       "email": {
+        "error": "Failed to schedule report email. Please try again.",
         "button": "Email Schedule",
         "title": "Schedule Report",
         "description": "Choose how often you want to receive this report.",
@@ -2139,5 +2163,9 @@
     "title": "Page Not Found",
     "description": "The page you are looking for does not exist or has been moved.",
     "backToHome": "Back to Home"
+  },
+  "loading": {
+    "title": "Preparing your dashboard",
+    "message": "Just a moment while we load your data."
   }
 }

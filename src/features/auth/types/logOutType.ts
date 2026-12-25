@@ -1,5 +1,4 @@
 export interface LogoutResponse {
-  success: boolean;
-  message: string;
-  data: null;
+  message?: string;
+  data?: null;
 }

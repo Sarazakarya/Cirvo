@@ -1,14 +1,15 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import InviteLinkButton from "./InviteLinkButton";
 import Title from "@/shared/components/atoms/Title";
+import InviteLinkButton from "./InviteLinkButton";
 
 interface Props {
+  orgId: string;
   workspace: string;
   canInvite: boolean;
 }
 
-const VirtualOfficeHeader = ({ workspace, canInvite }: Props) => {
+const VirtualOfficeHeader = ({ orgId, workspace, canInvite }: Props) => {
   const t = useTranslations("dashboard.virtualOffice");
 
   return (
@@ -17,6 +18,7 @@ const VirtualOfficeHeader = ({ workspace, canInvite }: Props) => {
         <Title as="h1" size="2xl" variant="primary">
           {t("title")}
         </Title>
+
         <p className="ds-text-sm ds-text-secondary">
           {t("subtitle", { workspace })}
         </p>
@@ -27,7 +29,7 @@ const VirtualOfficeHeader = ({ workspace, canInvite }: Props) => {
           {t("resetView")}
         </Button>
 
-        {canInvite && <InviteLinkButton />}
+        {canInvite && <InviteLinkButton orgId={orgId} />}
       </div>
     </div>
   );

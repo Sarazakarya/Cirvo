@@ -2,8 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import {
-  Bar,
-  BarChart,
+  Area,
+  AreaChart,
   CartesianGrid,
   ResponsiveContainer,
   Tooltip,
@@ -12,25 +12,48 @@ import {
 } from "recharts";
 import Panel from "@/features/Dashboard/Admin/AdminHome/atoms/Panel";
 import Text from "@/shared/components/atoms/Text";
-import { HOURS_DATA } from "../data/reports";
-import type { ReportPeriod } from "../types/report";
+import { PUNCTUALITY_DATA } from "../data/reports";
+import type { PunctualityData, ReportPeriod } from "../types/report";
 
 interface Props {
   period: ReportPeriod;
+  data?: PunctualityData[];
 }
 
-const HoursChart = ({ period }: Props) => {
+const PunctualityChart = ({ period, data }: Props) => {
   const t = useTranslations("dashboard.reports");
+  const chartData = data && data.length > 0 ? data : PUNCTUALITY_DATA[period];
 
   return (
     <Panel className="space-y-4">
       <Text size="sm" variant="primary" className="font-semibold">
-        {t("hours.title")}
+        {t("punctuality.title")}
       </Text>
 
       <div className="h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={HOURS_DATA[period]} barGap={6}>
+          <AreaChart data={chartData}>
+            <defs>
+              <linearGradient
+                id="punctualityGradient"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
+                <stop
+                  offset="5%"
+                  stopColor="var(--color-brand)"
+                  stopOpacity={0.35}
+                />
+                <stop
+                  offset="95%"
+                  stopColor="var(--color-brand)"
+                  stopOpacity={0}
+                />
+              </linearGradient>
+            </defs>
+
             <CartesianGrid
               stroke="var(--color-border)"
               strokeDasharray="3 3"
@@ -44,12 +67,15 @@ const HoursChart = ({ period }: Props) => {
               tick={{ fill: "var(--color-muted-foreground)", fontSize: 11 }}
             />
             <YAxis
+              domain={[0, 100]}
+              tickFormatter={(value) => `${value}%`}
               axisLine={false}
               tickLine={false}
               tick={{ fill: "var(--color-muted-foreground)", fontSize: 11 }}
             />
             <Tooltip
               labelFormatter={(value) => t(`labels.${value}`)}
+              formatter={(value) => [`${value ?? 0}%`, t("punctuality.title")]}
               contentStyle={{
                 background: "var(--color-card)",
                 border: "1px solid var(--color-border)",
@@ -57,34 +83,19 @@ const HoursChart = ({ period }: Props) => {
                 fontSize: "12px",
               }}
             />
-            <Bar
-              dataKey="scheduled"
-              name={t("hours.scheduled")}
-              fill="var(--color-info)"
-              radius={[4, 4, 0, 0]}
+            <Area
+              type="monotone"
+              dataKey="value"
+              name={t("punctuality.title")}
+              stroke="var(--color-brand)"
+              strokeWidth={2}
+              fill="url(#punctualityGradient)"
             />
-            <Bar
-              dataKey="connected"
-              name={t("hours.connected")}
-              fill="var(--color-brand)"
-              radius={[4, 4, 0, 0]}
-            />
-          </BarChart>
+          </AreaChart>
         </ResponsiveContainer>
-      </div>
-
-      <div className="flex flex-wrap gap-4">
-        <Text size="xs" variant="secondary" className="flex items-center gap-2">
-          <span className="size-2 rounded-sm bg-info" />
-          {t("hours.scheduled")}
-        </Text>
-        <Text size="xs" variant="secondary" className="flex items-center gap-2">
-          <span className="size-2 rounded-sm bg-brand" />
-          {t("hours.connected")}
-        </Text>
       </div>
     </Panel>
   );
 };
 
-export default HoursChart;
+export default PunctualityChart;

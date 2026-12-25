@@ -1,8 +1,18 @@
+import { LogOut } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import InitialsAvatar from "../atoms/InitialsAvatar";
 import { SessionUser } from "../data/session";
 
-const TopbarUser = ({ user }: { user: SessionUser }) => {
+const TopbarUser = ({
+  user,
+  onLogout,
+  isLoggingOut,
+}: {
+  user: SessionUser;
+  onLogout: () => void;
+  isLoggingOut: boolean;
+}) => {
   const t = useTranslations("dashboard.shell");
 
   return (
@@ -19,6 +29,19 @@ const TopbarUser = ({ user }: { user: SessionUser }) => {
           {t(`roles.${user.role}`)}
         </p>
       </div>
+
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        onClick={onLogout}
+        disabled={isLoggingOut}
+        aria-label={t("logout")}
+        title={t("logout")}
+        className="ds-text-secondary size-9 rounded-lg hover:bg-muted"
+      >
+        <LogOut className="size-4" />
+      </Button>
     </div>
   );
 };

@@ -4,12 +4,17 @@ import { getWeekDays } from "../utils/scheduleHelpers";
 
 interface Props {
   timezone: string;
+  orgId?: string;
 }
 
-const SchedulesTemplate = ({ timezone }: Props) => (
+const SchedulesTemplate = ({ timezone, orgId }: Props) => (
   <div>
     <SchedulesHeader timezone={timezone} />
-    <SchedulesBoard weekDays={getWeekDays(new Date())} />
+    <SchedulesBoard
+      weekDays={getWeekDays(new Date())}
+      orgId={orgId}
+      timezone={timezone}
+    />
   </div>
 );
 

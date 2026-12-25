@@ -5,7 +5,6 @@ import { count, onlineUser } from "../data/virtualOffice";
 
 const OnlinePanel = ({ className }: { className?: string }) => {
   const t = useTranslations("dashboard.virtualOffice");
-  const tp = useTranslations("dashboard.people");
 
   return (
     <GlassPanel className={className}>
@@ -16,8 +15,8 @@ const OnlinePanel = ({ className }: { className?: string }) => {
           {onlineUser.map((user) => (
             <OnlineUserRow
               key={user.person}
-              name={tp(`${user.person}.name`)}
-              initials={tp(`${user.person}.initials`)}
+              name={`${user.person}`}
+              initials={`${user.person}`}
               colorClass={user.color}
               room={t(`rooms.${user.room}`)}
             />

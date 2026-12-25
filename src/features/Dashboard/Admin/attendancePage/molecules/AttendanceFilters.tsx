@@ -2,22 +2,23 @@ import { CalendarDays } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import FilterSelect from "./FilterSelect";
-import { TEAMS, ROLES, STATUS_ORDER } from "../data/attendance";
+import { ROLES, STATUS_ORDER } from "../data/attendance";
 import { Filters } from "../types/attendancetype";
 
 interface Props {
   filters: Filters;
   onChange: (key: keyof Filters, value: string) => void;
+  teams: { id: string; name: string }[];
 }
 
-const AttendanceFilters = ({ filters, onChange }: Props) => {
+const AttendanceFilters = ({ filters, onChange, teams }: Props) => {
   const t = useTranslations("dashboard.attendance");
 
   const teamOptions = [
     { value: "all", label: t("filters.allTeams") },
-    ...TEAMS.map((team) => ({
-      value: team,
-      label: t(`teams.${team}`),
+    ...teams.map((team) => ({
+      value: team.id,
+      label: team.name,
     })),
   ];
 

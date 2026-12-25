@@ -4,18 +4,25 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
-import { createScheduleSchema, type ScheduleValues } from "../schema/createScheduleSchema";
+import {
+  createScheduleSchema,
+  type ScheduleValues,
+} from "../schema/createScheduleSchema";
 
-const DEFAULT_VALUES: ScheduleValues = {
+const buildDefaultValues = (timezone?: string): ScheduleValues => ({
   target: "",
   start: "",
   end: "",
   grace: 10,
-  timezone: "",
+  timezone: timezone ?? "",
   days: ["sat", "mon", "tue", "thu"],
-};
+});
 
-const useNewScheduleForm = (open: boolean, onCreate: (values: ScheduleValues) => void) => {
+const useNewScheduleForm = (
+  open: boolean,
+  onCreate: (values: ScheduleValues) => void | Promise<void>,
+  timezone?: string,
+) => {
   const tv = useTranslations("dashboard.schedules.dialog.validation");
 
   const {
@@ -26,16 +33,15 @@ const useNewScheduleForm = (open: boolean, onCreate: (values: ScheduleValues) =>
     formState: { errors, isSubmitting },
   } = useForm<ScheduleValues>({
     resolver: zodResolver(createScheduleSchema((key) => tv(key))),
-    defaultValues: DEFAULT_VALUES,
+    defaultValues: buildDefaultValues(timezone),
   });
 
-  // every time the dialog opens, start with an empty form
   useEffect(() => {
-    if (open) reset(DEFAULT_VALUES);
-  }, [open, reset]);
+    if (open) reset(buildDefaultValues(timezone));
+  }, [open, reset, timezone]);
 
-  const onSubmit = (values: ScheduleValues) => {
-    onCreate(values);
+  const onSubmit = async (values: ScheduleValues) => {
+    await onCreate(values);
   };
 
   return { register, handleSubmit, control, errors, isSubmitting, onSubmit };

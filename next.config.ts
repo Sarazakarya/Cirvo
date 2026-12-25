@@ -15,6 +15,13 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async rewrites() {
+    const backend = "https://web-production-80f2e45c.up.railway.app";
+    return [
+      { source: "/api/v1/:path*", destination: `${backend}/api/v1/:path*` },
+      { source: "/sanctum/:path*", destination: `${backend}/sanctum/:path*` },
+    ];
+  },
 };
 
 export default withNextIntl(nextConfig);

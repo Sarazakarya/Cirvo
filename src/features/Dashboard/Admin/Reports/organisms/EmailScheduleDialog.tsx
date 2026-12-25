@@ -1,4 +1,5 @@
 "use client";
+
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
@@ -18,24 +19,70 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import type { ReportPeriod } from "../types/report";
 
 interface Props {
   open: boolean;
   onClose: () => void;
+  onSchedule?: (payload: {
+    frequency: ReportPeriod;
+    recipient: string;
+  }) => Promise<unknown>;
+  isSubmitting?: boolean;
 }
 
-const EmailScheduleDialog = ({ open, onClose }: Props) => {
-  const t = useTranslations("dashboard.reports.email");
-  const [frequency, setFrequency] = useState("weekly");
-  const [recipient, setRecipient] = useState("");
+const isReportPeriod = (value: string): value is ReportPeriod =>
+  value === "daily" || value === "weekly" || value === "monthly";
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+const EmailScheduleDialog = ({
+  open,
+  onClose,
+  onSchedule,
+  isSubmitting = false,
+}: Props) => {
+  const t = useTranslations("dashboard.reports.email");
+  const [frequency, setFrequency] = useState<ReportPeriod>("weekly");
+  const [recipient, setRecipient] = useState("");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [prevOpen, setPrevOpen] = useState(open);
+
+  if (open !== prevOpen) {
+    setPrevOpen(open);
+    if (open) {
+      setErrorMessage(null);
+    }
+  }
+
+  const handleClose = () => {
+    if (isSubmitting) return;
+    setErrorMessage(null);
     onClose();
   };
 
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setErrorMessage(null);
+
+    const trimmedRecipient = recipient.trim();
+    if (!trimmedRecipient) return;
+
+    try {
+      if (onSchedule) {
+        await onSchedule({
+          frequency,
+          recipient: trimmedRecipient,
+        });
+      }
+      setRecipient("");
+      setFrequency("weekly");
+      onClose();
+    } catch {
+      setErrorMessage(t("error"));
+    }
+  };
+
   return (
-    <Dialog open={open} onOpenChange={(value) => !value && onClose()}>
+    <Dialog open={open} onOpenChange={(value) => !value && handleClose()}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t("title")}</DialogTitle>
@@ -51,7 +98,9 @@ const EmailScheduleDialog = ({ open, onClose }: Props) => {
             <Select
               value={frequency}
               onValueChange={(value) => {
-                if (value) setFrequency(value);
+                if (value && isReportPeriod(value)) {
+                  setFrequency(value);
+                }
               }}
             >
               <SelectTrigger id="report-frequency" className="w-full">
@@ -77,16 +126,28 @@ const EmailScheduleDialog = ({ open, onClose }: Props) => {
               value={recipient}
               onChange={(event) => setRecipient(event.target.value)}
               placeholder={t("emailPlaceholder")}
+              disabled={isSubmitting}
               required
             />
           </div>
 
+          {errorMessage ? (
+            <p className="text-sm text-destructive" role="alert">
+              {errorMessage}
+            </p>
+          ) : null}
+
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleClose}
+              disabled={isSubmitting}
+            >
               {t("close")}
             </Button>
 
-            <Button type="submit" variant={"gradient"}>
+            <Button type="submit" variant="gradient" disabled={isSubmitting}>
               {t("submit")}
             </Button>
           </DialogFooter>

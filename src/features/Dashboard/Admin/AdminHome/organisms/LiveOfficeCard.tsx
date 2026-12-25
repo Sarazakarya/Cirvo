@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import Panel from "../atoms/Panel";
 import PanelHeader from "../molecules/PanelHeader";
 import { LIVE_USERS } from "../data/adminOverview";
@@ -14,12 +15,14 @@ const LiveOfficeCard = () => {
       <PanelHeader
         title={t("title")}
         action={
-          <Link
-            href="/admin/virtual-office"
-            className="ds-text-xs ds-text-brand font-medium hover:underline"
+          <Button
+            asChild
+            variant="link"
+            size="sm"
+            className="ds-text-xs ds-text-brand h-auto p-0 font-medium"
           >
-            {t("enterOffice")}
-          </Link>
+            <Link href="/admin/virtual-office">{t("enterOffice")}</Link>
+          </Button>
         }
       />
 

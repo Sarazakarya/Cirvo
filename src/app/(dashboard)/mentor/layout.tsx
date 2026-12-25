@@ -1,28 +1,46 @@
 import { redirect } from "next/navigation";
-import type { ReactNode } from "react";
-import { getCurrentUser } from "@/services/session";
+import { Suspense, type ReactNode } from "react";
 import DashboardTemplate from "@/features/Dashboard/Admin/AdminHome/templates/DashboardTemplate";
+import { getServerUser } from "@/services/session";
+import DashboardLoading from "@/core/ui-states/Loading";
 
-export default async function MentorLayout({
+type Params = Promise<{ locale?: string }>;
+
+async function MentorGuard({
   children,
   params,
 }: {
   children: ReactNode;
-  params?: Promise<{ locale?: string }>;
+  params?: Params;
 }) {
-  const user = await getCurrentUser("mentor");
-  const resolvedParams = params ? await params : undefined;
-  const localePrefix = resolvedParams?.locale
-    ? `/${resolvedParams.locale}`
-    : "";
+  const user = await getServerUser();
+  const locale = (await params)?.locale;
+  const localePrefix = locale ? `/${locale}` : "";
 
-  if (user.role !== "mentor") {
+  if (!user || user.role !== "mentor") {
     redirect(`${localePrefix}/sign-in`);
   }
 
   return (
-    <DashboardTemplate user={user} role="mentor">
+    <DashboardTemplate
+      user={{ ...user, role: "mentor" as const }}
+      role="mentor"
+    >
       {children}
     </DashboardTemplate>
+  );
+}
+
+export default function MentorLayout({
+  children,
+  params,
+}: {
+  children: ReactNode;
+  params?: Params;
+}) {
+  return (
+    <Suspense fallback={<DashboardLoading />}>
+      <MentorGuard params={params}>{children}</MentorGuard>
+    </Suspense>
   );
 }
