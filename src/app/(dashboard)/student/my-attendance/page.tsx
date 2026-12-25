@@ -1,14 +1,18 @@
+import { redirect } from "next/navigation";
 import { getSeoMetadata } from "@/core/seo/getSeoMetadata";
 import StudentAttendanceReviewTemplate from "@/features/Dashboard/Student/attendance/templates/StudentAttendanceReviewTemplate";
-
-import { getCurrentUser } from "@/services/session";
+import { getServerUser } from "@/services/session";
 
 export const metadata = getSeoMetadata({
   title: "My Attendance · Cirvo",
 });
 
 export default async function StudentMyAttendancePage() {
-  await getCurrentUser("student");
+  const user = await getServerUser();
+
+  if (!user || user.role !== "student") {
+    redirect("/sign-in");
+  }
 
   return <StudentAttendanceReviewTemplate />;
 }

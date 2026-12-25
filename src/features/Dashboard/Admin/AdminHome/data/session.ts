@@ -7,13 +7,3 @@ export interface SessionUser {
   workspace: string;
   timezone: string;
 }
-
-export async function getCurrentUser(): Promise<SessionUser> {
-  return {
-    name: "Sara Al-Amri",
-    initials: "SA",
-    role: "admin",
-    workspace: "Mentorship HQ",
-    timezone: "Asia/Riyadh",
-  };
-}
