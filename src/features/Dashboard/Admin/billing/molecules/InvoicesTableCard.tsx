@@ -1,10 +1,18 @@
 "use client";
+
 import { useTranslations } from "next-intl";
 import { Card, CardContent } from "@/components/ui/card";
 import Title from "@/shared/components/atoms/Title";
-import InvoicesTable from "./InvoicesTable";
 
-const InvoicesTableCard = () => {
+import InvoicesTable from "./InvoicesTable";
+import { Invoice } from "../types/BillingType";
+
+interface Props {
+  orgId: string;
+  invoices: Invoice[];
+}
+
+const InvoicesTableCard = ({ orgId, invoices }: Props) => {
   const t = useTranslations("dashboard.billing.invoices");
 
   return (
@@ -13,9 +21,8 @@ const InvoicesTableCard = () => {
         <Title as="h2" size="sm" variant="primary">
           {t("title")}
         </Title>
-
         <div className="mt-4">
-          <InvoicesTable />
+          <InvoicesTable orgId={orgId} invoices={invoices} />
         </div>
       </CardContent>
     </Card>

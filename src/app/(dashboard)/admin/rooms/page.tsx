@@ -1,9 +1,9 @@
-import { getSeoMetadata } from "@/core/seo/getSeoMetadata";
 import RoomsTemplate from "@/features/Dashboard/Admin/rooms/templates/RoomsTemplate";
+import { getServerUser } from "@/services/session";
 
-export const metadata = getSeoMetadata({
-  title: "Rooms · Cirvo",
-});
 export default async function AdminSRoomsPage() {
-  return <RoomsTemplate />;
+  const user = await getServerUser();
+  if (!user?.organizationId) return null;
+
+  return <RoomsTemplate orgId={user.organizationId} />;
 }

@@ -1,8 +1,8 @@
 import AuditLogSection from "../organisms/AuditLogSection";
 
-const AuditLogTemplate = () => (
+const AuditLogTemplate = ({ orgId }: { orgId: string }) => (
   <main>
-    <AuditLogSection />
+    <AuditLogSection orgId={orgId} />
   </main>
 );
 

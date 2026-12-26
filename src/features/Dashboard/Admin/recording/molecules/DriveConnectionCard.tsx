@@ -10,6 +10,7 @@ interface Props {
   account: DriveAccount;
   onDisconnect: () => void;
   onConnect: () => void;
+  onChangeFolder: () => void;
 }
 
 // "Google Drive, connected" + buttons
@@ -18,6 +19,7 @@ const DriveConnectionCard = ({
   account,
   onDisconnect,
   onConnect,
+  onChangeFolder,
 }: Props) => {
   const t = useTranslations("dashboard.recordings.drive");
 
@@ -54,8 +56,12 @@ const DriveConnectionCard = ({
 
         {isConnected ? (
           <>
-            {/* TODO: open the folder picker */}
-            <Button type="button" variant="outline" size="sm">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={onChangeFolder}
+            >
               {t("changeFolder")}
             </Button>
             <Button

@@ -57,14 +57,13 @@ const SignUpForm = () => {
         error={errors.fullName?.message}
       />
 
-      {/* Email */}
       <AuthTextField
-        id="email"
-        label={t("email")}
-        placeholder={t("emailPlaceholder")}
-        type="email"
-        registration={register("email")}
-        error={errors.email?.message}
+        id="phone"
+        label={t("phone")}
+        placeholder={t("phonePlaceholder")}
+        type="tel"
+        registration={register("phone")}
+        error={errors.phone?.message}
       />
 
       <PasswordField

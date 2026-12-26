@@ -1,24 +1,27 @@
 import { z } from "zod";
 
-export const createPreferencesSchema = (t: (key: string) => string) =>
-  z.object({
+export const createPreferencesSchema = (t: (key: string) => string) => {
+  // A number of days, or empty
+  const days = z
+    .union([z.literal(""), z.coerce.number().min(1, t("validation.days"))])
+    .optional();
+
+  return z.object({
+    name: z.string().min(1, t("validation.name")).max(120),
     timezone: z.string().min(1, t("validation.timezone")),
-    gracePeriod: z.coerce.number().min(0, t("validation.gracePeriod")),
-    heartbeatSec: z.coerce.number().min(1, t("validation.heartbeatSec")),
     minimumAttendance: z.coerce
       .number()
-      .min(0, t("validation.minimumAttendance"))
+      .min(1, t("validation.minimumAttendance"))
       .max(100, t("validation.minimumAttendance")),
-
+    recordingRetentionDays: days,
+    attendanceRetentionDays: days,
     trackIdleSeparately: z.boolean(),
     allowBreaks: z.boolean(),
     latenessAlerts: z.boolean(),
-    darkMode: z.boolean(),
-    arabicInterface: z.boolean(),
     recordingConsentNotice: z.boolean(),
-    dailyEmailSummary: z.boolean(),
     twoStepVerification: z.boolean(),
   });
+};
 
 export type PreferencesFormInput = z.input<
   ReturnType<typeof createPreferencesSchema>

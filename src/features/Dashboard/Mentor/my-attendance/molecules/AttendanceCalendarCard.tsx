@@ -1,22 +1,42 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils/utils";
-import { calendarDaysDecember2026 } from "../data/mentorAttendance";
+import { toYMD } from "@/shared/utils/data";
+import useMyAttendance from "../hooks/useMyAttendance";
 import { AttendanceDayStatus } from "../types/MentorAttendanceType";
 import { cellStyleMap, dayKeys, dotColorMap, legendKeys } from "../data/utils";
 
-const AttendanceCalendarCard = () => {
+const AttendanceCalendarCard = ({ orgId }: { orgId: string }) => {
   const t = useTranslations("dashboard.mentorAttendance");
-  const [selectedDay, setSelectedDay] = useState<number>(2);
+  const locale = useLocale();
+  const { data = [] } = useMyAttendance(orgId);
+
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const [selectedDay, setSelectedDay] = useState(now.getDate());
+
+  const toDayStatus = (status?: string) =>
+    ((legendKeys as readonly string[]).includes(status ?? "")
+      ? status
+      : "off") as AttendanceDayStatus;
+
+  const days = [
+    ...Array.from({ length: new Date(year, month, 1).getDay() }, () => null),
+    ...Array.from(
+      { length: new Date(year, month + 1, 0).getDate() },
+      (_, i) => i + 1,
+    ),
+  ];
 
   return (
     <Card className="ds-bg-card border-border rounded-2xl shadow-xs">
       <CardContent className="p-6">
         <h2 className="ds-text-sm ds-text-primary font-bold">
-          {t("calendar.monthTitle")}
+          {now.toLocaleDateString(locale, { month: "long", year: "numeric" })}
         </h2>
 
         <div className="mt-5 grid grid-cols-7 gap-2 text-center">
@@ -30,10 +50,9 @@ const AttendanceCalendarCard = () => {
           ))}
         </div>
 
-        {/* Days Grid */}
         <div className="mt-2 grid grid-cols-7 gap-2">
-          {calendarDaysDecember2026.map((item, idx) => {
-            if (item.day === null) {
+          {days.map((day, idx) => {
+            if (day === null) {
               return (
                 <div
                   key={`empty-${idx}`}
@@ -42,25 +61,28 @@ const AttendanceCalendarCard = () => {
               );
             }
 
-            const isSelected = selectedDay === item.day;
+            const date = toYMD(new Date(year, month, day));
+            const status = toDayStatus(
+              data.find((r) => r.local_date === date)?.status,
+            );
 
             return (
               <button
-                key={`day-${item.day}`}
+                key={date}
                 type="button"
-                onClick={() => setSelectedDay(item.day!)}
+                onClick={() => setSelectedDay(day)}
                 className={cn(
                   "flex h-10 flex-col items-center justify-center rounded-lg text-xs font-medium transition",
-                  cellStyleMap[item.status],
-                  isSelected && "ring-2 ring-[#3b82f6]",
+                  cellStyleMap[status],
+                  selectedDay === day && "ring-2 ring-[#3b82f6]",
                 )}
               >
-                <span>{item.day}</span>
-                {item.status !== "off" && (
+                <span>{day}</span>
+                {status !== "off" && (
                   <span
                     className={cn(
                       "mt-0.5 size-1.5 rounded-full",
-                      dotColorMap[item.status],
+                      dotColorMap[status],
                     )}
                   />
                 )}
@@ -69,7 +91,7 @@ const AttendanceCalendarCard = () => {
           })}
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-4 text-[11px] ds-text-secondary">
+        <div className="ds-text-secondary mt-5 flex flex-wrap items-center gap-4 text-[11px]">
           {legendKeys.map((status) => (
             <span key={status} className="inline-flex items-center gap-1.5">
               <span

@@ -1,8 +1,8 @@
 import RoomsSection from "../organisms/RoomsSection";
 
-const RoomsTemplate = () => (
+const RoomsTemplate = ({ orgId }: { orgId: string }) => (
   <main>
-    <RoomsSection />
+    <RoomsSection orgId={orgId} />
   </main>
 );
 

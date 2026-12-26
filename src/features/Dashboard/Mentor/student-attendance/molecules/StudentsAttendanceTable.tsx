@@ -1,7 +1,5 @@
 "use client";
-
 import { useTranslations } from "next-intl";
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -60,98 +58,108 @@ const StudentsAttendanceTable = ({ rows, onRequestEdit }: Props) => {
             </TableHeader>
 
             <TableBody>
-              {rows.map((student) => (
-                <TableRow key={student.id}>
-                  <TableCell className="py-3.5">
-                    <div className="flex items-center gap-3">
+              {rows.length > 0 ? (
+                rows.map((student) => (
+                  <TableRow key={student.id}>
+                    <TableCell className="py-3.5">
+                      <div className="flex items-center gap-3">
+                        <span
+                          className={cn(
+                            "flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold text-white",
+                            student.avatarBg,
+                          )}
+                        >
+                          {student.initials}
+                        </span>
+
+                        <div className="min-w-0">
+                          <Title
+                            as="h3"
+                            size="sm"
+                            variant="primary"
+                            className="truncate font-semibold"
+                          >
+                            {student.name}
+                          </Title>
+
+                          <Text
+                            size="xs"
+                            variant="secondary"
+                            className="truncate text-[11px]"
+                          >
+                            {t("roleStudent")}
+                          </Text>
+                        </div>
+                      </div>
+                    </TableCell>
+
+                    <TableCell
+                      dir="ltr"
+                      className="text-xs whitespace-nowrap rtl:text-right"
+                    >
+                      {student.schedule}
+                    </TableCell>
+
+                    <TableCell
+                      dir="ltr"
+                      className="text-xs whitespace-nowrap rtl:text-right"
+                    >
+                      {student.firstJoin}
+                    </TableCell>
+
+                    <TableCell className="text-xs whitespace-nowrap">
+                      {student.latenessMinutes === null
+                        ? "—"
+                        : student.latenessMinutes === 0
+                          ? "0"
+                          : t("minutesValue", {
+                              count: student.latenessMinutes,
+                            })}
+                    </TableCell>
+
+                    <TableCell
+                      dir="ltr"
+                      className="text-xs whitespace-nowrap rtl:text-right"
+                    >
+                      {student.connectedDuration}
+                    </TableCell>
+
+                    <TableCell>
                       <span
                         className={cn(
-                          "flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold text-white",
-                          student.avatarBg,
+                          "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap",
+                          statusBadgeMap[student.status],
                         )}
                       >
-                        {student.initials}
+                        <span className="size-1.5 rounded-full bg-current" />
+                        {t(`status.${student.status}`)}
                       </span>
+                    </TableCell>
 
-                      <div className="min-w-0">
-                        <Title
-                          as="h3"
-                          size="sm"
-                          variant="primary"
-                          className="truncate font-semibold"
-                        >
-                          {student.name}
-                        </Title>
-
-                        <Text
-                          size="xs"
-                          variant="secondary"
-                          className="truncate text-[11px]"
-                        >
-                          {t("roleStudent")}
-                        </Text>
-                      </div>
-                    </div>
-                  </TableCell>
-
-                  <TableCell
-                    dir="ltr"
-                    className="text-xs whitespace-nowrap rtl:text-right"
-                  >
-                    {student.schedule}
-                  </TableCell>
-
-                  <TableCell
-                    dir="ltr"
-                    className="text-xs whitespace-nowrap rtl:text-right"
-                  >
-                    {student.firstJoin}
-                  </TableCell>
-
-                  <TableCell className="text-xs whitespace-nowrap">
-                    {student.latenessMinutes === null
-                      ? "—"
-                      : student.latenessMinutes === 0
-                        ? "0"
-                        : t("minutesValue", {
-                            count: student.latenessMinutes,
-                          })}
-                  </TableCell>
-
-                  <TableCell
-                    dir="ltr"
-                    className="text-xs whitespace-nowrap rtl:text-right"
-                  >
-                    {student.connectedDuration}
-                  </TableCell>
-
-                  <TableCell>
-                    <span
-                      className={cn(
-                        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap",
-                        statusBadgeMap[student.status],
-                      )}
-                    >
-                      <span className="size-1.5 rounded-full bg-current" />
-                      {t(`status.${student.status}`)}
-                    </span>
-                  </TableCell>
-
-                  <TableCell className="text-end">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => onRequestEdit(student)}
-                      className="h-8 rounded-lg px-3 text-xs font-medium whitespace-nowrap"
-                    >
-                      {student.requestedEdit
-                        ? t("requested")
-                        : t("requestEdit")}
-                    </Button>
+                    <TableCell className="text-end">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => onRequestEdit(student)}
+                        className="h-8 rounded-lg px-3 text-xs font-medium whitespace-nowrap"
+                      >
+                        {student.requestedEdit
+                          ? t("requested")
+                          : t("requestEdit")}
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={7} className="h-40 text-center">
+                    <Text size="sm" variant="secondary">
+                      No attendance records found.
+                    </Text>
                   </TableCell>
                 </TableRow>
-              ))}
+              )}
             </TableBody>
           </Table>
         </div>

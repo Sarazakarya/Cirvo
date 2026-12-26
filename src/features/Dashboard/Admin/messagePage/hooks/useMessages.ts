@@ -1,23 +1,29 @@
 "use client";
 
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
+import { useApiQuery } from "@/shared/hooks/useApiQuery";
 import { useApiMutation } from "@/shared/hooks/useApiMutation";
 import { getConversations, getMessages, sendMessage } from "../api/messages";
 import { Message } from "../types/messages";
 
 export const useConversations = (orgId: string) =>
-  useQuery({
+  useApiQuery({
     queryKey: ["conversations", orgId],
     queryFn: () => getConversations(orgId),
-    refetchInterval: 10000,
+    options: {
+      enabled: !!orgId,
+      refetchInterval: 30000,
+    },
   });
 
 export const useMessages = (orgId: string, id?: string) =>
-  useQuery({
+  useApiQuery({
     queryKey: ["messages", orgId, id],
     queryFn: () => getMessages(orgId, id!),
-    enabled: !!id,
-    refetchInterval: 5000,
+    options: {
+      enabled: !!orgId && !!id,
+      refetchInterval: 5000,
+    },
   });
 
 export const useSendMessage = (orgId: string, id?: string) => {
@@ -27,8 +33,13 @@ export const useSendMessage = (orgId: string, id?: string) => {
     mutationFn: (body) => sendMessage(orgId, id!, body),
     options: {
       onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ["messages", orgId, id] });
-        queryClient.invalidateQueries({ queryKey: ["conversations", orgId] });
+        queryClient.invalidateQueries({
+          queryKey: ["messages", orgId, id],
+        });
+
+        queryClient.invalidateQueries({
+          queryKey: ["conversations", orgId],
+        });
       },
     },
   });

@@ -1,12 +1,12 @@
 "use client";
+
 import { useTranslations } from "next-intl";
 import { Card, CardContent } from "@/components/ui/card";
 import Title from "@/shared/components/atoms/Title";
 import Text from "@/shared/components/atoms/Text";
+import { Billing } from "../types/BillingType";
 
-import { usageMetrics } from "../data/billing";
-
-const UsageThisMonthCard = () => {
+const UsageThisMonthCard = ({ usage }: { usage: Billing["usage"] }) => {
   const t = useTranslations("dashboard.billing.usage");
 
   return (
@@ -17,31 +17,31 @@ const UsageThisMonthCard = () => {
         </Title>
 
         <div className="mt-5 space-y-4">
-          {usageMetrics.map((metric) => {
-            const percent = Math.min(
-              100,
-              Math.round((metric.used / metric.limit) * 100),
-            );
-
-            const valueLabel = metric.unit
-              ? `${metric.used} ${metric.unit} / ${metric.limit} ${metric.unit}`
-              : `${metric.used} / ${metric.limit}`;
+          {Object.entries(usage).map(([key, { used, limit }]) => {
+            const isStorage = key === "storage_bytes";
+            const show = (n: number) =>
+              isStorage ? `${(n / 1024 ** 3).toFixed(1)} GB` : String(n);
+            const percent = limit
+              ? Math.min(100, Math.round((used / limit) * 100))
+              : 0;
 
             return (
-              <div key={metric.key} className="space-y-1.5">
+              <div key={key} className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <Text size="xs" variant="primary" className="font-medium">
-                    {t(`items.${metric.key}`)}
+                    {t.has(`items.${key}`)
+                      ? t(`items.${key}`)
+                      : key.replaceAll("_", " ")}
                   </Text>
-
-                  <Text size="xs" variant="secondary" className="font-medium">
-                    <span dir="ltr">{valueLabel}</span>
+                  <Text size="xs" variant="secondary">
+                    <span dir="ltr">
+                      {show(used)} / {limit === null ? "∞" : show(limit)}
+                    </span>
                   </Text>
                 </div>
-
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#cbd5e1]/80 dark:bg-[#334155]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#6254e7] via-[#3b82f6] to-[#0ea5e9] transition-all"
+                    className="h-full rounded-full bg-gradient-to-r from-[#6254e7] via-[#3b82f6] to-[#0ea5e9]"
                     style={{ width: `${percent}%` }}
                   />
                 </div>

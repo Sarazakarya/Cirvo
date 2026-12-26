@@ -1,29 +1,22 @@
-export type RoomPrivacy = "public" | "private" | "invite_only" | "guests_allowed";
+export type RoomPrivacy = "public" | "private";
 
-export interface RoomRules {
-  isPrivate: boolean;
-  allowGuests: boolean;
-  microphone: boolean;
-  camera: boolean;
-  screenShare: boolean;
-  recordingAllowed: boolean;
-}
+export type RoomRules = {
+  guests_allowed: boolean;
+  microphone_allowed: boolean;
+  camera_allowed: boolean;
+  screen_share_allowed: boolean;
+  recording_allowed: boolean;
+};
 
-export interface RoomAvatar {
-  initials: string;
-  bg: string;
-}
-
-export interface RoomItem {
+export type RoomItem = {
   id: string;
   name: string;
   privacy: RoomPrivacy;
-  insideCount: number;
-  maxCapacity: number;
+  rules: RoomRules;
   themeBg: string;
   tileColor: string;
   badgeBg: string;
   badgeText: string;
-  avatars: RoomAvatar[];
-  rules: RoomRules;
-}
+  insideCount: number;
+  avatars: { initials: string; bg: string }[];
+};

@@ -1,9 +1,11 @@
-import { getSeoMetadata } from "@/core/seo/getSeoMetadata";
-import PreferencesTemplate from "@/features/Dashboard/Admin/preferences/templates/PreferencesTemplate";
+import AccountPreferences from "@/features/Dashboard/Student/prefrence/organisms/AccountPreferences";
+import { getServerUser } from "@/services/session";
+import { redirect } from "next/navigation";
 
-export const metadata = getSeoMetadata({
-  title: "preferences · Cirvo",
-});
-export default function AdminpreferencesPage() {
-  return <PreferencesTemplate />;
+export default async function AccountPage() {
+  const user = await getServerUser();
+
+  if (!user?.organizationId) redirect("/sign-in");
+
+  return <AccountPreferences orgId={user.organizationId} />;
 }

@@ -1,6 +1,12 @@
 "use client";
+
 import { useTranslations } from "next-intl";
-import { Control, FieldErrors, UseFormRegister } from "react-hook-form";
+import {
+  Control,
+  FieldErrors,
+  UseFormRegister,
+  useFormState,
+} from "react-hook-form";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import Title from "@/shared/components/atoms/Title";
@@ -14,8 +20,32 @@ interface Props {
   errors: FieldErrors<PreferencesFormInput>;
 }
 
+const fields = [
+  { name: "name", label: "name", type: "text" },
+  { name: "timezone", label: "timezone", type: "text" },
+  { name: "minimumAttendance", label: "minimumAttendance", type: "number" },
+  {
+    name: "recordingRetentionDays",
+    label: "recordingRetention",
+    type: "number",
+  },
+  {
+    name: "attendanceRetentionDays",
+    label: "attendanceRetention",
+    type: "number",
+  },
+] as const;
+
 const AttendancePolicyCard = ({ register, control, errors }: Props) => {
   const t = useTranslations("dashboard.preferences");
+
+  // القيم اللي جت من الباك، مش اللي بتتكتب دلوقتي
+  const { defaultValues } = useFormState({ control });
+
+  const visibleFields = fields.filter((field) => {
+    const value = defaultValues?.[field.name];
+    return value !== undefined && value !== null && value !== "";
+  });
 
   return (
     <Card className="ds-bg-card rounded-2xl border-border shadow-xs">
@@ -24,65 +54,30 @@ const AttendancePolicyCard = ({ register, control, errors }: Props) => {
           {t("attendance.title")}
         </Title>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label className="ds-text-secondary mb-1.5 block text-xs">
-              {t("attendance.timezone")}
-            </label>
+        <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
+          {visibleFields.map((field) => (
+            <div key={field.name}>
+              <label
+                htmlFor={field.name}
+                className="ds-text-secondary mb-1.5 block text-xs"
+              >
+                {t(`attendance.${field.label}`)}
+              </label>
 
-            <Input
-              {...register("timezone")}
-              className="h-10 rounded-xl text-xs"
-            />
+              <Input
+                id={field.name}
+                type={field.type}
+                {...register(field.name)}
+                className="h-10 rounded-xl text-xs"
+              />
 
-            {errors.timezone && (
-              <p className="mt-1 text-[11px] text-[#e5484d]">
-                {errors.timezone.message}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label className="ds-text-secondary mb-1.5 block text-xs">
-              {t("attendance.gracePeriod")}
-            </label>
-
-            <Input
-              type="number"
-              {...register("gracePeriod")}
-              className="h-10 rounded-xl text-xs"
-            />
-
-            {errors.gracePeriod && (
-              <p className="mt-1 text-[11px] text-[#e5484d]">
-                {errors.gracePeriod.message}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label className="ds-text-secondary mb-1.5 block text-xs">
-              {t("attendance.heartbeat")}
-            </label>
-
-            <Input
-              type="number"
-              {...register("heartbeatSec")}
-              className="h-10 rounded-xl text-xs"
-            />
-          </div>
-
-          <div>
-            <label className="ds-text-secondary mb-1.5 block text-xs">
-              {t("attendance.minimumAttendance")}
-            </label>
-
-            <Input
-              type="number"
-              {...register("minimumAttendance")}
-              className="h-10 rounded-xl text-xs"
-            />
-          </div>
+              {errors[field.name] && (
+                <p className="mt-1 text-[11px] text-[#e5484d]">
+                  {errors[field.name]?.message}
+                </p>
+              )}
+            </div>
+          ))}
         </div>
 
         <div className="divide-y divide-border border-t border-border">

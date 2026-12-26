@@ -1,12 +1,9 @@
+
 import StudentHomeSection from "../organisms/StudentHomeSection";
 
-interface StudentHomeTemplateProps {
-  name: string;
-}
-
-const StudentHomeTemplate = ({ name }: StudentHomeTemplateProps) => (
+const StudentHomeTemplate = (props: { name: string; orgId: string }) => (
   <main>
-    <StudentHomeSection name={name} />
+    <StudentHomeSection {...props} />
   </main>
 );
 

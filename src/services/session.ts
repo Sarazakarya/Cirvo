@@ -1,16 +1,31 @@
 // services/getServerUser.ts  (server only)
 import { cookies } from "next/headers";
+import { cache } from "react";
 
 const BACKEND_URL = "https://web-production-80f2e45c.up.railway.app";
 const APP_URL = process.env.APP_URL ?? "http://localhost:5173";
 
-export async function getServerUser() {
+// The connection to the server sometimes times out, so try 3 times
+async function fetchWithRetry(url: string, options: RequestInit) {
+  for (let attempt = 1; attempt < 3; attempt++) {
+    try {
+      return await fetch(url, options);
+    } catch {
+      console.warn(`Connection failed, attempt ${attempt}`);
+    }
+  }
+  return fetch(url, options); // last try
+}
+
+// cache: layout and page share one /me request
+export const getServerUser = cache(async () => {
   const cookieStore = await cookies();
 
-  const res = await fetch(`${BACKEND_URL}/api/v1/me`, {
+  const res = await fetchWithRetry(`${BACKEND_URL}/api/v1/me`, {
     headers: {
       Accept: "application/json",
       Cookie: cookieStore.toString(),
+      // Sanctum reads the session only for allowed origins
       Referer: `${APP_URL}/`,
     },
     cache: "no-store",
@@ -51,4 +66,4 @@ export async function getServerUser() {
     workspace: (membership?.organization?.name ?? "") as string,
     timezone: (membership?.organization?.timezone ?? "Africa/Cairo") as string,
   };
-}
+});

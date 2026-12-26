@@ -21,3 +21,13 @@ export interface AuditLogItem {
   hasReason?: boolean;
   diff?: AuditLogDiff;
 }
+
+export type AuditLog = {
+  id: string;
+  action: string;
+  actor: { name: string } | null;
+  before: Record<string, unknown> | null;
+  after: Record<string, unknown> | null;
+  reason: string | null;
+  created_at: string;
+};

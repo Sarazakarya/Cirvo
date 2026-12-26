@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 const StudentsSectionSkeleton = () => {
   return (
-    <section className="mx-auto w-full max-w-7xl space-y-6 px-6 py-8">
+    <section className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="space-y-2">
           <Skeleton className="h-7 w-40" />
@@ -18,7 +18,7 @@ const StudentsSectionSkeleton = () => {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, index) => (
-          <Card key={index} className="rounded-2xl border-border shadow-xs">
+          <Card key={index} className="rounded-2xl  shadow-xs">
             <CardContent className="space-y-4 p-5">
               <div className="flex items-center justify-between">
                 <Skeleton className="h-4 w-28" />

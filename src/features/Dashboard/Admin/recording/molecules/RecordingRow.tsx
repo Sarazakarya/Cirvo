@@ -1,11 +1,10 @@
 import { useLocale, useTranslations } from "next-intl";
+import { FileIcon } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { TableCell, TableRow } from "@/components/ui/table";
 import Text from "@/shared/components/atoms/Text";
 import type { Recording } from "../types/RecordingType";
-
 import UploadCell from "./UploadCell";
-import { FileIcon } from "lucide-react";
 import {
   formatDate,
   formatDuration,
@@ -14,7 +13,7 @@ import {
 
 interface Props {
   recording: Recording;
-  onRetry: (id: string) => void;
+  onRetry?: (id: string) => void;
 }
 
 const RecordingRow = ({ recording, onRetry }: Props) => {
@@ -69,7 +68,7 @@ const RecordingRow = ({ recording, onRetry }: Props) => {
           </a>
         )}
 
-        {recording.status === "failed" && (
+        {recording.status === "failed" && onRetry && (
           <Button type="button" size="sm" onClick={() => onRetry(recording.id)}>
             {t("actions.retry")}
           </Button>

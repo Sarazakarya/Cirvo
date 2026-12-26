@@ -11,6 +11,12 @@ export default async function StudentHomePage() {
   const user = await getServerUser();
 
   if (!user) redirect("/sign-in");
+  if (!user.organizationId) return null;
 
-  return <StudentHomeTemplate name={user.name.split(" ")[0]} />;
+  return (
+    <StudentHomeTemplate
+      name={user.name.split(" ")[0]}
+      orgId={user.organizationId}
+    />
+  );
 }

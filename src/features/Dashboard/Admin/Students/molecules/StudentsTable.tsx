@@ -1,3 +1,5 @@
+"use client";
+
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils/utils";
 import {
@@ -9,8 +11,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import Text from "@/shared/components/atoms/Text";
-import { StudentItem, StudentStatus } from "../types/StudentType";
+import { StudentItem } from "../types/StudentType";
 import { getBarColor, statusBadgeStyle } from "../data/utils";
+import StudentAvatar from "./StudentAvatar";
 
 interface Props {
   students: StudentItem[];
@@ -56,14 +59,11 @@ const StudentsTable = ({
               >
                 <TableCell className="py-3">
                   <div className="flex items-center gap-2.5">
-                    <span
-                      className={cn(
-                        "flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold text-white",
-                        student.avatarBg,
-                      )}
-                    >
-                      {student.initials}
-                    </span>
+                    <StudentAvatar
+                      initials={student.initials}
+                      face={student.avatarFace}
+                      color={student.avatarColor}
+                    />
 
                     <div className="min-w-0">
                       <Text
@@ -73,6 +73,7 @@ const StudentsTable = ({
                       >
                         {student.name}
                       </Text>
+
                       <Text size="xs" variant="secondary" className="truncate">
                         <span dir="ltr">{student.phone}</span>
                       </Text>
@@ -132,7 +133,7 @@ const StudentsTable = ({
                     )}
                   >
                     <span className="size-1.5 rounded-full bg-current" />
-                    {t(`status.${student.status}`)}
+                    {student.status}
                   </span>
                 </TableCell>
               </TableRow>

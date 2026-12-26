@@ -1,24 +1,18 @@
 import { redirect } from "next/navigation";
-import { getSeoMetadata } from "@/core/seo/getSeoMetadata";
 import VirtualOfficeTemplate from "@/features/Dashboard/Admin/Virtual/templates/VirtualOfficeTemplate";
 import { getServerUser } from "@/services/session";
 
-export const metadata = getSeoMetadata({
-  title: "Virtual · Cirvo",
-});
 
-export default async function AdminVirtualOfficePage() {
+export default async function StudentVirtualOfficePage() {
   const user = await getServerUser();
 
-  if (!user || user.role !== "admin") {
-    redirect("/sign-in");
-  }
+  if (!user?.organizationId) redirect("/sign-in");
 
   return (
     <VirtualOfficeTemplate
-      orgId={user.organizationId!}
+      orgId={user.organizationId}
       workspace={user.workspace}
-      canInvite
+      canInvite={false}
     />
   );
 }

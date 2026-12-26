@@ -1,8 +1,8 @@
 import MentorAttendanceSection from "../organisms/MentorAttendanceSection";
 
-const MentorAttendanceTemplate = () => (
+const MentorAttendanceTemplate = ({ orgId }: { orgId: string }) => (
   <main>
-    <MentorAttendanceSection />
+    <MentorAttendanceSection orgId={orgId} />
   </main>
 );
 

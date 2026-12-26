@@ -1,5 +1,4 @@
 "use client";
-
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -11,18 +10,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-
 import Title from "@/shared/components/atoms/Title";
 import Text from "@/shared/components/atoms/Text";
-
 import { useRequestReviewForm } from "../hooks/useRequestReviewForm";
 import type { RequestReviewFormValues } from "../schemas/requestReviewSchema";
-import type {
-  AttendanceStatusKey,
-  RecentSessionItem,
-} from "../types/StudentAttendanceReviewType";
+import type { RecentSessionItem } from "../types/StudentAttendanceReviewType";
 
-interface RequestReviewModalProps {
+interface Props {
   open: boolean;
   sessions: RecentSessionItem[];
   initialSessionId: string;
@@ -30,40 +24,23 @@ interface RequestReviewModalProps {
   onSubmitReview: (values: RequestReviewFormValues) => void | Promise<void>;
 }
 
-const STATUS_OPTIONS: AttendanceStatusKey[] = [
-  "on_time",
-  "late",
-  "absent",
-  "excused",
-  "partial",
-];
-
 const RequestReviewModal = ({
   open,
   sessions,
   initialSessionId,
   onClose,
   onSubmitReview,
-}: RequestReviewModalProps) => {
+}: Props) => {
   const t = useTranslations("dashboard.studentAttendanceReview.modal");
-  const tStatus = useTranslations("dashboard.studentAttendanceReview.status");
-  const tSessions = useTranslations(
-    "dashboard.studentAttendanceReview.sessions",
-  );
-
-  const initialSession =
-    sessions.find((s) => s.id === initialSessionId) ?? sessions[0];
 
   const { register, errors, isSubmitting, onSubmit, setValue, watch } =
     useRequestReviewForm({
-      defaultSessionId: initialSession?.id ?? "",
-      defaultStatus: initialSession?.status ?? "on_time",
+      defaultSessionId: initialSessionId,
       onSubmitReview,
       onClose,
     });
 
   const sessionId = watch("sessionId");
-  const requestedStatus = watch("requestedStatus");
 
   if (!open) return null;
 
@@ -81,13 +58,11 @@ const RequestReviewModal = ({
         <Title as="h2" size="lg" variant="primary" className="font-bold">
           {t("title")}
         </Title>
-
         <Text size="xs" variant="secondary" className="mt-1">
           {t("subtitle")}
         </Text>
 
         <form onSubmit={onSubmit} noValidate className="mt-5 space-y-4">
-          {/* Session */}
           <div className="space-y-1.5">
             <Label
               htmlFor="review-session"
@@ -99,11 +74,9 @@ const RequestReviewModal = ({
             <Select
               value={sessionId}
               onValueChange={(value) => {
-                if (!value) return;
-
-                setValue("sessionId", value, {
-                  shouldValidate: true,
-                });
+                if (value) {
+                  setValue("sessionId", value, { shouldValidate: true });
+                }
               }}
             >
               <SelectTrigger
@@ -112,11 +85,10 @@ const RequestReviewModal = ({
               >
                 <SelectValue placeholder={t("sessionLabel")} />
               </SelectTrigger>
-
               <SelectContent>
                 {sessions.map((session) => (
                   <SelectItem key={session.id} value={session.id}>
-                    {session.dateLabel} — {tSessions(session.titleKey)}
+                    {session.dateLabel} — {session.title}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -129,47 +101,6 @@ const RequestReviewModal = ({
             )}
           </div>
 
-          {/* Status */}
-          <div className="space-y-1.5">
-            <Label
-              htmlFor="review-status"
-              className="ds-text-xs ds-text-primary font-medium"
-            >
-              {t("statusLabel")}
-            </Label>
-
-            <Select
-              value={requestedStatus}
-              onValueChange={(value) =>
-                setValue("requestedStatus", value as AttendanceStatusKey, {
-                  shouldValidate: true,
-                })
-              }
-            >
-              <SelectTrigger
-                id="review-status"
-                className="ds-bg-card border-border ds-text-primary h-10 w-full rounded-lg"
-              >
-                <SelectValue placeholder={t("statusLabel")} />
-              </SelectTrigger>
-
-              <SelectContent>
-                {STATUS_OPTIONS.map((option) => (
-                  <SelectItem key={option} value={option}>
-                    {tStatus(option)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            {errors.requestedStatus && (
-              <Text size="xs" className="text-[#dc2626]">
-                {errors.requestedStatus.message}
-              </Text>
-            )}
-          </div>
-
-          {/* Reason */}
           <div className="space-y-1.5">
             <Label
               htmlFor="review-reason"
@@ -194,7 +125,6 @@ const RequestReviewModal = ({
             )}
           </div>
 
-          {/* Actions */}
           <div className="flex items-center justify-end gap-2.5 pt-2">
             <Button
               type="button"
@@ -204,8 +134,7 @@ const RequestReviewModal = ({
             >
               {t("cancel")}
             </Button>
-
-            <Button type="submit" disabled={isSubmitting} variant={"gradient"}>
+            <Button type="submit" disabled={isSubmitting} variant="gradient">
               {isSubmitting ? t("submitting") : t("submit")}
             </Button>
           </div>

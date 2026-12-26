@@ -9,8 +9,10 @@ import NewRoomModal from "../molecules/NewRoomModal";
 import RoomCard from "../molecules/RoomCard";
 
 import useRooms from "../hooks/useRooms";
+import { ErrorState } from "@/core/ui-states";
+import RoomsSectionSkeleton from "../molecules/RoomsSectionSkeleton";
 
-const RoomsSection = () => {
+const RoomsSection = ({ orgId }: { orgId: string }) => {
   const t = useTranslations("dashboard.rooms");
 
   const {
@@ -21,7 +23,12 @@ const RoomsSection = () => {
     setIsNewModalOpen,
     handleSaveRules,
     handleCreateRoom,
-  } = useRooms();
+    isError,
+    isPending,
+  } = useRooms(orgId);
+
+  if (isPending) return <RoomsSectionSkeleton />;
+  if (isError) return <ErrorState />;
 
   return (
     <section className="w-full">

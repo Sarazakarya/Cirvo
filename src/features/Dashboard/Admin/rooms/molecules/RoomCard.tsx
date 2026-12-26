@@ -19,7 +19,6 @@ const RoomCard = ({ room, onOpenRules }: RoomCardProps) => {
 
   return (
     <div className="ds-bg-card border-border overflow-hidden rounded-2xl border shadow-xs transition hover:shadow-md">
-      {/* Isometric Visual Preview */}
       <div
         className={cn(
           "relative flex h-28 items-center justify-center overflow-hidden",
@@ -81,10 +80,13 @@ const RoomCard = ({ room, onOpenRules }: RoomCardProps) => {
 
         <div className="mt-4 flex items-center gap-2">
           <Button
+            asChild
             variant="outline"
             className="h-8 flex-1 rounded-lg border-border text-xs font-medium"
           >
-            <Link href={`/office/${room.id}`}>{t("goToRoom")}</Link>
+            <Link href={`/admin/virtual-office?room=${room.id}`}>
+              {t("goToRoom")}
+            </Link>
           </Button>
 
           <Button

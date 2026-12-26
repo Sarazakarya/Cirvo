@@ -4,27 +4,20 @@ import Link from "next/link";
 import { Clock, MapPin, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-
 import Title from "@/shared/components/atoms/Title";
 import Text from "@/shared/components/atoms/Text";
+import type { ScheduleDay, ScheduleEvent } from "../types/StudentScheduleType";
 
-import { SCHEDULE_DAYS } from "../data/studentSchedule";
-import { StudentScheduleEvent } from "../types/StudentScheduleType";
-
-interface ScheduleEventPopoverProps {
-  event: StudentScheduleEvent | null;
+interface Props {
+  event: ScheduleEvent | null;
+  day?: ScheduleDay;
   onClose: () => void;
 }
 
-const ScheduleEventPopover = ({
-  event,
-  onClose,
-}: ScheduleEventPopoverProps) => {
+const ScheduleEventPopover = ({ event, day, onClose }: Props) => {
   const t = useTranslations("dashboard.studentSchedule");
 
-  if (!event) return null;
-
-  const dayMeta = SCHEDULE_DAYS[event.dayIndex];
+  if (!event || !day) return null;
 
   return (
     <div
@@ -40,17 +33,15 @@ const ScheduleEventPopover = ({
         <div className="flex items-start justify-between gap-3">
           <div>
             <span className="inline-flex rounded-full bg-[#edf5ff] px-2.5 py-0.5 text-[11px] font-medium text-[#2563eb]">
-              {t(`days.${dayMeta.key}`)} {dayMeta.dateLabel}{" "}
-              {dayMeta.monthLabel}
+              {day.name} {day.label}
             </span>
-
             <Title
               as="h3"
               size="lg"
               variant="primary"
               className="mt-2 font-bold"
             >
-              {t(`events.${event.titleKey}`)}
+              {event.room}
             </Title>
           </div>
 
@@ -71,11 +62,10 @@ const ScheduleEventPopover = ({
               <span dir="ltr">{event.timeRange}</span>
             </Text>
           </div>
-
           <div className="flex items-center gap-2">
             <MapPin className="ds-text-secondary size-4 shrink-0" />
             <Text size="xs" variant="secondary">
-              {t(`locations.${event.locationKey}`)}
+              {event.room}
             </Text>
           </div>
         </div>
@@ -90,14 +80,12 @@ const ScheduleEventPopover = ({
           >
             {t("close")}
           </Button>
-
-          <Button
-            asChild
-            size="sm"
-            className="h-9 rounded-lg bg-[#2563eb] px-4 text-xs font-semibold text-white hover:bg-[#1d4ed8]"
+          <Link
+            href="/student/virtual-office"
+            className="flex h-9 items-center rounded-lg bg-[#2563eb] px-4 text-xs font-semibold text-white hover:bg-[#1d4ed8]"
           >
-            <Link href="/student/virtual-office">{t("enterOffice")}</Link>
-          </Button>
+            {t("enterOffice")}
+          </Link>
         </div>
       </div>
     </div>

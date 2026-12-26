@@ -7,6 +7,7 @@ const guestPages = [
   "/reset-password",
   "/verify-code",
   "/verify-otp",
+  "/links", 
 ];
 
 const publicPages = ["/"];

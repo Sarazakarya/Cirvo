@@ -10,9 +10,7 @@ export const metadata = getSeoMetadata({
 export default async function AdminVirtualOfficePage() {
   const user = await getServerUser();
 
-  if (!user || user.role !== "admin") {
-    redirect("/sign-in");
-  }
+  if (!user) redirect("/sign-in");
 
   return (
     <VirtualOfficeTemplate

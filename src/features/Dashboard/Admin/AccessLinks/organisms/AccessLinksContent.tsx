@@ -1,21 +1,37 @@
 "use client";
+
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Plus } from "@/assets/icons/icons";
+import { ErrorState } from "@/core/ui-states";
+import Title from "@/shared/components/atoms/Title";
+import Text from "@/shared/components/atoms/Text";
 import { useAccessLinks } from "../hooks/useAccessLinks";
 import AccessLinksStats from "../molecules/AccessLinksStats";
 import AccessLinksTable from "../molecules/AccessLinksTable";
 import CreateAccessLinkDialog from "../molecules/CreateAccessLinkDialog";
-import Title from "@/shared/components/atoms/Title";
-import Text from "@/shared/components/atoms/Text";
+import AccessLinksSkeleton from "../molecules/AccessLinksSkeleton";
 
-const AccessLinksContent = () => {
+const AccessLinksContent = ({ orgId }: { orgId: string }) => {
   const t = useTranslations("dashboard.accessLinks");
 
-  const { links, stats, revokeLink, createLink } = useAccessLinks();
+  const {
+    links,
+    rooms,
+    stats,
+    revokeLink,
+    createLink,
+    isPending,
+    isError,
+    refetch,
+  } = useAccessLinks(orgId);
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+
+  if (isPending) return <AccessLinksSkeleton />;
+
+  if (isError) return <ErrorState onRetry={refetch} />;
 
   return (
     <div className="space-y-5">
@@ -24,7 +40,6 @@ const AccessLinksContent = () => {
           <Title size="2xl" variant="black">
             {t("title")}
           </Title>
-
           <Text size="sm" variant="secondary">
             {t("description")}
           </Text>
@@ -33,7 +48,7 @@ const AccessLinksContent = () => {
         <Button
           type="button"
           onClick={() => setIsCreateOpen(true)}
-          className="w-fit gap-2 rounded-lg bg-gradient-to-r from-[#7E68FF] via-[#1AA5D3] to-[#2F8BFF] px-4 text-white shadow-sm transition-opacity hover:opacity-90"
+          className="w-fit gap-2"
         >
           <Plus className="size-4" />
           {t("actions.create")}
@@ -44,7 +59,7 @@ const AccessLinksContent = () => {
 
       <AccessLinksTable links={links} onRevoke={revokeLink} />
 
-      <div className="rounded-xl border border-[#dce8ef] bg-[#edf7fb] px-4 py-3">
+      <div className="rounded-xl border border-border bg-white px-4 py-3">
         <Text size="xs" variant="secondary" className="leading-5">
           {t("note")}
         </Text>
@@ -52,6 +67,7 @@ const AccessLinksContent = () => {
 
       <CreateAccessLinkDialog
         open={isCreateOpen}
+        rooms={rooms}
         onOpenChange={setIsCreateOpen}
         onCreate={createLink}
       />

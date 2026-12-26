@@ -5,11 +5,36 @@ export type ScheduleEventTone = "cohort" | "office" | "review";
 export interface StudentScheduleEvent {
   id: string;
   week: ScheduleWeekKey;
-  dayIndex: number; // 0 = Sat, 1 = Sun, 2 = Mon, 3 = Tue, 4 = Wed, 5 = Thu, 6 = Fri
-  startHour: number; // 9 = 9 AM, 14 = 2 PM, 18 = 6 PM
+  dayIndex: number;
+  startHour: number;
   durationHours: number;
   titleKey: string;
   timeRange: string;
   locationKey: string;
   tone: ScheduleEventTone;
 }
+
+export type ScheduledSession = {
+  id: string;
+  local_date: string;
+  starts_at: string;
+  ends_at: string;
+  state: "scheduled" | "excused" | "cancelled";
+  room: { id: string; name: string } | null;
+};
+
+export type ScheduleDay = {
+  date: string;
+  name: string;
+  label: string;
+  isToday: boolean;
+};
+
+export type ScheduleEvent = {
+  id: string;
+  dayIndex: number;
+  startHour: number;
+  durationHours: number;
+  timeRange: string;
+  room: string;
+};

@@ -1,8 +1,8 @@
 import PlanBillingSection from "../organisms/PlanBillingSection";
 
-const PlanBillingTemplate = () => (
+const PlanBillingTemplate = ({ orgId }: { orgId: string }) => (
   <main>
-    <PlanBillingSection />
+    <PlanBillingSection orgId={orgId} />
   </main>
 );
 

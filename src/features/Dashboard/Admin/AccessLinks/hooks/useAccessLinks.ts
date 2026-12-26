@@ -1,55 +1,154 @@
 "use client";
+import { useQueryClient } from "@tanstack/react-query";
+import { useLocale } from "next-intl";
+import { useAlert } from "@/shared/hooks/useAlert";
+import { useApiQuery } from "@/shared/hooks/useApiQuery";
+import { useApiMutation } from "@/shared/hooks/useApiMutation";
+import { getOffice, getOffices } from "../../rooms/api/rooms";
+import * as api from "../api/accessLinks";
 
-import { useMemo, useState } from "react";
-import { INITIAL_ACCESS_LINKS } from "../data/accessLinks.data";
-import {
+import type {
+  ApiLink,
   AccessLink,
-  AccessLinkStatus,
+  AccessLinkType,
   CreateAccessLinkValues,
 } from "../types/ccessLink.types";
 
-export const useAccessLinks = () => {
-  const [links, setLinks] = useState<AccessLink[]>(INITIAL_ACCESS_LINKS);
+const TYPES: Record<ApiLink["type"], AccessLinkType> = {
+  private: "privateSpace",
+  guest: "publicGuest",
+  invite: "memberInvite",
+  passwordless: "passwordless",
+};
 
-  const stats = useMemo(
-    () => ({
-      active: links.filter((link) => link.status === "active").length,
-      guests: 27,
-      revoked: 4 + links.filter((link) => link.status === "revoked").length,
-    }),
-    [links],
-  );
+const MINUTES: Record<string, number> = {
+  "15minutes": 15,
+  "1day": 1440,
+  "7days": 10080,
+};
 
-  const revokeLink = (id: string) => {
-    setLinks((prev) =>
-      prev.map((link) =>
-        link.id === id
-          ? { ...link, status: "revoked" as AccessLinkStatus }
-          : link,
-      ),
-    );
-  };
+export const useAccessLinks = (orgId: string) => {
+  const locale = useLocale();
+  const { showAlert } = useAlert();
+  const queryClient = useQueryClient();
 
-  const createLink = (values: CreateAccessLinkValues) => {
-    const id = Date.now().toString();
+  const refresh = () =>
+    queryClient.invalidateQueries({
+      queryKey: ["access-links", orgId],
+    });
 
-    const newLink: AccessLink = {
-      id,
-      url: `cirvo.app/g/${id.slice(-6)}`,
-      type: values.type,
-      destination: values.destination,
-      expires: values.expires,
-      usage: values.type === "memberInvite" ? "0 / 1" : "0 / 20",
-      status: "active",
-    };
+  const query = useApiQuery({
+    queryKey: ["access-links", orgId],
+    queryFn: () => api.getLinks(orgId),
+    options: {
+      enabled: !!orgId,
+    },
+  });
 
-    setLinks((prev) => [newLink, ...prev]);
-  };
+  const rooms = useApiQuery({
+    queryKey: ["access-link-rooms", orgId],
+    queryFn: async () => {
+      const officeId = (await getOffices(orgId)).data[0]?.id;
+
+      return officeId ? (await getOffice(orgId, officeId)).data.rooms : [];
+    },
+    options: {
+      enabled: !!orgId,
+    },
+  });
+
+  const raw: ApiLink[] = query.data?.data ?? [];
+
+  const links: AccessLink[] = raw.map((link) => ({
+    id: link.id,
+    url: link.url ?? "—",
+    type: TYPES[link.type],
+    destination: link.room?.name ?? link.label ?? "—",
+    expires: link.expires_at
+      ? new Date(link.expires_at).toLocaleDateString(locale)
+      : "—",
+    usage: `${link.uses_count} / ${link.max_uses ?? "∞"}`,
+    status: link.status === "active" ? "active" : "revoked",
+  }));
+
+  const create = useApiMutation<
+    CreateAccessLinkValues,
+    Awaited<ReturnType<typeof api.createLink>>
+  >({
+    mutationFn: (values) => {
+      const guest = values.type === "publicGuest";
+      const minutes = MINUTES[values.expires];
+
+      return api.createLink(orgId, {
+        type: guest ? "guest" : "private",
+        room_id: values.destination,
+        expires_at: minutes
+          ? new Date(Date.now() + minutes * 60_000).toISOString()
+          : null,
+        ...(guest && { max_uses: 20 }),
+      });
+    },
+    options: {
+      onSuccess: async (res) => {
+        await refresh();
+        const token = res.data.token ?? res.meta?.token;
+        const url =
+          res.data.url ??
+          res.meta?.url ??
+          (token ? `${window.location.origin}/links/${token}` : null);
+
+        if (url) {
+          window.prompt(
+            "Copy the access link. It will not be shown again.",
+            url,
+          );
+        } else {
+          console.log("Access link response:", res);
+        }
+      },
+      onError: () => {
+        showAlert("error", "Failed to create access link");
+      },
+    },
+  });
+
+  const revoke = useApiMutation<
+    string,
+    Awaited<ReturnType<typeof api.revokeLink>>
+  >({
+    mutationFn: (id) => api.revokeLink(orgId, id),
+    options: {
+      onSuccess: refresh,
+      onError: () => {
+        showAlert("error", "Failed to revoke access link");
+      },
+    },
+  });
 
   return {
     links,
-    stats,
-    revokeLink,
-    createLink,
+    rooms: rooms.data ?? [],
+
+    isPending: query.isPending || rooms.isPending,
+    isError: query.isError || rooms.isError,
+
+    refetch: query.refetch,
+
+    stats: {
+      active: links.filter((link) => link.status === "active").length,
+
+      guests: raw
+        .filter((link) => link.type === "guest")
+        .reduce((total, link) => total + link.uses_count, 0),
+
+      revoked: links.filter((link) => link.status === "revoked").length,
+    },
+
+    createLink: (values: CreateAccessLinkValues) => create.mutate(values),
+
+    revokeLink: (id: string) => revoke.mutate(id),
+
+    isCreating: create.isPending,
+    isRevoking: revoke.isPending,
   };
 };

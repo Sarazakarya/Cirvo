@@ -1,4 +1,5 @@
 "use client";
+
 import { Label } from "@/components/ui/label";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { AuthInput } from "../atoms/AuthInput";
@@ -8,7 +9,7 @@ type Props = {
   label: string;
   placeholder: string;
   registration: UseFormRegisterReturn;
-  type?: "text" | "email" | "number";
+  type?: "text" | "email" | "number" | "tel";
   error?: string;
 };
 

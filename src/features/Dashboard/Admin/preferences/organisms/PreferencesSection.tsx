@@ -7,12 +7,25 @@ import { usePreferencesForm } from "../hooks/usePreferencesForm";
 import AttendancePolicyCard from "../molecules/AttendancePolicyCard";
 import AppearanceSecurityCard from "../molecules/AppearanceSecurityCard";
 import DangerZoneCard from "../molecules/DangerZoneCard";
+import PreferencesSectionSkeleton from "../molecules/PreferencesSectionSkeleton";
+import { ErrorState } from "@/core/ui-states";
 
-const PreferencesSection = () => {
+const PreferencesSection = ({ orgId }: { orgId: string }) => {
   const t = useTranslations("dashboard.preferences");
+  const {
+    register,
+    control,
+    errors,
+    isSubmitting,
+    savedNotice,
+    onSubmit,
+    isPending,
+    isError,
+    refetch,
+  } = usePreferencesForm(orgId);
 
-  const { register, control, errors, isSubmitting, savedNotice, onSubmit } =
-    usePreferencesForm();
+  if (isPending) return <PreferencesSectionSkeleton />;
+  if (isError) return <ErrorState onRetry={() => void refetch()} />;
 
   return (
     <form onSubmit={onSubmit} noValidate className=" space-y-6 ">

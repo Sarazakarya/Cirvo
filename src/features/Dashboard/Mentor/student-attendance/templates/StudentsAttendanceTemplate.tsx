@@ -1,8 +1,8 @@
 import StudentsAttendanceSection from "../organisms/StudentsAttendanceSection";
 
-const StudentsAttendanceTemplate = () => (
+const StudentsAttendanceTemplate = ({ orgId }: { orgId: string }) => (
   <main>
-    <StudentsAttendanceSection />
+    <StudentsAttendanceSection orgId={orgId} />
   </main>
 );
 

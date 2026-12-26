@@ -5,7 +5,10 @@ import {
   RecentSessionItem,
 } from "../types/StudentAttendanceReviewType";
 
-export const ATTENDANCE_KPI_BY_PERIOD: Record<AttendancePeriod, AttendanceKpiData> = {
+export const ATTENDANCE_KPI_BY_PERIOD: Record<
+  AttendancePeriod,
+  AttendanceKpiData
+> = {
   this_month: {
     rate: 92,
     onTime: 17,
@@ -62,39 +65,4 @@ export const DECEMBER_CALENDAR_DAYS: CalendarDayCell[] = [
   { day: null, status: "empty" },
   { day: null, status: "empty" },
   { day: null, status: "empty" },
-];
-
-export const INITIAL_RECENT_SESSIONS: RecentSessionItem[] = [
-  {
-    id: "sess-1",
-    titleKey: "cohortJoin858",
-    dateLabel: "Nov 29",
-    status: "on_time",
-  },
-  {
-    id: "sess-2",
-    titleKey: "cohortJoin912",
-    dateLabel: "Nov 28",
-    status: "late",
-    lateMinutes: 2,
-    reviewRequestSent: true,
-  },
-  {
-    id: "sess-3",
-    titleKey: "projectReview603",
-    dateLabel: "Nov 26",
-    status: "on_time",
-  },
-  {
-    id: "sess-4",
-    titleKey: "cohortConnected140",
-    dateLabel: "Nov 25",
-    status: "partial",
-  },
-  {
-    id: "sess-5",
-    titleKey: "cohortNoJoin",
-    dateLabel: "Nov 24",
-    status: "absent",
-  },
 ];

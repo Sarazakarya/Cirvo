@@ -7,18 +7,23 @@ import AttendanceKpiSummary from "../molecules/AttendanceKpiSummary";
 import StudentsAttendanceTable from "../molecules/StudentsAttendanceTable";
 import RequestEditModal from "../molecules/RequestEditModal";
 import useStudentsAttendance from "../hooks/useStudentsAttendance";
+import StudentsAttendanceSkeleton from "../molecules/StudentsAttendanceSkeleton";
 
-const StudentsAttendanceSection = () => {
+const StudentsAttendanceSection = ({ orgId }: { orgId: string }) => {
   const {
     t,
     rows,
     summary,
+    isPending,
     selectedStudent,
-    feedbackMessage,
     setSelectedStudent,
     handleExportCsv,
     handleSubmitRequestEdit,
-  } = useStudentsAttendance();
+  } = useStudentsAttendance(orgId);
+
+  if (isPending) {
+    return <StudentsAttendanceSkeleton />;
+  }
 
   return (
     <section className="space-y-6">
@@ -49,23 +54,10 @@ const StudentsAttendanceSection = () => {
         </Button>
       </div>
 
-      {/* Feedback */}
-      {feedbackMessage && (
-        <Text
-          size="xs"
-          className="rounded-xl bg-[#edf5ff] px-4 py-2.5 font-medium text-[#2563eb]"
-        >
-          {feedbackMessage}
-        </Text>
-      )}
-
-      {/* KPI */}
       <AttendanceKpiSummary {...summary} />
 
-      {/* Table */}
       <StudentsAttendanceTable rows={rows} onRequestEdit={setSelectedStudent} />
 
-      {/* Modal */}
       <RequestEditModal
         student={selectedStudent}
         onClose={() => setSelectedStudent(null)}

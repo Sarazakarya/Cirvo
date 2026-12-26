@@ -23,4 +23,28 @@ export interface StudentItem {
   joinedDate: string;
   lastSeen: string;
   last4Weeks: AttendanceDayStatus[];
+  avatarFace?: string | null;
+  avatarColor?: string | null;
 }
+
+export type ApiStudent = {
+  id: string;
+  status: string;
+  user: {
+    name: string;
+    phone: string;
+    avatar?: { color?: string | null; face?: string | null } | null;
+  };
+  teams?: { id: string; name: string }[];
+  mentors?: unknown;
+  last_seen_at: string | null;
+  created_at: string;
+};
+
+export type Summary = {
+  membership: { id: string };
+  expected: number;
+  late: number;
+  connected_seconds: number;
+  attendance_rate: number | null;
+};

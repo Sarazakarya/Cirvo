@@ -2,9 +2,43 @@
 
 import { useTranslations } from "next-intl";
 import { Card, CardContent } from "@/components/ui/card";
+import { toYMD } from "@/shared/utils/data";
+import useMyAttendance from "../hooks/useMyAttendance";
 
-const MentorAttendanceKpiCards = () => {
+const MentorAttendanceKpiCards = ({ orgId }: { orgId: string }) => {
   const t = useTranslations("dashboard.mentorAttendance.kpi");
+  const { data = [] } = useMyAttendance(orgId);
+
+  const month = toYMD(new Date()).slice(0, 7);
+  const records = data.filter(
+    (r) =>
+      r.local_date.startsWith(month) &&
+      !["upcoming", "excused", "pending_review"].includes(r.status),
+  );
+  const attended = records.filter((r) => r.status !== "absent");
+  const onTime = records.filter((r) => r.status === "on_time").length;
+  const lateSeconds = attended.reduce(
+    (n, r) => n + (r.counted_late_seconds ?? 0),
+    0,
+  );
+  const connected = records.reduce((n, r) => n + (r.connected_seconds ?? 0), 0);
+
+  const cards = [
+    {
+      label: t("sessions.label"),
+      value: `${attended.length} / ${records.length}`,
+    },
+    {
+      label: t("avgLateness.label"),
+      value: attended.length
+        ? `${Math.round(lateSeconds / attended.length / 60)}m`
+        : "—",
+    },
+    {
+      label: t("connectedHours.label"),
+      value: `${Math.round(connected / 3600)}h`,
+    },
+  ];
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -13,45 +47,29 @@ const MentorAttendanceKpiCards = () => {
           <p className="text-xs font-medium text-white/75">
             {t("punctuality.label")}
           </p>
-          <p className="mt-2 text-3xl font-bold tracking-tight">96%</p>
-          <p className="mt-2 text-[11px] font-medium text-emerald-300">
-            {t("punctuality.delta")}
+          <p className="mt-2 text-3xl font-bold tracking-tight">
+            {attended.length
+              ? `${Math.round((onTime / attended.length) * 100)}%`
+              : "—"}
           </p>
         </CardContent>
       </Card>
 
-      <Card className="ds-bg-card border-border rounded-2xl shadow-xs">
-        <CardContent className="p-5">
-          <p className="ds-text-secondary text-xs font-medium">
-            {t("sessions.label")}
-          </p>
-          <p className="ds-text-primary mt-2 text-3xl font-bold tracking-tight">
-            22 / 23
-          </p>
-        </CardContent>
-      </Card>
-
-      <Card className="ds-bg-card border-border rounded-2xl shadow-xs">
-        <CardContent className="p-5">
-          <p className="ds-text-secondary text-xs font-medium">
-            {t("avgLateness.label")}
-          </p>
-          <p className="ds-text-primary mt-2 text-3xl font-bold tracking-tight">
-            {t("avgLateness.value")}
-          </p>
-        </CardContent>
-      </Card>
-
-      <Card className="ds-bg-card border-border rounded-2xl shadow-xs">
-        <CardContent className="p-5">
-          <p className="ds-text-secondary text-xs font-medium">
-            {t("connectedHours.label")}
-          </p>
-          <p className="ds-text-primary mt-2 text-3xl font-bold tracking-tight">
-            84h
-          </p>
-        </CardContent>
-      </Card>
+      {cards.map((card) => (
+        <Card
+          key={card.label}
+          className="ds-bg-card border-border rounded-2xl shadow-xs"
+        >
+          <CardContent className="p-5">
+            <p className="ds-text-secondary text-xs font-medium">
+              {card.label}
+            </p>
+            <p className="ds-text-primary mt-2 text-3xl font-bold tracking-tight">
+              {card.value}
+            </p>
+          </CardContent>
+        </Card>
+      ))}
     </div>
   );
 };

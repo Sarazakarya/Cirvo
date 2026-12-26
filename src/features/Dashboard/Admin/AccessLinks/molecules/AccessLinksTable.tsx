@@ -1,7 +1,10 @@
+"use client";
+
 import { useTranslations } from "next-intl";
 import AccessLinkRow from "./AccessLinkRow";
 import { columns } from "../data/utils";
-import { AccessLink } from "../types/ccessLink.types";
+import type { AccessLink } from "../types/ccessLink.types";
+import EmptyState from "@/core/ui-states/EmptyState";
 
 interface Props {
   links: AccessLink[];
@@ -29,17 +32,18 @@ const AccessLinksTable = ({ links, onRevoke }: Props) => {
           </thead>
 
           <tbody>
-            {links.map((link) => (
-              <AccessLinkRow key={link.id} link={link} onRevoke={onRevoke} />
-            ))}
-
-            {links.length === 0 && (
+            {links.length > 0 ? (
+              links.map((link) => (
+                <AccessLinkRow key={link.id} link={link} onRevoke={onRevoke} />
+              ))
+            ) : (
               <tr>
-                <td
-                  colSpan={columns.length}
-                  className="py-10 text-center text-sm text-gray-500"
-                >
-                  {t("empty")}
+                <td colSpan={columns.length} className="p-0">
+                  <EmptyState
+                    title={t("emptyState.title")}
+                    message={t("emptyState.message")}
+                    className="min-h-64"
+                  />
                 </td>
               </tr>
             )}

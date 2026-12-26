@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Control } from "react-hook-form";
 import { Card, CardContent } from "@/components/ui/card";
@@ -7,11 +8,17 @@ import PreferenceToggleRow from "./PreferenceToggleRow";
 import { securityToggles } from "../data/preferencesToggles";
 import { PreferencesFormInput } from "../schemas/preferencesSchema";
 
-interface Props {
-  control: Control<PreferencesFormInput>;
-}
+const links = [
+  { key: "dailyEmail", href: "/admin/reports" },
+  { key: "account", href: "/admin/preferences/account" },
+  { key: "auditLog", href: "/admin/audit-log" },
+] as const;
 
-const AppearanceSecurityCard = ({ control }: Props) => {
+const AppearanceSecurityCard = ({
+  control,
+}: {
+  control: Control<PreferencesFormInput>;
+}) => {
   const t = useTranslations("dashboard.preferences");
 
   return (
@@ -23,18 +30,31 @@ const AppearanceSecurityCard = ({ control }: Props) => {
 
         <div className="mt-4 divide-y divide-border">
           {securityToggles.map((item) => (
-            <div key={item.key} className="first:pt-2 last:pb-0">
-              <PreferenceToggleRow
-                control={control}
-                name={item.key}
-                label={t(`security.toggles.${item.key}.label`)}
-                description={
-                  item.hasDesc
-                    ? t(`security.toggles.${item.key}.desc`)
-                    : undefined
-                }
-              />
-            </div>
+            <PreferenceToggleRow
+              key={item.key}
+              control={control}
+              name={item.key}
+              label={t(`security.toggles.${item.key}.label`)}
+              description={t(`security.toggles.${item.key}.desc`)}
+            />
+          ))}
+
+          {links.map((link) => (
+            <Link
+              key={link.key}
+              href={link.href}
+              className="flex items-center justify-between gap-3 py-3"
+            >
+              <span>
+                <span className="ds-text-sm ds-text-primary block">
+                  {t(`links.${link.key}.label`)}
+                </span>
+                <span className="ds-text-xs ds-text-secondary block">
+                  {t(`links.${link.key}.desc`)}
+                </span>
+              </span>
+              <span className="ds-text-secondary rtl:rotate-180">›</span>
+            </Link>
           ))}
         </div>
       </CardContent>

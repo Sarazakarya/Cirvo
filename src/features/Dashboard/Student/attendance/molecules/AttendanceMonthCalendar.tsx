@@ -1,15 +1,10 @@
 "use client";
-
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils/utils";
-
 import Title from "@/shared/components/atoms/Title";
-
 import { DECEMBER_CALENDAR_DAYS } from "../data/studentAttendanceReview";
-import type { AttendanceStatusKey } from "../types/StudentAttendanceReviewType";
 import { cellBgMap, dotColorMap, LEGEND_ORDER, WEEK_DAYS } from "../data/utils";
 
 const AttendanceMonthCalendar = () => {

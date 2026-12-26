@@ -1,32 +1,14 @@
-import { PreferencesFormValues } from "../schemas/preferencesSchema";
-
-export type BooleanPreferenceKey = keyof Pick<
-  PreferencesFormValues,
-  | "trackIdleSeparately"
-  | "allowBreaks"
-  | "latenessAlerts"
-  | "darkMode"
-  | "arabicInterface"
-  | "recordingConsentNotice"
-  | "dailyEmailSummary"
-  | "twoStepVerification"
->;
-
-interface ToggleItem {
-  key: BooleanPreferenceKey;
-  hasDesc?: boolean;
-}
-
-export const attendanceToggles: ToggleItem[] = [
+export const attendanceToggles = [
   { key: "trackIdleSeparately", hasDesc: true },
   { key: "allowBreaks", hasDesc: true },
-  { key: "latenessAlerts" },
-];
+  { key: "latenessAlerts", hasDesc: true },
+] as const;
 
-export const securityToggles: ToggleItem[] = [
-  { key: "darkMode" },
-  { key: "arabicInterface" },
+export const securityToggles = [
   { key: "recordingConsentNotice", hasDesc: true },
-  { key: "dailyEmailSummary", hasDesc: true },
   { key: "twoStepVerification", hasDesc: true },
-];
+] as const;
+
+export type BooleanPreferenceKey =
+  | (typeof attendanceToggles)[number]["key"]
+  | (typeof securityToggles)[number]["key"];

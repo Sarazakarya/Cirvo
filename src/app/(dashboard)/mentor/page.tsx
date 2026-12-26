@@ -6,6 +6,12 @@ export default async function MentorHomePage() {
   const user = await getServerUser();
 
   if (!user) redirect("/sign-in");
+  if (!user.organizationId) return null;
 
-  return <MentorHomeTemplate name={user.name.split(" ")[0]} />;
+  return (
+    <MentorHomeTemplate
+      name={user.name.split(" ")[0]}
+      orgId={user.organizationId}
+    />
+  );
 }

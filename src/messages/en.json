@@ -448,8 +448,8 @@
       "companyNamePlaceholder": "Enter your company name",
       "fullName": "Your Full Name",
       "fullNamePlaceholder": "Enter your full name",
-      "email": "Email Address",
-      "emailPlaceholder": "Enter your email address",
+      "phone": "Phone Number",
+      "phonePlaceholder": "Enter your Phone",
       "password": "Password",
       "passwordPlaceholder": "Create a password",
       "confirmPassword": "Confirm Password",
@@ -1501,7 +1501,12 @@
           "microphone": "Microphone",
           "camera": "Camera",
           "screenShare": "Screen share",
-          "recordingAllowed": "Recording allowed"
+          "recordingAllowed": "Recording allowed",
+          "guests_allowed": "Guest Access",
+          "microphone_allowed": "Microphone",
+          "camera_allowed": "Camera",
+          "screen_share_allowed": "Screen Sharing",
+          "recording_allowed": "Recording"
         },
         "cancel": "Cancel",
         "save": "Save rules",
@@ -1515,12 +1520,77 @@
         "privacyLabel": "Privacy",
         "cancel": "Cancel",
         "create": "Create room",
+        "nameRequired": "Please enter a room name",
         "creating": "Creating...",
         "validation": {
           "nameMin": "Room name must be at least 2 characters.",
           "nameMax": "Room name must be at most 40 characters.",
           "privacyRequired": "Please select a privacy option."
         }
+      }
+    },
+    "PrefernceStudent": {
+      "attendance": {
+        "title": "Organization & attendance",
+        "name": "Name",
+        "timezone": "Time zone",
+        "minimumAttendance": "Minimum attendance (%)",
+        "recordingRetention": "Keep recordings (days)",
+        "attendanceRetention": "Keep attendance data (days)"
+      },
+      "validation": {
+        "name": "Enter a name",
+        "days": "Enter at least 1 day"
+      },
+      "links": {
+        "dailyEmail": {
+          "label": "Daily email summary",
+          "desc": "Recipients, send time and alerts"
+        },
+        "account": {
+          "label": "Your account",
+          "desc": "Your own two-step verification"
+        },
+        "auditLog": {
+          "label": "Audit log",
+          "desc": "Every change, with who and why"
+        }
+      },
+      "member": {
+        "security": "Appearance & security",
+        "twoStep": "Two-step verification",
+        "password": "Current password",
+        "rulesTitle": "{name} rules",
+        "minimum": "Minimum attendance",
+        "breaks": "Breaks",
+        "idle": "Idle time",
+        "recordings": "Recordings",
+        "allowed": "You can start and end a break",
+        "notAllowed": "Not allowed",
+        "tracked": "Tracked",
+        "notTracked": "Not tracked",
+        "told": "You are told when a recording starts",
+        "notTold": "No notice",
+        "required": "Required",
+        "yourChoice": "Your choice",
+        "error": "Something went wrong",
+        "title": "Preferences",
+        "subtitle": "Your account, and the rules your organization set.",
+        "darkMode": "Dark mode",
+        "darkModeDesc": "Saved on this device",
+        "twoStepDesc": "A texted code after your password when you sign in",
+        "confirm": "Confirm",
+        "avatar": "Avatar",
+        "avatarDesc": "Your character in the office, lists and messages",
+        "devices": "Signed-in devices",
+        "devicesDesc": "Review and sign out other sessions",
+        "thisDevice": "This device",
+        "signOut": "Sign out",
+        "connected": "Connected",
+        "notConnected": "Not connected",
+        "connect": "Connect",
+        "disconnect": "Disconnect",
+        "calendarDesc": "Your upcoming sessions, kept up to date in a calendar for {name} in your Google account."
       }
     },
     "recordings": {
@@ -1537,6 +1607,10 @@
         "disconnect": "Disconnect"
       },
       "columns": {
+        "emptyState": {
+          "title": "No Recordings Found",
+          "message": "There are no recordings available yet."
+        },
         "recording": "Recording",
         "host": "Host",
         "duration": "Duration",
@@ -1697,6 +1771,10 @@
       "times": {
         "yesterday": "Yesterday"
       },
+      "empty": {
+        "title": "No Audit Logs Found",
+        "message": "There are no audit logs available yet."
+      },
       "values": {
         "Late": "Late",
         "Excused": "Excused",
@@ -1741,6 +1819,7 @@
           "guestMinutes": "Guest minutes"
         }
       },
+
       "currentPlan": {
         "label": "Current plan",
         "name": "Academy, trial",
@@ -1757,6 +1836,10 @@
           "status": "Status",
           "action": "Download"
         },
+        "empty": {
+          "title": "No Invoices Found",
+          "message": "There are no invoices available yet."
+        },
         "status": {
           "trial": "Trial",
           "paid": "Paid"
@@ -1770,24 +1853,43 @@
       "saveChange": "Save changes",
       "saving": "Saving...",
       "savedMessage": "Preferences saved successfully.",
+
       "attendance": {
-        "title": "Attendance policy",
+        "title": "Organization & attendance",
+        "name": "Name",
         "timezone": "Time zone",
-        "gracePeriod": "Grace period (min)",
-        "heartbeat": "Heartbeat interval (sec)",
         "minimumAttendance": "Minimum attendance (%)",
+        "recordingRetention": "Keep recordings (days)",
+        "attendanceRetention": "Keep attendance data (days)",
+
         "toggles": {
           "trackIdleSeparately": {
             "label": "Track idle time separately",
-            "desc": "Shown as idle, not absent."
+            "desc": "Record idle time separately from absence"
           },
           "allowBreaks": {
             "label": "Allow breaks",
-            "desc": "Members can start and end a break."
+            "desc": "Members can start and end break periods"
           },
           "latenessAlerts": {
-            "label": "Lateness alerts for mentors"
+            "label": "Lateness alerts",
+            "desc": "Send alerts when members are late to their scheduled sessions"
           }
+        }
+      },
+
+      "links": {
+        "dailyEmail": {
+          "label": "Daily email summary",
+          "desc": "Recipients, send time and alerts"
+        },
+        "account": {
+          "label": "Your account",
+          "desc": "Your own two-step verification"
+        },
+        "auditLog": {
+          "label": "Audit log",
+          "desc": "Every change, with who and why"
         }
       },
       "security": {
@@ -1813,6 +1915,29 @@
           }
         }
       },
+      "member": {
+        "security": "Security",
+        "twoStep": "Two-step verification",
+        "on": "On",
+        "off": "Off",
+        "password": "Current password",
+        "turnOn": "Turn on",
+        "turnOff": "Turn off",
+        "rulesTitle": "{name} rules",
+        "minimum": "Minimum attendance",
+        "breaks": "Breaks",
+        "idle": "Idle time",
+        "recordings": "Recordings",
+        "allowed": "You can start and end a break",
+        "notAllowed": "Not allowed",
+        "tracked": "Tracked",
+        "notTracked": "Not tracked",
+        "told": "You are told when a recording starts",
+        "notTold": "No notice",
+        "required": "Required",
+        "yourChoice": "Your choice",
+        "error": "Something went wrong"
+      },
       "dangerZone": {
         "title": "Danger zone",
         "label": "Delete attendance data older than one year",
@@ -1824,7 +1949,10 @@
         "timezone": "Time zone is required.",
         "gracePeriod": "Grace period must be 0 or higher.",
         "heartbeatSec": "Heartbeat interval must be at least 1 second.",
-        "minimumAttendance": "Minimum attendance must be between 0 and 100."
+        "minimumAttendance": "Minimum attendance must be between 0 and 100.",
+        "recordingRetention": "Enter at least 1 day",
+        "name": "Enter a name",
+        "days": "Enter at least 1 day"
       }
     },
     "mentorHome": {
@@ -2100,6 +2228,7 @@
         "this_month": "This month",
         "last_month": "Last month"
       },
+      "noRecentSessions": "No recent sessions",
       "kpi": {
         "rate": {
           "label": "Attendance rate",
@@ -2155,6 +2284,7 @@
       }
     }
   },
+
   "common": {
     "loginSuccess": "Login successful!",
     "loginError": "Invalid phone number or password."
@@ -2167,5 +2297,15 @@
   "loading": {
     "title": "Preparing your dashboard",
     "message": "Just a moment while we load your data."
+  },
+
+  "errorState": {
+    "title": "Something went wrong!",
+    "message": "An unexpected error occurred. Please try again.",
+    "retry": "Try Again"
+  },
+  "emptyState": {
+    "title": "No Data Found",
+    "message": "There is nothing to display here yet."
   }
 }

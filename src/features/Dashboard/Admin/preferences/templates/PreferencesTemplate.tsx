@@ -1,8 +1,8 @@
 import PreferencesSection from "../organisms/PreferencesSection";
 
-const PreferencesTemplate = () => (
+const PreferencesTemplate = ({ orgId }: { orgId: string }) => (
   <main>
-    <PreferencesSection />
+    <PreferencesSection orgId={orgId} />
   </main>
 );
 

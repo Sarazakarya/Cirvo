@@ -30,9 +30,7 @@ const AccessLinkRow = ({ link, onRevoke }: Props) => {
 
       <td className="px-4 py-3.5 text-sm text-gray-600">{link.destination}</td>
 
-      <td className="px-4 py-3.5 text-sm text-gray-600">
-        {t(`expiry.${link.expires}`)}
-      </td>
+      <td className="px-4 py-3.5 text-sm text-gray-600">{`${link.expires}`}</td>
 
       <td className="px-4 py-3.5 text-sm text-gray-600">{link.usage}</td>
 

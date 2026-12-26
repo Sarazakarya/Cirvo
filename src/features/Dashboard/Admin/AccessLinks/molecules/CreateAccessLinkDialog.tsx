@@ -11,7 +11,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -19,48 +18,49 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import Text from "@/shared/components/atoms/Text";
 import {
   AccessLinkType,
   CreateAccessLinkValues,
 } from "../types/ccessLink.types";
-import Text from "@/shared/components/atoms/Text";
 
 interface Props {
   open: boolean;
+  rooms: { id: string; name: string }[];
   onOpenChange: (open: boolean) => void;
   onCreate: (values: CreateAccessLinkValues) => void;
 }
 
-const CreateAccessLinkDialog = ({ open, onOpenChange, onCreate }: Props) => {
+const CreateAccessLinkDialog = ({
+  open,
+  rooms,
+  onOpenChange,
+  onCreate,
+}: Props) => {
   const t = useTranslations("dashboard.accessLinks");
-
   const [type, setType] = useState<AccessLinkType>("publicGuest");
   const [destination, setDestination] = useState("");
-  const [expires, setExpires] = useState("dec8");
+  const [expires, setExpires] = useState("7days");
+
+  const expiryOptions = ["7days", "1day", "15minutes"];
+  if (type === "privateSpace") expiryOptions.unshift("never");
 
   const handleCreate = () => {
-    if (!destination.trim()) return;
-
-    onCreate({
-      type,
-      destination: destination.trim(),
-      expires,
-    });
-
+    if (!destination) return;
+    onCreate({ type, destination, expires });
     setType("publicGuest");
     setDestination("");
-    setExpires("dec8");
+    setExpires("7days");
     onOpenChange(false);
   };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-2rem)] rounded-2xl sm:max-w-[460px]">
+      <DialogContent className="rounded-2xl sm:max-w-[460px]">
         <DialogHeader>
-          <DialogTitle className="text-xl font-bold text-gray-900">
+          <DialogTitle className="text-xl font-bold">
             {t("createDialog.title")}
           </DialogTitle>
-
           <DialogDescription>{t("createDialog.description")}</DialogDescription>
         </DialogHeader>
 
@@ -69,42 +69,44 @@ const CreateAccessLinkDialog = ({ open, onOpenChange, onCreate }: Props) => {
             <Text size="sm" variant="black">
               {t("createDialog.destination")}
             </Text>
-
-            <Input
+            <Select
               value={destination}
-              onChange={(event) => setDestination(event.target.value)}
-              placeholder={t("createDialog.destinationPlaceholder")}
-              className="h-10 bg-white focus-visible:border-[#6254e7] focus-visible:ring-[#6254e7]/20"
-            />
+              onValueChange={(v) => setDestination(v ?? "")}
+            >
+              <SelectTrigger className="h-10 w-full">
+                <SelectValue
+                  placeholder={t("createDialog.destinationPlaceholder")}
+                />
+              </SelectTrigger>
+              <SelectContent>
+                {rooms.map((room) => (
+                  <SelectItem key={room.id} value={room.id}>
+                    {room.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
 
           <div className="space-y-2">
-            <Text size="sm" variant="black">
-              {t("createDialog.type")}
-            </Text>
-
+            <Text size="sm">{t("createDialog.type")}</Text>
             <Select
               value={type}
-              onValueChange={(value) => {
-                if (value) setType(value as AccessLinkType);
+              onValueChange={(v) => {
+                if (!v) return;
+                setType(v as AccessLinkType);
+                setExpires("7days");
               }}
             >
-              <SelectTrigger className="h-10 bg-white">
+              <SelectTrigger className="h-10 w-full">
                 <SelectValue placeholder={t("createDialog.typePlaceholder")} />
               </SelectTrigger>
-
               <SelectContent>
-                <SelectItem value="privateSpace">
-                  {t("types.privateSpace")}
-                </SelectItem>
                 <SelectItem value="publicGuest">
                   {t("types.publicGuest")}
                 </SelectItem>
-                <SelectItem value="memberInvite">
-                  {t("types.memberInvite")}
-                </SelectItem>
-                <SelectItem value="passwordless">
-                  {t("types.passwordless")}
+                <SelectItem value="privateSpace">
+                  {t("types.privateSpace")}
                 </SelectItem>
               </SelectContent>
             </Select>
@@ -114,24 +116,16 @@ const CreateAccessLinkDialog = ({ open, onOpenChange, onCreate }: Props) => {
             <Text size="sm" variant="black">
               {t("createDialog.expiration")}
             </Text>
-
-            <Select
-              value={expires}
-              onValueChange={(value) => {
-                if (value) setExpires(value);
-              }}
-            >
-              <SelectTrigger className="h-10 bg-white">
+            <Select value={expires} onValueChange={(v) => v && setExpires(v)}>
+              <SelectTrigger className="h-10 w-full">
                 <SelectValue />
               </SelectTrigger>
-
               <SelectContent>
-                <SelectItem value="never">{t("expiry.never")}</SelectItem>
-                <SelectItem value="dec8">{t("expiry.dec8")}</SelectItem>
-                <SelectItem value="dec5">{t("expiry.dec5")}</SelectItem>
-                <SelectItem value="15minutes">
-                  {t("expiry.15minutes")}
-                </SelectItem>
+                {expiryOptions.map((option) => (
+                  <SelectItem key={option} value={option}>
+                    {`${option}`}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -145,13 +139,7 @@ const CreateAccessLinkDialog = ({ open, onOpenChange, onCreate }: Props) => {
           >
             {t("createDialog.cancel")}
           </Button>
-
-          <Button
-            type="button"
-            disabled={!destination.trim()}
-            onClick={handleCreate}
-            className="bg-gradient-to-r from-[#7E68FF] via-[#1AA5D3] to-[#2F8BFF] text-white hover:opacity-90"
-          >
+          <Button type="button" disabled={!destination} onClick={handleCreate}>
             {t("createDialog.submit")}
           </Button>
         </DialogFooter>

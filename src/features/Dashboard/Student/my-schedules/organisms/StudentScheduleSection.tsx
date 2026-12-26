@@ -2,27 +2,22 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-
+import { ErrorState } from "@/core/ui-states";
 import Title from "@/shared/components/atoms/Title";
 import Text from "@/shared/components/atoms/Text";
-
-import { studentScheduleEvents } from "../data/studentSchedule";
-import {
-  ScheduleWeekKey,
-  StudentScheduleEvent,
-} from "../types/StudentScheduleType";
-
+import { type ScheduleEvent } from "../types/StudentScheduleType";
+import type { ScheduleWeekKey } from "../types/StudentScheduleType";
 import ScheduleEventPopover from "../molecules/ScheduleEventPopover";
 import ScheduleWeekSwitcher from "../molecules/ScheduleWeekSwitcher";
+import StudentScheduleSkeleton from "../molecules/StudentScheduleSkeleton";
 import StudentScheduleCalendar from "../molecules/StudentScheduleCalendar";
+import { useStudentSchedule } from "../hooks/useStudentSchedule";
+
 const StudentScheduleSection = () => {
   const t = useTranslations("dashboard.studentSchedule");
-
   const [week, setWeek] = useState<ScheduleWeekKey>("thisWeek");
-  const [selectedEvent, setSelectedEvent] =
-    useState<StudentScheduleEvent | null>(null);
-
-  const events = studentScheduleEvents.filter((event) => event.week === week);
+  const [selected, setSelected] = useState<ScheduleEvent | null>(null);
+  const { days, events, isPending, isError } = useStudentSchedule(week);
 
   return (
     <section className="space-y-5">
@@ -36,7 +31,6 @@ const StudentScheduleSection = () => {
           >
             {t("title")}
           </Title>
-
           <Text size="xs" variant="secondary" className="mt-1">
             {t("subtitle")}
           </Text>
@@ -45,15 +39,22 @@ const StudentScheduleSection = () => {
         <ScheduleWeekSwitcher value={week} onChange={setWeek} />
       </div>
 
-      <StudentScheduleCalendar
-        week={week}
-        events={events}
-        onSelectEvent={setSelectedEvent}
-      />
+      {isPending ? (
+        <StudentScheduleSkeleton />
+      ) : isError ? (
+        <ErrorState />
+      ) : (
+        <StudentScheduleCalendar
+          days={days}
+          events={events}
+          onSelectEvent={setSelected}
+        />
+      )}
 
       <ScheduleEventPopover
-        event={selectedEvent}
-        onClose={() => setSelectedEvent(null)}
+        event={selected}
+        day={selected ? days[selected.dayIndex] : undefined}
+        onClose={() => setSelected(null)}
       />
     </section>
   );

@@ -1,8 +1,8 @@
 import MentorHomeView from "../organisms/MentorHomeView";
 
-const MentorHomeTemplate = ({ name }: { name: string }) => (
+const MentorHomeTemplate = (props: { name: string; orgId: string }) => (
   <div>
-    <MentorHomeView name={name} />
+    <MentorHomeView {...props} />
   </div>
 );
 

@@ -1,15 +1,23 @@
 "use client";
+
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils/utils";
 import Title from "@/shared/components/atoms/Title";
 import Text from "@/shared/components/atoms/Text";
+
 import { StudentItem } from "../types/StudentType";
 import { dayColorMap, statusBadgeMap } from "../data/utils";
+import StudentAvatar from "./StudentAvatar";
 
 interface StudentDetailsPanelProps {
-  student: StudentItem | null;
+  student:
+    | (StudentItem & {
+        avatarFace?: string | null;
+        avatarColor?: string | null;
+      })
+    | null;
   onOpenReport?: (student: StudentItem) => void;
   onSendMessage?: (student: StudentItem) => void;
 }
@@ -27,14 +35,12 @@ const StudentDetailsPanel = ({
     <Card className="ds-bg-card sticky top-6 rounded-2xl border-border shadow-xs">
       <CardContent className="p-6">
         <div className="flex items-center gap-3.5">
-          <div
-            className={cn(
-              "flex size-12 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white",
-              student.avatarBg,
-            )}
-          >
-            {student.initials}
-          </div>
+          <StudentAvatar
+            initials={student.initials}
+            face={student.avatarFace}
+            color={student.avatarColor}
+            className="size-12 text-sm"
+          />
 
           <div className="min-w-0">
             <Title
@@ -57,7 +63,7 @@ const StudentDetailsPanel = ({
               )}
             >
               <span className="size-1.5 rounded-full bg-current" />
-              {t(`status.${student.status}`)}
+              {`status.${student.status}`}
             </span>
           </div>
         </div>
@@ -138,7 +144,7 @@ const StudentDetailsPanel = ({
             {student.last4Weeks.map((day, idx) => (
               <span
                 key={`${student.id}-day-${idx}`}
-                className={cn("h-4 rounded-[4px]", dayColorMap[day])}
+                className={cn("h-4 rounded-lg", dayColorMap[day])}
               />
             ))}
           </div>
@@ -175,10 +181,10 @@ const StudentDetailsPanel = ({
 
         <div className="mt-6 space-y-2.5">
           <Button
-            asChild
             type="button"
             onClick={() => onOpenReport?.(student)}
-            className="h-10 w-full rounded-xl bg-gradient-to-r from-[#6254e7] to-[#3b82f6] text-xs font-semibold text-white shadow-xs hover:opacity-95"
+            variant="gradient"
+            className="w-full"
           >
             {t("details.openReport")}
           </Button>

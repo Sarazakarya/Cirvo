@@ -1,5 +1,4 @@
 "use client";
-
 import { useState } from "react";
 import { Check, Copy, Download } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -13,15 +12,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { AttendanceRow } from "../types/attendancetype";
+
+import type { AttendanceRow } from "../types/attendancetype";
 import { buildAttendanceCsv } from "../data/attendanceCsv";
 import { formatClock } from "../data/date";
 import { csv_status } from "../data/attendance";
 
-
 const ExportCsvDialog = ({ rows }: { rows: AttendanceRow[] }) => {
   const t = useTranslations("dashboard.attendance");
-  const tp = useTranslations("dashboard.people");
   const locale = useLocale();
 
   const [open, setOpen] = useState(false);
@@ -30,8 +28,8 @@ const ExportCsvDialog = ({ rows }: { rows: AttendanceRow[] }) => {
   const csv = open
     ? buildAttendanceCsv(
         rows.map((row) => ({
-          member: tp(`${row.person}.name`),
-          team: t(`teams.${row.team}`),
+          member: row.name,
+          team: row.teamName,
           scheduledStart: formatClock(row.start, locale),
           firstJoin: row.firstJoin ? formatClock(row.firstJoin, locale) : "",
           lateness: row.lateness,
@@ -48,6 +46,7 @@ const ExportCsvDialog = ({ rows }: { rows: AttendanceRow[] }) => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
+      setCopied(false);
     }
   };
 
@@ -58,7 +57,12 @@ const ExportCsvDialog = ({ rows }: { rows: AttendanceRow[] }) => {
 
   return (
     <>
-      <Button type="button" variant="outline" size="lg" onClick={() => setOpen(true)}>
+      <Button
+        type="button"
+        variant="outline"
+        size="lg"
+        onClick={() => setOpen(true)}
+      >
         <Download className="size-4" />
         {t("exportCsv")}
       </Button>
@@ -78,11 +82,21 @@ const ExportCsvDialog = ({ rows }: { rows: AttendanceRow[] }) => {
           </pre>
 
           <DialogFooter>
-            <Button type="button" variant="outline" size="lg" onClick={() => handleOpenChange(false)}>
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              onClick={() => handleOpenChange(false)}
+            >
               {t("csv.close")}
             </Button>
+
             <Button type="button" size="lg" onClick={copyCsv}>
-              {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+              {copied ? (
+                <Check className="size-4" />
+              ) : (
+                <Copy className="size-4" />
+              )}
               {copied ? t("csv.copied") : t("csv.copy")}
             </Button>
           </DialogFooter>
