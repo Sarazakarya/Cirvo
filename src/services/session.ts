@@ -1,8 +1,8 @@
 import { cookies } from "next/headers";
 import { cache } from "react";
 
-const BACKEND_URL = process.env.BACKEND_URL?.replace(/\/$/, "");
-const APP_URL = process.env.APP_URL ?? "http://localhost:3000";
+const BACKEND_URL = process.env.BACKEND_URL?.trim().replace(/\/$/, "");
+const APP_URL = process.env.APP_URL?.trim() || "http://localhost:3000";
 
 async function fetchWithRetry(url: string, options: RequestInit) {
   for (let attempt = 1; attempt < 3; attempt++) {

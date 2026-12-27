@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
     },
   },
   async rewrites() {
-    const backend = process.env.BACKEND_URL?.replace(/\/$/, "");
+    const backend = process.env.BACKEND_URL?.trim().replace(/\/$/, "");
 
     if (!backend) {
       throw new Error("BACKEND_URL is not defined");
