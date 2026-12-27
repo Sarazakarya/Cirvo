@@ -6,8 +6,9 @@ import { useOffice, useOffices } from "../hooks/useOffice";
 import RoomMeeting from "../organisms/RoomMeeting";
 import VirtualOfficeHeader from "../organisms/VirtualOfficeHeader";
 import VirtualOfficeSkeleton from "../organisms/VirtualSkelton";
-import OfficeStage from "../molecules/OfficeStage";
+
 import { useVisibleRooms } from "../hooks/useVisibleRooms";
+import OfficeStage from "../organisms/OfficeStage";
 
 interface Props {
   orgId: string;
