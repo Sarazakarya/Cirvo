@@ -1,17 +1,22 @@
 import apiClient from "@/services/ApiClient";
 import type { ScheduleValues } from "../schema/createScheduleSchema";
 import {
-  CreateSchedulePayload,
   DAY_KEYS,
-  ScheduleApiRecord,
-  ScheduleExceptionRecord,
-  ScheduleSessionRecord,
+  type CreateSchedulePayload,
   type DayKey,
+  type ScheduleApiRecord,
+  type ScheduleExceptionRecord,
+  type ScheduleSessionRecord,
   type ScheduleEvent,
   type TargetKey,
 } from "../types/ScheduleType";
 import { toHours } from "../utils/scheduleHelpers";
 
+export type {
+  ScheduleApiRecord,
+  ScheduleExceptionRecord,
+  ScheduleSessionRecord,
+} from "../types/ScheduleType";
 
 const toHourNumber = (
   value: number | string | null | undefined,
