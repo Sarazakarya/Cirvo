@@ -32,12 +32,12 @@ const PasswordField = ({
         type={showPassword ? "text" : "password"}
         placeholder={placeholder}
         error={error}
-        className="pe-10"
+        className="pr-10!"
         endAdornment={
           <button
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
-            className="absolute inset-e-3 top-1/2 -translate-y-1/2 text-slate-400"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
             aria-label={showPassword ? "Hide password" : "Show password"}
           >
             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
