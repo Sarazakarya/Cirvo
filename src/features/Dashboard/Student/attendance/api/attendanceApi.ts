@@ -1,5 +1,6 @@
 import apiClient from "@/services/ApiClient";
 import type { AttendanceStatusKey } from "../types/StudentAttendanceReviewType";
+import { RequestReviewFormValues } from "../schemas/requestReviewSchema";
 
 export type AttendanceRecord = {
   id: string;
@@ -31,3 +32,12 @@ export function postReviewRequest(
 ) {
   return apiClient.post(`/orgs/${orgId}/correction-requests`, data);
 }
+
+export const submitAttendanceReview = async (
+  payload: RequestReviewFormValues,
+) => {
+  return await apiClient.post("/api/v1/attendance/reviews", {
+    session_id: payload.session_id,
+    reason: payload.reason,
+  });
+};

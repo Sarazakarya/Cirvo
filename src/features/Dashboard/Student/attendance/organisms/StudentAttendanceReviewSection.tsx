@@ -33,7 +33,9 @@ const StudentAttendanceReviewSection = () => {
   const onSubmitReview = async (values: RequestReviewFormValues) => {
     await handleSubmitReview(values);
 
-    const target = sessions.find((session) => session.id === values.sessionId);
+    const target = sessions.find(
+      (session) => String(session.id) === String(values.session_id),
+    );
     if (!target) return;
 
     setNotice(
@@ -52,7 +54,6 @@ const StudentAttendanceReviewSection = () => {
       <StudentAttendanceReviewHeader
         period={period}
         onPeriodChange={setPeriod}
-        onRequestReview={() => handleOpenModal()}
       />
 
       {notice && (

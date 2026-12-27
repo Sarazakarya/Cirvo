@@ -1,47 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { GUEST_PAGES, PUBLIC_PAGES, SESSION_COOKIE } from "@/config/routes";
+import { fetchUser, parseUser, USER_COOKIE } from "@/services/me";
 
-const ROLES = ["admin", "mentor", "student"];
+const SECTIONS = ["admin", "mentor", "student", "platform"];
 
 const matches = (path: string, page: string) =>
   path === page || path.startsWith(`${page}/`);
-
-async function getRole(req: NextRequest) {
-  const backend = process.env.BACKEND_URL?.trim().replace(/\/$/, "");
-  const appUrl = process.env.APP_URL?.trim() || req.nextUrl.origin;
-
-  try {
-    const res = await fetch(`${backend}/api/v1/me`, {
-      headers: {
-        Accept: "application/json",
-        Cookie: req.headers.get("cookie") ?? "",
-        Origin: appUrl,
-        Referer: `${appUrl}/`,
-      },
-      cache: "no-store",
-      signal: AbortSignal.timeout(10000),
-    });
-
-    if (res.status === 401) return null;
-    if (!res.ok) return undefined;
-
-    const { data } = await res.json();
-    const active = (data.memberships ?? []).filter(
-      (m: { status: string }) => m.status === "active",
-    );
-    const orgId = req.cookies.get("orgId")?.value;
-    const membership =
-      active.find(
-        (m: { organization: { id: string } }) => m.organization.id === orgId,
-      ) ?? active[0];
-
-    // أدمن المنصة ملوش شركة
-    if (membership) return membership.role as string;
-    return data.is_platform_admin ? "platform" : undefined;
-  } catch {
-    return undefined;
-  }
-}
 
 export async function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname;
@@ -54,23 +18,58 @@ export async function proxy(req: NextRequest) {
   const isGuestPage = GUEST_PAGES.some((page) => matches(path, page));
 
   if (!req.cookies.has(SESSION_COOKIE)) {
-    return isGuestPage ? NextResponse.next() : go("/sign-in");
+    const res = isGuestPage ? NextResponse.next() : go("/sign-in");
+    res.cookies.delete(USER_COOKIE);
+    return res;
   }
 
-  const role = await getRole(req);
+  // صفحات الدخول بس هي اللي بتتأكد من الباك كل مرة
+  let user = isGuestPage
+    ? undefined
+    : parseUser(req.cookies.get(USER_COOKIE)?.value);
+  const isFresh = !user;
 
-  if (isGuestPage) {
-    return role ? go(`/${role}`) : NextResponse.next();
+  if (!user) {
+    try {
+      const result = await fetchUser(
+        req.headers.get("cookie") ?? "",
+        req.cookies.get("orgId")?.value,
+      );
+
+      if (!result) {
+        const res = isGuestPage ? NextResponse.next() : go("/sign-in");
+        res.cookies.delete(USER_COOKIE);
+        return res;
+      }
+      user = result;
+    } catch (error) {
+      console.warn("[proxy] /me failed:", String(error));
+      return NextResponse.next();
+    }
   }
 
-  if (role === null) return go("/sign-in");
-
+  const home = user.role ?? (user.isPlatformAdmin ? "platform" : undefined);
   const section = path.split("/")[1];
-  if (role && ROLES.includes(section) && section !== role) {
-    return go(`/${role}`);
+  const allowed =
+    section === user.role || (section === "platform" && user.isPlatformAdmin);
+
+  if (home && (isGuestPage || (SECTIONS.includes(section) && !allowed))) {
+    return go(`/${home}`);
   }
 
-  return NextResponse.next();
+  if (!isFresh) return NextResponse.next();
+
+  const value = JSON.stringify(user);
+  req.cookies.set(USER_COOKIE, value);
+  const res = NextResponse.next({ request: { headers: req.headers } });
+  res.cookies.set(USER_COOKIE, value, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 60 * 60,
+  });
+  return res;
 }
 
 export const config = {

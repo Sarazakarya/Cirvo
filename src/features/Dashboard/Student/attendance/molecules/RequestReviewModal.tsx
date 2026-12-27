@@ -1,14 +1,8 @@
 "use client";
+import { useEffect, useMemo, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import Title from "@/shared/components/atoms/Title";
 import Text from "@/shared/components/atoms/Text";
@@ -21,7 +15,7 @@ interface Props {
   sessions: RecentSessionItem[];
   initialSessionId: string;
   onClose: () => void;
-  onSubmitReview: (values: RequestReviewFormValues) => void | Promise<void>;
+  onSubmitReview?: (values: RequestReviewFormValues) => void | Promise<void>;
 }
 
 const RequestReviewModal = ({
@@ -32,26 +26,65 @@ const RequestReviewModal = ({
   onSubmitReview,
 }: Props) => {
   const t = useTranslations("dashboard.studentAttendanceReview.modal");
+  const wasOpenRef = useRef(false);
 
-  const { register, errors, isSubmitting, onSubmit, setValue, watch } =
+  const { register, errors, isSubmitting, onSubmit, reset } =
     useRequestReviewForm({
       defaultSessionId: initialSessionId,
       onSubmitReview,
       onClose,
     });
 
-  const sessionId = watch("sessionId");
+  const validSessions = useMemo(
+    () => sessions.filter((session) => Boolean(session.id)),
+    [sessions],
+  );
+
+  useEffect(() => {
+    if (open && !wasOpenRef.current) {
+      const fallbackId =
+        validSessions.find((s) => String(s.id) === String(initialSessionId))
+          ?.id ??
+        validSessions[0]?.id ??
+        0;
+
+      reset({
+        session_id: Number(fallbackId) || 0,
+        reason: "",
+      });
+    }
+    wasOpenRef.current = open;
+  }, [open, initialSessionId, validSessions, reset]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !isSubmitting) {
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open, isSubmitting, onClose]);
 
   if (!open) return null;
+
+  const handleClose = () => {
+    if (isSubmitting) return;
+    onClose();
+  };
 
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4 backdrop-blur-[1px]"
-      onClick={onClose}
+      onClick={handleClose}
     >
       <div
         role="dialog"
         aria-modal="true"
+        aria-labelledby="request-review-modal-title"
         onClick={(e) => e.stopPropagation()}
         className="ds-bg-card border-border w-full max-w-md rounded-2xl border p-6 shadow-xl"
       >
@@ -71,32 +104,26 @@ const RequestReviewModal = ({
               {t("sessionLabel")}
             </Label>
 
-            <Select
-              value={sessionId}
-              onValueChange={(value) => {
-                if (value) {
-                  setValue("sessionId", value, { shouldValidate: true });
-                }
-              }}
+            <select
+              id="review-session"
+              disabled={isSubmitting}
+              aria-invalid={!!errors.session_id}
+              {...register("session_id", { valueAsNumber: true })}
+              className="ds-bg-card border-border ds-text-primary h-10 w-full rounded-lg border px-3 text-sm outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 disabled:opacity-50"
             >
-              <SelectTrigger
-                id="review-session"
-                className="ds-bg-card border-border ds-text-primary h-10 w-full rounded-lg"
-              >
-                <SelectValue placeholder={t("sessionLabel")} />
-              </SelectTrigger>
-              <SelectContent>
-                {sessions.map((session) => (
-                  <SelectItem key={session.id} value={session.id}>
-                    {session.dateLabel} — {session.title}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              <option value={0} disabled>
+                {t("sessionLabel")}
+              </option>
+              {validSessions.map((session) => (
+                <option key={String(session.id)} value={String(session.id)}>
+                  {session.dateLabel} — {session.title}
+                </option>
+              ))}
+            </select>
 
-            {errors.sessionId && (
+            {errors.session_id && (
               <Text size="xs" className="text-[#dc2626]">
-                {errors.sessionId.message}
+                {errors.session_id.message}
               </Text>
             )}
           </div>
@@ -114,8 +141,9 @@ const RequestReviewModal = ({
               rows={4}
               placeholder={t("reasonPlaceholder")}
               aria-invalid={!!errors.reason}
+              disabled={isSubmitting}
               {...register("reason")}
-              className="ds-bg-card border-border ds-text-primary ds-text-sm min-h-24 resize-none rounded-lg focus-visible:border-primary focus-visible:ring-primary/20"
+              className="ds-bg-card border-border ds-text-primary ds-text-sm min-h-24 resize-none rounded-lg focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20"
             />
 
             {errors.reason && (
@@ -129,7 +157,8 @@ const RequestReviewModal = ({
             <Button
               type="button"
               variant="outline"
-              onClick={onClose}
+              onClick={handleClose}
+              disabled={isSubmitting}
               className="h-9 rounded-lg px-4 text-xs font-medium"
             >
               {t("cancel")}

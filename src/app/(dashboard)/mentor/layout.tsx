@@ -1,3 +1,4 @@
+
 import { redirect } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import DashboardTemplate from "@/features/Dashboard/Admin/AdminHome/templates/DashboardTemplate";
@@ -17,13 +18,19 @@ async function MentorGuard({
   const locale = (await params)?.locale;
   const localePrefix = locale ? `/${locale}` : "";
 
-  if (!user || user.role !== "mentor") {
+  if (!user) redirect(`${localePrefix}/sign-in`);
+
+  if (user.role !== "mentor") {
+    if (user.isPlatformAdmin) redirect(`${localePrefix}/platform`);
+    if (user.role === "admin") redirect(`${localePrefix}/admin`);
+    if (user.role === "student") redirect(`${localePrefix}/student`);
+
     redirect(`${localePrefix}/sign-in`);
   }
 
   return (
     <DashboardTemplate
-      user={{ ...user, role: "mentor" as const }}
+      user={{ ...user, role: "mentor" }}
       role="mentor"
     >
       {children}

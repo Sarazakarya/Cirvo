@@ -6,6 +6,7 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
+    staleTimes: { dynamic: 30 },
   },
   turbopack: {
     rules: {

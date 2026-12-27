@@ -1,17 +1,17 @@
 "use client";
-
-import { useEffect, useMemo } from "react";
-import { useForm } from "react-hook-form";
+import { useMemo } from "react";
+import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useTranslations } from "next-intl";
+import { useMutation } from "@tanstack/react-query";
 import {
   createRequestReviewSchema,
   type RequestReviewFormValues,
 } from "../schemas/requestReviewSchema";
+import { submitAttendanceReview } from "../api/attendanceApi";
 
-interface Options {
-  defaultSessionId: string;
-  onSubmitReview: (values: RequestReviewFormValues) => void | Promise<void>;
+interface UseRequestReviewFormParams {
+  defaultSessionId: string | number;
+  onSubmitReview?: (values: RequestReviewFormValues) => void | Promise<void>;
   onClose: () => void;
 }
 
@@ -19,36 +19,42 @@ export const useRequestReviewForm = ({
   defaultSessionId,
   onSubmitReview,
   onClose,
-}: Options) => {
-  const t = useTranslations("dashboard.studentAttendanceReview.modal");
-  const schema = useMemo(() => createRequestReviewSchema(t), [t]);
+}: UseRequestReviewFormParams) => {
+  const schema = useMemo(() => createRequestReviewSchema(), []);
+  const normalizedDefaultSessionId = Number(defaultSessionId) || 0;
 
   const form = useForm<RequestReviewFormValues>({
-    resolver: zodResolver(schema),
-    defaultValues: { sessionId: defaultSessionId, reason: "" },
-    mode: "onTouched",
+    resolver: zodResolver(schema) as Resolver<RequestReviewFormValues>,
+    defaultValues: {
+      session_id: normalizedDefaultSessionId,
+      reason: "",
+    },
   });
 
-  useEffect(() => {
-    form.reset({ sessionId: defaultSessionId, reason: "" });
-  }, [defaultSessionId, form]);
+  const mutation = useMutation({
+    mutationFn: submitAttendanceReview,
+  });
 
   const onSubmit = form.handleSubmit(async (values) => {
     try {
-      await onSubmitReview(values);
+      if (onSubmitReview) {
+        await onSubmitReview(values);
+      } else {
+        await mutation.mutateAsync(values);
+      }
+
+      form.reset({ session_id: normalizedDefaultSessionId, reason: "" });
+      onClose();
     } catch {
-      return;
+      // اترك المودال مفتوحًا؛ اعرض رسالة الخطأ عبر toast أو حالة خارجية
     }
-    form.reset();
-    onClose();
   });
 
   return {
     register: form.register,
-    setValue: form.setValue,
-    watch: form.watch,
+    reset: form.reset,
     errors: form.formState.errors,
-    isSubmitting: form.formState.isSubmitting,
+    isSubmitting: form.formState.isSubmitting || mutation.isPending,
     onSubmit,
   };
 };

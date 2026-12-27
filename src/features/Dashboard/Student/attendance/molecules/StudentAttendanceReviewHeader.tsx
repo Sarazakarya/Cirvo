@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils/utils";
 
 import Title from "@/shared/components/atoms/Title";
@@ -12,13 +11,11 @@ import { AttendancePeriod } from "../types/StudentAttendanceReviewType";
 interface StudentAttendanceReviewHeaderProps {
   period: AttendancePeriod;
   onPeriodChange: (period: AttendancePeriod) => void;
-  onRequestReview: () => void;
 }
 
 const StudentAttendanceReviewHeader = ({
   period,
   onPeriodChange,
-  onRequestReview,
 }: StudentAttendanceReviewHeaderProps) => {
   const t = useTranslations("dashboard.studentAttendanceReview");
 
@@ -40,10 +37,6 @@ const StudentAttendanceReviewHeader = ({
       </div>
 
       <div className="flex flex-wrap items-center gap-2.5">
-        <Button type="button" onClick={onRequestReview} variant={"gradient"}>
-          {t("requestReview")}
-        </Button>
-
         <div className="border-border bg-muted/60 inline-flex items-center rounded-xl border p-0.5">
           {(["this_month", "last_month"] as const).map((key) => {
             const active = period === key;

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -64,7 +63,7 @@ const useStudentAttendanceReview = () => {
   const sendReview = useApiMutation<RequestReviewFormValues, unknown>({
     mutationFn: (values) =>
       postReviewRequest(orgId!, {
-        attendance_session_id: values.sessionId,
+        attendance_session_id: String(values.session_id),
         reason: values.reason,
       }),
     options: {
