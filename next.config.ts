@@ -23,13 +23,11 @@ const nextConfig: NextConfig = {
     }
 
     return [
+      { source: "/api/:path*", destination: `${backend}/api/:path*` },
+      { source: "/sanctum/:path*", destination: `${backend}/sanctum/:path*` },
       {
-        source: "/api/:path*",
-        destination: `${backend}/api/:path*`,
-      },
-      {
-        source: "/sanctum/:path*",
-        destination: `${backend}/sanctum/:path*`,
+        source: "/broadcasting/:path*",
+        destination: `${backend}/broadcasting/:path*`,
       },
     ];
   },
