@@ -3,11 +3,11 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { EmptyState, ErrorState } from "@/core/ui-states";
 import { useOffice, useOffices } from "../hooks/useOffice";
-
 import RoomMeeting from "../organisms/RoomMeeting";
 import VirtualOfficeHeader from "../organisms/VirtualOfficeHeader";
 import VirtualOfficeSkeleton from "../organisms/VirtualSkelton";
 import OfficeStage from "../molecules/OfficeStage";
+import { useVisibleRooms } from "../hooks/useVisibleRooms";
 
 interface Props {
   orgId: string;
@@ -25,6 +25,7 @@ const VirtualOfficeTemplate = ({ orgId, workspace, canInvite }: Props) => {
   const details = useOffice(orgId, officeId);
 
   const office = details.data?.data;
+  const rooms = useVisibleRooms(orgId, officeId, office?.rooms ?? []);
   const isError = offices.isError || details.isError;
   const isPending = offices.isPending || (!!officeId && details.isPending);
 
@@ -53,10 +54,10 @@ const VirtualOfficeTemplate = ({ orgId, workspace, canInvite }: Props) => {
         />
       ) : (
         <>
-          <OfficeStage office={office} onJoinRoom={joinRoom} />
+          <OfficeStage office={{ ...office, rooms }} onJoinRoom={joinRoom} />
 
           <ul className="flex flex-wrap gap-2">
-            {office.rooms?.map((room) => (
+            {rooms.map((room) => (
               <li key={room.id}>
                 <button
                   type="button"

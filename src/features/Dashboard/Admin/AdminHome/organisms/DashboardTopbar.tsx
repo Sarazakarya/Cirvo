@@ -7,7 +7,6 @@ import { useLogout } from "@/features/auth/hooks/useLogout";
 import { formatDate } from "../data/date";
 import TopbarUser from "../molecules/TopbarUser";
 import SearchBox from "../molecules/SearchBox";
-import ThemeToggle from "../molecules/ThemeToggle";
 import NotificationBell from "../molecules/NotificationBell";
 import { SessionUser } from "../data/session";
 import MobileSidebar from "./MobileSidebar";
@@ -47,7 +46,6 @@ const DashboardTopbar = ({ user }: { user: SessionUser }) => {
           <span className="hidden sm:inline">{t("enterOffice")}</span>
         </ButtonLink>
 
-        <ThemeToggle />
         <NotificationBell />
         <TopbarUser user={user} onLogout={logout} isLoggingOut={isLoggingOut} />
       </div>

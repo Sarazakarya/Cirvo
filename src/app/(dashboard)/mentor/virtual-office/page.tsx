@@ -9,14 +9,13 @@ export const metadata = getSeoMetadata({
 
 export default async function AdminVirtualOfficePage() {
   const user = await getServerUser();
-
-  if (!user) redirect("/sign-in");
+ if (!user?.organizationId) redirect("/sign-in");
 
   return (
     <VirtualOfficeTemplate
       orgId={user.organizationId!}
       workspace={user.workspace}
-      canInvite
+      canInvite={false}
     />
   );
 }

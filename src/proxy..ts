@@ -7,10 +7,18 @@ const guestPages = [
   "/reset-password",
   "/verify-code",
   "/verify-otp",
-  "/links", 
+  "/links",
 ];
 
-const publicPages = ["/"];
+const publicPages = [
+  "/",
+  "/pricing",
+  "/contact",
+  "/features",
+  "/about",
+  "/security",
+  "/help",
+];
 
 export function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname;
@@ -21,6 +29,10 @@ export function proxy(req: NextRequest) {
   );
 
   const isPublicPage = publicPages.includes(path);
+
+  if (hasCookie && isGuestPage && path !== "/links") {
+    return NextResponse.redirect(new URL("/dashboard", req.url));
+  }
 
   if (!hasCookie && !isPublicPage && !isGuestPage) {
     return NextResponse.redirect(new URL("/sign-in", req.url));

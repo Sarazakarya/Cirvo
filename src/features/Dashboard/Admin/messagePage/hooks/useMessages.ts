@@ -1,10 +1,10 @@
 "use client";
 
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useApiQuery } from "@/shared/hooks/useApiQuery";
-import { useApiMutation } from "@/shared/hooks/useApiMutation";
+import { useAlert } from "@/shared/hooks/useAlert";
 import { getConversations, getMessages, sendMessage } from "../api/messages";
-import { Message } from "../types/messages";
+import type { Message } from "../types/messages";
 
 export const useConversations = (orgId: string) =>
   useApiQuery({
@@ -12,7 +12,7 @@ export const useConversations = (orgId: string) =>
     queryFn: () => getConversations(orgId),
     options: {
       enabled: !!orgId,
-      refetchInterval: 30000,
+      refetchInterval: 10000,
     },
   });
 
@@ -22,25 +22,55 @@ export const useMessages = (orgId: string, id?: string) =>
     queryFn: () => getMessages(orgId, id!),
     options: {
       enabled: !!orgId && !!id,
-      refetchInterval: 5000,
+      refetchInterval: 3000,
     },
   });
 
 export const useSendMessage = (orgId: string, id?: string) => {
   const queryClient = useQueryClient();
+  const { showAlert } = useAlert();
 
-  return useApiMutation<string, { data: Message }>({
-    mutationFn: (body) => sendMessage(orgId, id!, body),
-    options: {
-      onSuccess: () => {
-        queryClient.invalidateQueries({
-          queryKey: ["messages", orgId, id],
-        });
+  return useMutation({
+    mutationFn: (body: string) => sendMessage(orgId, id!, body),
 
-        queryClient.invalidateQueries({
-          queryKey: ["conversations", orgId],
-        });
-      },
+    onMutate: async (body) => {
+      const queryKey = ["messages", orgId, id];
+
+      await queryClient.cancelQueries({ queryKey });
+
+      const previous = queryClient.getQueryData<{ data: Message[] }>(queryKey);
+
+      const temp = {
+        id: `temp-${Date.now()}`,
+        body,
+        sender: { id: "me", name: "Me", role: "" },
+        created_at: new Date().toISOString(),
+      } as unknown as Message;
+
+      queryClient.setQueryData<{ data: Message[] }>(queryKey, (old) => ({
+        ...old,
+        data: [...(old?.data ?? []), temp],
+      }));
+
+      return { previous, queryKey };
+    },
+
+    onError: (_error, _body, context) => {
+      if (context) {
+        queryClient.setQueryData(context.queryKey, context.previous);
+      }
+
+      showAlert("error", "Message could not be sent");
+    },
+
+    onSettled: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["messages", orgId, id],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: ["conversations", orgId],
+      });
     },
   });
 };

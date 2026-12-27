@@ -11,7 +11,7 @@ import Text from "@/shared/components/atoms/Text";
 const ForgotPasswordForm = () => {
   const t = useTranslations("auth.forgotPassword");
 
-  const { register, handleSubmit, errors, isSubmitting, onSubmit, control } =
+  const { handleSubmit, errors, isSubmitting, onSubmit, control } =
     useForgotPasswordForm();
 
   return (
@@ -45,7 +45,7 @@ const ForgotPasswordForm = () => {
 
       <Button
         type="submit"
-        variant="link"
+        variant="gradient"
         disabled={isSubmitting}
         className="h-11 w-full rounded-lg cursor-pointer"
       >

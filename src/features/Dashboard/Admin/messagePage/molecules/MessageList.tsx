@@ -1,18 +1,25 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useLocale } from "next-intl";
 import SolidAvatar from "../../AdminHome/atoms/SolidAvatar";
 import { Message } from "../types/messages";
 
 const MessageList = ({ messages }: { messages: Message[] }) => {
   const locale = useLocale();
+  const listRef = useRef<HTMLUListElement>(null);
 
   const sorted = [...messages].sort((a, b) =>
     a.created_at.localeCompare(b.created_at),
   );
+  const lastId = sorted.at(-1)?.id;
+  useEffect(() => {
+    const list = listRef.current;
+    if (list) list.scrollTop = list.scrollHeight;
+  }, [lastId]);
 
   return (
-    <ul className="flex-1 space-y-4 overflow-y-auto p-4">
+    <ul ref={listRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
       {sorted.map((m) => (
         <li key={m.id} className="flex gap-3">
           <SolidAvatar
@@ -31,7 +38,7 @@ const MessageList = ({ messages }: { messages: Message[] }) => {
                 })}
               </span>
             </p>
-            <p dir="auto" className="ds-text-sm ds-text-primary break-words">
+            <p dir="auto" className="ds-text-sm ds-text-primary wrap-break-word">
               {m.body}
             </p>
           </div>

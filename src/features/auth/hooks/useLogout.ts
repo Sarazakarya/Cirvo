@@ -19,7 +19,7 @@ export const useLogout = () => {
     options: {
       onSuccess: (response) => {
         showAlert("success", response?.message ?? t("success"));
-        router.replace("/sign-in");
+        router.replace("/");
       },
       onError: (error) => {
         const message = isAxiosError<ApiErrorResponse>(error)

@@ -25,7 +25,9 @@
       "myAttendance": "My attendance",
       "preferences": "Preferences",
       "mySchedules": "My schedules"
-    }
+    },
+    "dashboard": "DashBoard",
+    "signOut": "Sign out"
   },
   "home": {
     "hero": {
@@ -874,6 +876,27 @@
     }
   },
   "dashboard": {
+    "checkout": {
+      "title": "Change plan",
+      "month": "Monthly",
+      "year": "Yearly",
+      "monthsFree": "{count} months free",
+      "seats": "Seats",
+      "spaces": "spaces",
+      "gbRecordings": "GB recordings",
+      "guestMinutes": "guest minutes",
+      "perSeatMonth": "per seat / month",
+      "perSeatYear": "per seat / year",
+      "minimumSeats": "At least {count}, the members you have now.",
+      "perMonth": "per month",
+      "perYear": "per year",
+      "unusedCredit": "Unused time on your current plan is credited at checkout.",
+      "cancel": "Cancel",
+      "continue": "Continue to payment",
+      "processing": "Processing...",
+      "paymentsDisabled": "Payments are currently disabled."
+    },
+
     "nav": {
       "sections": {
         "attendance": "Attendance",
@@ -1825,7 +1848,9 @@
         "name": "Academy, trial",
         "note": "9 days left. Then $8 per seat per month.",
         "addPayment": "Add payment method",
-        "comparePlans": "Compare plans"
+        "comparePlans": "Compare plans",
+        "cancel": "Cancel subscription",
+        "resume": "Resume Subscription"
       },
       "invoices": {
         "title": "Invoices",

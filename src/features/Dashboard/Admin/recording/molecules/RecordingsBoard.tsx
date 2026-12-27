@@ -1,12 +1,11 @@
 "use client";
-
-import { Skeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/core/ui-states";
 import useRecordingsBoard from "../hooks/useRecordingsBoard";
 import DriveConnectionCard from "../molecules/DriveConnectionCard";
 import ConnectDriveDialog from "./ConnectDriveDialog";
 import DisconnectDriveDialog from "./DisconnectDriveDialog";
 import RecordingsTable from "./RecordingsTable";
+import RecordingsSkeleton from "./RecordingsSkeleton";
 
 interface Props {
   orgId: string;
@@ -16,7 +15,7 @@ interface Props {
 const RecordingsBoard = ({ orgId, isAdmin }: Props) => {
   const board = useRecordingsBoard(orgId, isAdmin);
 
-  if (board.isPending) return <Skeleton className="h-96 w-full" />;
+  if (board.isPending) return <RecordingsSkeleton />;
   if (board.isError) return <ErrorState />;
 
   return (

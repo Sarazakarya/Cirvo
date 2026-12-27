@@ -28,3 +28,10 @@ export type Office = {
 };
 
 export type OfficesResponse = { data: Office[] };
+
+export interface RoomMeetingProps {
+  orgId: string;
+  officeId: string;
+  roomId: string;
+  onLeave: () => void;
+}

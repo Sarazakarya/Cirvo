@@ -11,19 +11,10 @@ import PlanBillingSectionSkeleton from "../molecules/PlanBillingSectionSkeleton"
 
 const PlanBillingSection = ({ orgId }: { orgId: string }) => {
   const t = useTranslations("dashboard.billing");
+  const { billing, invoices, isPending, isError, refetch } =
+    usePlanBilling(orgId);
 
-  const {
-    billing,
-    invoices,
-    isPending,
-    isError,
-    refetch,
-    handleAddPaymentMethod,
-  } = usePlanBilling(orgId);
-
-  if (isPending) {
-    return <PlanBillingSectionSkeleton />;
-  }
+  if (isPending) return <PlanBillingSectionSkeleton />;
 
   if (isError || !billing) {
     return <ErrorState onRetry={() => void refetch()} />;
@@ -35,7 +26,6 @@ const PlanBillingSection = ({ orgId }: { orgId: string }) => {
         <Title as="h1" size="2xl" variant="primary">
           {t("title")}
         </Title>
-
         <Text size="xs" variant="secondary" className="mt-1">
           {t("subtitle")}
         </Text>
@@ -43,11 +33,7 @@ const PlanBillingSection = ({ orgId }: { orgId: string }) => {
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <UsageThisMonthCard usage={billing.usage} />
-
-        <CurrentPlanCard
-          subscription={billing.subscription}
-          onAddPaymentMethod={handleAddPaymentMethod}
-        />
+        <CurrentPlanCard orgId={orgId} subscription={billing.subscription} />
       </div>
 
       <InvoicesTableCard orgId={orgId} invoices={invoices} />

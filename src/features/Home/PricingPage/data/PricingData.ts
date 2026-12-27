@@ -21,3 +21,12 @@ export const comparisonGroups = [
 ] as const;
 
 export const plans = ["starter", "academy", "institution"] as const;
+
+
+export const rows = [
+  "seats",
+  "workspaces",
+  "rooms",
+  "storage_gb",
+  "guest_minutes",
+] as const;

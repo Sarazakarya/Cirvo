@@ -1,31 +1,18 @@
 "use client";
-
-import { useApiQuery } from "@/shared/hooks/useApiQuery";
 import { LiveKitRoom, VideoConference } from "@livekit/components-react";
 import "@livekit/components-styles";
 import { ErrorState } from "@/core/ui-states";
 import RoomMeetingSkeleton from "../molecules/RoomMeetingSkeleton";
-import { getMediaToken } from "../api/media";
+import { useMediaToken } from "../hooks/useMediaToken";
+import { RoomMeetingProps } from "../types/officeType";
 
-interface Props {
-  orgId: string;
-  officeId: string;
-  roomId: string;
-  onLeave: () => void;
-}
-
-const RoomMeeting = ({ orgId, officeId, roomId, onLeave }: Props) => {
-  const query = useApiQuery({
-    queryKey: ["media-token", orgId, officeId, roomId],
-    queryFn: () => getMediaToken(orgId, officeId, roomId),
-    options: {
-      enabled: !!orgId && !!officeId && !!roomId,
-      staleTime: Infinity,
-      gcTime: 0,
-      retry: false,
-      refetchOnWindowFocus: false,
-    },
-  });
+const RoomMeeting = ({
+  orgId,
+  officeId,
+  roomId,
+  onLeave,
+}: RoomMeetingProps) => {
+  const query = useMediaToken(orgId, officeId, roomId);
 
   if (query.isPending) return <RoomMeetingSkeleton />;
 
