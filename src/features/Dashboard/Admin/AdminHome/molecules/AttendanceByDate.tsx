@@ -1,11 +1,16 @@
 "use client";
+
 import { useState } from "react";
 import { CalendarDays } from "lucide-react";
 import { useTranslations } from "next-intl";
+
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils/utils";
+import useInitials from "@/shared/hooks/useInitials";
+
 import AttendanceListPanel from "./AttendanceListPanel";
 import PanelHeader from "./PanelHeader";
+
 import { ATTENDANCE_BY_DATE, DateRange } from "../data/adminOverview";
 
 interface Props {
@@ -14,15 +19,15 @@ interface Props {
 
 const AttendanceByDate = ({ dateLabels }: Props) => {
   const t = useTranslations("dashboard.overview.byDate");
-  const tp = useTranslations("dashboard.people");
   const [range, setRange] = useState<DateRange>("today");
+  const { getInitials } = useInitials();
 
   const data = ATTENDANCE_BY_DATE[range];
 
   const toRows = (list: (typeof data)["late"]) =>
     list.map((item) => ({
-      name: tp(`${item.person}.name`),
-      initials: tp(`${item.person}.initials`),
+      name: item.person,
+      initials: getInitials(item.person),
       tone: item.tone,
       phone: item.phone,
     }));
@@ -52,7 +57,6 @@ const AttendanceByDate = ({ dateLabels }: Props) => {
               ))}
             </div>
 
-            {/* UI only: the date picker is not connected yet */}
             <Button
               type="button"
               variant="outline"
@@ -73,6 +77,7 @@ const AttendanceByDate = ({ dateLabels }: Props) => {
           emptyText={t("none")}
           rows={toRows(data.late)}
         />
+
         <AttendanceListPanel
           title={t("absent")}
           columnLabel={t("mobile")}

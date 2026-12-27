@@ -12,11 +12,11 @@ interface Props {
   ariaLabel: string;
 }
 
-// a dropdown for the filters row
+
 const FilterSelect = ({ value, onChange, options, ariaLabel }: Props) => (
   <Select value={value} onValueChange={(next) => next && onChange(next)}>
     <SelectTrigger aria-label={ariaLabel} className="h-9 w-full sm:w-36">
-      {/* we write the label ourselves, so it always shows the translated text */}
+   
       <SelectValue>{options.find((option) => option.value === value)?.label}</SelectValue>
     </SelectTrigger>
 

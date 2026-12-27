@@ -924,7 +924,21 @@
       "title": "Dashboard",
       "searchPlaceholder": "Search members, sessions...",
       "enterOffice": "Enter office",
-      "notifications": "Notifications",
+      "notifications": {
+        "title": "Notifications",
+        "markAllRead": "Mark all read",
+        "loading": "Loading...",
+        "loadError": "Could not load notifications",
+        "empty": "No notifications"
+      },
+      "search": {
+        "placeholder": "Search...",
+        "member": "Member",
+        "recording": "Recording",
+        "loading": "Loading...",
+        "error": "Something went wrong",
+        "empty": "No results"
+      },
       "toggleTheme": "Switch light / dark mode",
       "openMenu": "Open menu",
       "logout": "Log out",
@@ -934,6 +948,7 @@
         "mentor": "Mentor",
         "student": "Student"
       },
+
       "driveConnected": "Google Drive connected",
       "driveDescription": "Recordings upload automatically to Drive Recordings / {workspace}."
     },
@@ -949,6 +964,22 @@
         "frontend": "Frontend",
         "backend": "Backend",
         "uiux": "UI/UX"
+      },
+
+      "cards": {
+        "attendance": "Attendance by date",
+        "review": "Needs review",
+        "teams": "Teams compared",
+        "empty": "Nothing here yet",
+        "status": {
+          "on_time": "On time",
+          "late": "Late",
+          "absent": "Absent",
+          "excused": "Excused",
+          "partial": "Partial",
+          "cancelled": "Cancelled",
+          "pending_review": "Pending review"
+        }
       },
       "kpi": {
         "presentNow": "Present now",
@@ -2016,6 +2047,12 @@
           "late": "Late",
           "belowMinimum": "Below minimum",
           "underReview": "Under review"
+        },
+        "empty": "No students need follow-up",
+        "status": {
+          "late": "Late",
+          "absent": "Absent",
+          "pending_review": "Pending review"
         }
       },
       "sessions": {

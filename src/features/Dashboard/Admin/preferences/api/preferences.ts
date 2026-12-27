@@ -1,4 +1,4 @@
-// preferences/api/organizationApi.ts
+
 import apiClient from "@/services/ApiClient";
 
 export type OrganizationSettings = {

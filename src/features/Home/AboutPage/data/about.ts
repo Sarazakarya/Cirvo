@@ -1,11 +1,9 @@
 import { Lock, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react";
-
 export const stat = ["orgs", "people", "hours", "uptime"] as const;
-
 export interface Belief {
   key: "honest" | "privacy" | "simplicity";
   icon: LucideIcon;
-  bars: { key: "connected" | "idle" | "media"; value: number }[]; // value = % of the bar
+  bars: { key: "connected" | "idle" | "media"; value: number }[];
 }
 
 export const BELIEFS: Belief[] = [

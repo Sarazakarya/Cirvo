@@ -40,7 +40,6 @@ export default function LinkPage() {
           return;
         }
 
-        // A member: open the room in their own dashboard
         const me = await apiClient.get<{
           data: { memberships: { role: string }[] };
         }>("/me");

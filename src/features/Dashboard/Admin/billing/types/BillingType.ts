@@ -31,8 +31,8 @@ export type Billing = {
     seats: number;
     current_period_end: string | null;
     trial_ends_at: string | null;
-    cancel_at_period_end: boolean; // جديد
-    card: { brand: string; last4: string } | null; // جديد
+    cancel_at_period_end: boolean;
+    card: { brand: string; last4: string } | null; 
   };
   usage: Record<string, { used: number; limit: number | null }>;
   payments_enabled: boolean;

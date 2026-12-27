@@ -7,7 +7,7 @@ export interface Channel {
 }
 
 export interface DirectChat {
-  id: string; // "dm-laila"
+  id: string; 
   person: PersonKey;
 }
 

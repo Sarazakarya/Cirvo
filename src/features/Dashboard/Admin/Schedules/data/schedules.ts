@@ -6,7 +6,7 @@ import type {
 } from "../types/ScheduleType";
 
 export const FIRST_HOUR = 9;
-export const LAST_HOUR = 22; // يعرض حتى 10 PM (اجعلها 23 لإظهار صف 10 PM بالكامل)
+export const LAST_HOUR = 22;
 export const HOUR_HEIGHT = 56;
 
 export const HOURS = Array.from(

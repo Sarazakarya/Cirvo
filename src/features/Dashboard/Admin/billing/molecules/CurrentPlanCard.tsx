@@ -29,7 +29,6 @@ const CurrentPlanCard = ({ orgId, subscription }: Props) => {
   const queryClient = useQueryClient();
   const isCanceled = subscription.cancel_at_period_end;
 
-  // POST /billing/cancel or /billing/resume
   const toggle = useApiMutation<void, unknown>({
     mutationFn: () =>
       apiClient.post(

@@ -13,7 +13,6 @@ interface Props {
   onChangeFolder: () => void;
 }
 
-// "Google Drive, connected" + buttons
 const DriveConnectionCard = ({
   isConnected,
   account,

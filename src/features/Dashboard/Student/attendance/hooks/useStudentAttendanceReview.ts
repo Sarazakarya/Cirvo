@@ -1,4 +1,4 @@
-// attendance/hooks/useStudentAttendanceReview.ts
+
 "use client";
 
 import { useState } from "react";
@@ -23,8 +23,6 @@ const toYMD = (date: Date) => date.toLocaleDateString("en-CA");
 function getRange(period: AttendancePeriod) {
   const now = new Date();
   const month = now.getMonth() - (period === "last_month" ? 1 : 0);
-
-  // Day 0 of the next month is the last day of this one
   const from = new Date(now.getFullYear(), month, 1);
   const to =
     period === "last_month" ? new Date(now.getFullYear(), month + 1, 0) : now;

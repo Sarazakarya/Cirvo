@@ -1,7 +1,6 @@
 import { z } from "zod";
 
 export const createPreferencesSchema = (t: (key: string) => string) => {
-  // A number of days, or empty
   const days = z
     .union([z.literal(""), z.coerce.number().min(1, t("validation.days"))])
     .optional();

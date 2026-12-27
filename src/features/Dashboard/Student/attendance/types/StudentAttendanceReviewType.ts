@@ -23,7 +23,7 @@ export interface CalendarDayCell {
 
 export interface RecentSessionItem {
   id: string;
-  title: string; // the room name from the backend
+  title: string; 
   dateLabel: string;
   status: AttendanceStatusKey;
   lateMinutes?: number;

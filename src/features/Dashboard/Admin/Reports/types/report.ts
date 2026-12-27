@@ -19,10 +19,13 @@ export interface ReportMember {
   name: string;
   initials: string;
   color: string;
+  email?: string;
+  department?: string;
   role: ReportMemberRole;
   team?: string;
   workspace?: string;
   sessions: string | number;
+  hoursWorked?: number;
   punctuality: number | null;
   late?: number;
   connected?: string;
@@ -30,6 +33,37 @@ export interface ReportMember {
   avgLateness: string;
   connectedScheduled: string;
   leftEarly: number;
+}
+
+export interface SummaryRecord {
+  id?: string | number;
+  member_id?: string | number;
+  user_id?: string | number;
+  name?: string;
+  full_name?: string;
+  email?: string;
+  department?: string;
+  color?: string;
+  role?: ReportMemberRole;
+  team?: string;
+  workspace?: string;
+  sessions?: string | number;
+  sessions_count?: number;
+  hours_worked?: number;
+  total_hours?: number;
+  punctuality?: number | null;
+  punctuality_score?: number | null;
+  late?: number;
+  late_count?: number;
+  connected?: string;
+  disconnected?: number;
+  disconnected_count?: number;
+  avg_lateness?: string;
+  avgLateness?: string;
+  connected_scheduled?: string;
+  connectedScheduled?: string;
+  left_early?: number;
+  leftEarly?: number;
 }
 
 export interface ReportFilters {

@@ -81,7 +81,6 @@ export const studentScheduleEvents: StudentScheduleEvent[] = [
     locationKey: "studioA",
     tone: "cohort",
   },
-  // Next week sample items
   {
     id: "sch-next-sat",
     week: "nextWeek",

@@ -6,8 +6,8 @@ const AttendanceSkeleton = () => {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="space-y-2">
-          <Skeleton className="h-8 w-40 rounded-lg" />
-          <Skeleton className="h-4 w-64 max-w-full" />
+          <Skeleton className="h-8 w-40 rounded-lg bg-white" />
+          <Skeleton className="h-4 w-64 max-w-full bg-white" />
         </div>
 
         <Skeleton className="h-10 w-32 rounded-lg" />

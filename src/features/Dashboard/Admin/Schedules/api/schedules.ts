@@ -1,72 +1,17 @@
 import apiClient from "@/services/ApiClient";
 import type { ScheduleValues } from "../schema/createScheduleSchema";
 import {
+  CreateSchedulePayload,
   DAY_KEYS,
+  ScheduleApiRecord,
+  ScheduleExceptionRecord,
+  ScheduleSessionRecord,
   type DayKey,
   type ScheduleEvent,
   type TargetKey,
 } from "../types/ScheduleType";
 import { toHours } from "../utils/scheduleHelpers";
 
-export interface ScheduleApiMembership {
-  id?: string;
-  role?: string;
-  status?: string;
-  user?: {
-    name?: string;
-  };
-}
-
-export type ScheduleApiRecord = {
-  id: string | number;
-  name?: string;
-  kind?: string;
-  target?: TargetKey;
-  day?: number;
-  day_key?: DayKey;
-  days?: number[];
-  date?: string;
-  start?: number | string;
-  end?: number | string;
-  start_time?: string;
-  end_time?: string;
-  starts_on?: string;
-  ends_on?: string;
-  grace?: number;
-  grace_minutes?: number;
-  timezone?: string;
-  member_name?: string;
-  title?: string;
-  membership?: ScheduleApiMembership | null;
-};
-
-export type ScheduleExceptionRecord = {
-  id?: string | number;
-  date: string;
-  label?: string;
-  name?: string;
-  type?: string;
-};
-
-export type ScheduleSessionRecord = {
-  id?: string | number;
-  date?: string;
-  start_at?: string;
-  end_at?: string;
-  grace_minutes?: number;
-  target?: TargetKey;
-  user_name?: string;
-  member_name?: string;
-};
-
-export type CreateSchedulePayload = {
-  target: TargetKey;
-  start: string;
-  end: string;
-  grace_minutes: number;
-  timezone: string;
-  days: DayKey[];
-};
 
 const toHourNumber = (
   value: number | string | null | undefined,
@@ -130,7 +75,6 @@ export const toScheduleEvents = (
   }));
 };
 
-// للتوافق لو فيه مكان تاني لسه بينادي toScheduleEvent
 export const toScheduleEvent = (record: ScheduleApiRecord): ScheduleEvent =>
   toScheduleEvents(record)[0];
 

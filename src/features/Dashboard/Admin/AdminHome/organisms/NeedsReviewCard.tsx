@@ -1,50 +1,43 @@
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 import Panel from "../atoms/Panel";
-import PanelHeader from "../molecules/PanelHeader";
-import { REVIEW_ITEMS } from "../data/adminOverview";
-import ReviewItem from "../molecules/ReviewItem";
+import type { AttendanceRecord } from "../api/overView";
+import type { PendingRequest } from "../hooks/useOverView";
 
-const CHIP_VARIANT = {
-  pending: "info",
-  partial: "purple",
-  late: "warning",
-  absent: "danger",
-} as const;
+interface Props {
+  records: AttendanceRecord[]; 
+  requests: PendingRequest[]; 
+}
 
-const NeedsReviewCard = () => {
-  const t = useTranslations("dashboard.overview.review");
-  const tp = useTranslations("dashboard.people");
+const NeedsReviewCard = ({ records, requests }: Props) => {
+  const t = useTranslations("dashboard.overview.cards");
 
   return (
-    <Panel className="space-y-5">
-      <PanelHeader
-        title={t("title")}
-        action={
-          <Link
-            href="/admin/today-attendance"
-            className="ds-text-xs ds-text-brand font-medium hover:underline"
-          >
-            {t("openAll")}
-          </Link>
-        }
-      />
+    <Panel className="space-y-4">
+      <h2 className="ds-text-primary font-bold">{t("review")}</h2>
 
-      <div className="max-h-64 overflow-y-auto pe-2">
-        <ul className="space-y-5">
-          {REVIEW_ITEMS.map((item) => (
-            <ReviewItem
-              key={item.person}
-              name={tp(`${item.person}.name`)}
-              initials={tp(`${item.person}.initials`)}
-              colorClass={item.color}
-              chipLabel={t(`chips.${item.chip}`)}
-              chipVariant={CHIP_VARIANT[item.chip]}
-              detail={t(`details.${item.person}`)}
-            />
-          ))}
-        </ul>
-      </div>
+      {records.length + requests.length === 0 && (
+        <p className="ds-text-xs ds-text-secondary">{t("empty")}</p>
+      )}
+
+      <ul className="max-h-64 space-y-3 overflow-y-auto">
+        {records.map((r) => (
+          <li key={`${r.scheduled_session_id}-${r.membership.id}`}>
+            <p className="ds-text-sm ds-text-primary">{r.membership.name}</p>
+            <p className="ds-text-xs ds-text-secondary">
+              {r.local_date} · {t("status.pending_review")}
+            </p>
+          </li>
+        ))}
+
+        {requests.map((r) => (
+          <li key={r.id}>
+            <p className="ds-text-sm ds-text-primary">
+              {r.membership?.name} · {r.attendance?.local_date}
+            </p>
+            <p className="ds-text-xs ds-text-secondary">{r.reason}</p>
+          </li>
+        ))}
+      </ul>
     </Panel>
   );
 };

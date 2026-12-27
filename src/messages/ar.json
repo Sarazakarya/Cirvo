@@ -333,8 +333,8 @@
           "answer": "يسجّل الطلاب والمرشدون الدخول برقم الهاتف وكلمة المرور، ويدخل الضيوف عبر رابط ينتهي بعد مدة."
         },
         "recordings": {
-          "question": " هل يمكن للمؤسسة (ب) الاطلاع على بيانات المؤسسة (أ)؟",
-          "answer": "لا كل مؤسسة لديها مساحة عمل وبيانات مستقلة تمامًا. لا يمكن لأي مؤسسة الوصول إلى بيانات أو اجتماعات أو تسجيلات مؤسسة أخرى. ويتم التحكم في الوصول من خلال صلاحيات وأذونات آمن"
+          "question": "هل يمكن للمؤسسة (ب) الاطلاع على بيانات المؤسسة (أ)؟",
+          "answer": "لا. كل مؤسسة لديها مساحة عمل وبيانات مستقلة تمامًا. لا يمكن لأي مؤسسة الوصول إلى بيانات أو اجتماعات أو تسجيلات مؤسسة أخرى. ويتم التحكم في الوصول من خلال صلاحيات وأذونات آمنة."
         }
       }
     }
@@ -380,7 +380,6 @@
       }
     }
   },
-
   "cta": {
     "title": "افتح مكتبك قبل أول جلسة غدًا",
     "subtitle": "تجربة مجانية لمدة 14 يومًا بدون بطاقة ائتمان، وادعُ فريقك برابط واحد.",
@@ -445,11 +444,13 @@
     "register": {
       "backToLogin": "العودة إلى تسجيل الدخول",
       "title": "تسجيل شركتك",
-      "description": "أرسلي طلب التسجيل، وبمجرد موافقة المسؤول عليه، يمكنك تسجيل الدخول وإنشاء حسابات لطلابك.",
+      "description": "أرسل طلب التسجيل، وبمجرد موافقة المسؤول عليه، يمكنك تسجيل الدخول وإنشاء حسابات لطلابك.",
       "companyName": "اسم الشركة",
       "companyNamePlaceholder": "أدخل اسم الشركة",
       "fullName": "الاسم بالكامل",
       "fullNamePlaceholder": "أدخل اسمك بالكامل",
+      "phone": "رقم الهاتف",
+      "phonePlaceholder": "أدخل رقم هاتفك",
       "email": "البريد الإلكتروني",
       "emailPlaceholder": "أدخل بريدك الإلكتروني",
       "password": "كلمة المرور",
@@ -470,9 +471,9 @@
     },
     "forgotPassword": {
       "title": "نسيت كلمة المرور؟",
-      "description": "أدخلي رقم هاتفك وسنرسل لكِ رمز تحقق لإعادة تعيين كلمة المرور.",
+      "description": "أدخل رقم هاتفك وسنرسل لك رمز تحقق لإعادة تعيين كلمة المرور.",
       "phone": "رقم الهاتف",
-      "phonePlaceholder": "أدخلي رقم هاتفك",
+      "phonePlaceholder": "أدخل رقم هاتفك",
       "submit": "إرسال رمز التحقق",
       "submitting": "جاري الإرسال...",
       "backToSignIn": "العودة إلى تسجيل الدخول",
@@ -483,13 +484,13 @@
     },
     "resetPassword": {
       "title": "إعادة تعيين كلمة المرور",
-      "description": "أدخلي رمز التحقق المكوّن من 4 أرقام المرسل إلى هاتفك، ثم أنشئي كلمة مرور جديدة.",
+      "description": "أدخل رمز التحقق المكوّن من 4 أرقام المرسل إلى هاتفك، ثم أنشئ كلمة مرور جديدة.",
       "code": "رمز التحقق (4 أرقام)",
-      "codeInvalid": "أدخلي رمز تحقق صحيحًا مكوّنًا من 4 أرقام",
+      "codeInvalid": "أدخل رمز تحقق صحيحًا مكوّنًا من 4 أرقام",
       "newPassword": "كلمة المرور الجديدة",
-      "newPasswordPlaceholder": "أدخلي كلمة المرور الجديدة",
+      "newPasswordPlaceholder": "أدخل كلمة المرور الجديدة",
       "confirmPassword": "تأكيد كلمة المرور الجديدة",
-      "confirmPasswordPlaceholder": "أعيدي إدخال كلمة المرور",
+      "confirmPasswordPlaceholder": "أعد إدخال كلمة المرور",
       "passwordMinLength": "كلمة المرور يجب ألا تقل عن 8 أحرف",
       "confirmPasswordRequired": "يرجى تأكيد كلمة المرور",
       "passwordMismatch": "كلمتا المرور غير متطابقتين",
@@ -497,7 +498,7 @@
       "submitting": "جاري التحقق...",
       "success": "تم بنجاح!",
       "passwordReset": "تم تغيير كلمة المرور",
-      "successDescription": "يمكنكِ تسجيل الدخول باستخدام كلمة المرور الجديدة.",
+      "successDescription": "يمكنك تسجيل الدخول باستخدام كلمة المرور الجديدة.",
       "backToSignIn": "العودة إلى تسجيل الدخول",
       "alert": {
         "successTitle": "تم تغيير كلمة المرور بنجاح",
@@ -753,7 +754,7 @@
       },
       "retention": {
         "title": "سياسات الاحتفاظ بالبيانات",
-        "description": "اختاري مدة الاحتفاظ بالبيانات، وسيتم حذفها تلقائيًا مع تسجيل عملية الحذف."
+        "description": "اختر مدة الاحتفاظ بالبيانات، وسيتم حذفها تلقائيًا مع تسجيل عملية الحذف."
       }
     },
     "protection": {
@@ -774,7 +775,7 @@
     }
   },
   "help": {
-    "badge": "الأمان والخصوصية",
+    "badge": "مركز المساعدة",
     "title": "كيف يمكننا مساعدتك؟",
     "subtitle": "ابحث في الأدلة الإرشادية أو اختر موضوعًا من الأسفل.",
     "searchPlaceholder": "كيف أغيّر فترة السماح؟",
@@ -875,24 +876,24 @@
   },
   "dashboard": {
     "checkout": {
-      "title": "Change plan",
-      "month": "Monthly",
-      "year": "Yearly",
-      "monthsFree": "{count} months free",
-      "seats": "Seats",
-      "spaces": "spaces",
-      "gbRecordings": "GB recordings",
-      "guestMinutes": "guest minutes",
-      "perSeatMonth": "per seat / month",
-      "perSeatYear": "per seat / year",
-      "minimumSeats": "At least {count}, the members you have now.",
-      "perMonth": "per month",
-      "perYear": "per year",
-      "unusedCredit": "Unused time on your current plan is credited at checkout.",
-      "cancel": "Cancel",
-      "continue": "Continue to payment",
-      "processing": "Processing...",
-      "paymentsDisabled": "Payments are currently disabled."
+      "title": "تغيير الخطة",
+      "month": "شهري",
+      "year": "سنوي",
+      "monthsFree": "{count} أشهر مجانية",
+      "seats": "المقاعد",
+      "spaces": "المساحات",
+      "gbRecordings": "جيجابايت للتسجيلات",
+      "guestMinutes": "دقائق الضيوف",
+      "perSeatMonth": "لكل مقعد / شهريًا",
+      "perSeatYear": "لكل مقعد / سنويًا",
+      "minimumSeats": "على الأقل {count}، وهو عدد أعضائك الحاليين.",
+      "perMonth": "شهريًا",
+      "perYear": "سنويًا",
+      "unusedCredit": "يُخصم المتبقي من خطتك الحالية عند الدفع.",
+      "cancel": "إلغاء",
+      "continue": "المتابعة إلى الدفع",
+      "processing": "جارٍ المعالجة...",
+      "paymentsDisabled": "الدفع معطّل حاليًا."
     },
     "nav": {
       "sections": {
@@ -921,7 +922,21 @@
       "title": "لوحة التحكم",
       "searchPlaceholder": "ابحث في الأعضاء والجلسات...",
       "enterOffice": "دخول المكتب",
-      "notifications": "الإشعارات",
+      "notifications": {
+        "title": "الإشعارات",
+        "markAllRead": "تحديد الكل كمقروء",
+        "loading": "جاري التحميل...",
+        "loadError": "تعذر تحميل الإشعارات",
+        "empty": "لا توجد إشعارات"
+      },
+      "search": {
+        "placeholder": "بحث...",
+        "member": "عضو",
+        "recording": "تسجيل",
+        "loading": "جاري البحث...",
+        "error": "حدثت مشكلة",
+        "empty": "لا توجد نتائج"
+      },
       "toggleTheme": "تبديل المظهر الفاتح / الداكن",
       "openMenu": "فتح القائمة",
       "logout": "تسجيل الخروج",
@@ -946,6 +961,21 @@
         "frontend": "فرونت إند",
         "backend": "باك إند",
         "uiux": "UI/UX"
+      },
+      "cards": {
+        "attendance": "الحضور حسب التاريخ",
+        "review": "يحتاج إلى مراجعة",
+        "teams": "مقارنة الفرق",
+        "empty": "لا توجد بيانات حاليًا",
+        "status": {
+          "on_time": "في الموعد",
+          "late": "متأخر",
+          "absent": "غائب",
+          "excused": "غياب بعذر",
+          "partial": "حضور جزئي",
+          "cancelled": "ملغي",
+          "pending_review": "قيد المراجعة"
+        }
       },
       "kpi": {
         "presentNow": "الحاضرون الآن",
@@ -1067,9 +1097,6 @@
         "lounge": "الصالة",
         "phoneRoom": "غرفة المكالمات"
       },
-      "dialog": {
-        "error": "حدث خطأ أثناء إنشاء رابط الدخول. حاول مرة أخرى."
-      },
       "hint": "تحرّك بمفاتيح WASD أو بالنقر. اضغط Shift واسحب للتدوير، وحرّك العجلة للتكبير.",
       "tiles": {
         "you": "أنت",
@@ -1085,6 +1112,7 @@
       },
       "dialog": {
         "title": "إنشاء رابط وصول",
+        "error": "حدث خطأ أثناء إنشاء رابط الدخول. حاول مرة أخرى.",
         "description": "لا يحصل الضيوف أبدًا على هوية طالب أو مرشد.",
         "type": "النوع",
         "typePlaceholder": "النوع",
@@ -1127,79 +1155,31 @@
           "expiresPast": "لا يمكن أن يكون تاريخ الانتهاء في الماضي",
           "cap": "اختر بين 1 و100 شخص"
         }
-      },
-      "messages": {
-        "title": "الرسائل",
-        "subtitle": "القنوات والرسائل المباشرة",
-        "conversations": "المحادثات",
-        "channels": "القنوات",
-        "directMessages": "الرسائل المباشرة",
-        "channelNames": {
-          "general": "عام",
-          "frontend": "فرونت-إند",
-          "mentors": "المرشدين"
-        },
-        "writeMessage": "اكتب رسالة",
-        "send": "إرسال",
-        "empty": "لا توجد رسائل بعد. ابدأ المحادثة!",
-        "demo": {
-          "omarStandup": "مساء الخير جميعًا، الاستوديو أ مفتوح لاجتماع الـ standup.",
-          "saraWalking": "في الطريق، أمشي إليكم الآن",
-          "lailaOfficeHours": "ساعات مكتب الباك إند انتقلت إلى الصالة اليوم.",
-          "meAfterSession": "حسنًا، سآتي إليك بعد الجلسة",
-          "omarNotes": "ملاحظات الاجتماع في المستند المشترك.",
-          "saraMentors": "مكاتب المرشدين متاحة بعد السادسة مساءً.",
-          "lailaReview": "هل يمكن تأجيل المراجعة إلى السابعة مساءً؟",
-          "saraThanks": "شكرًا على الموافقة على رابط الضيف."
-        }
-      },
-      "people": {
-        "omar": {
-          "name": "عمر حداد",
-          "initials": "ع ح"
-        },
-        "sara": {
-          "name": "سارة نبيل",
-          "initials": "س ن"
-        },
-        "laila": {
-          "name": "ليلى منصور",
-          "initials": "ل م"
-        }
       }
     },
-    "people": {
-      "omar": {
-        "name": "عمر حداد",
-        "initials": "ع ح"
+    "messages": {
+      "title": "الرسائل",
+      "subtitle": "القنوات والرسائل المباشرة",
+      "conversations": "المحادثات",
+      "channels": "القنوات",
+      "directMessages": "الرسائل المباشرة",
+      "channelNames": {
+        "general": "عام",
+        "frontend": "فرونت-إند",
+        "mentors": "المرشدين"
       },
-      "laila": {
-        "name": "ليلى منصور",
-        "initials": "ل م"
-      },
-      "karim": {
-        "name": "كريم سعيد",
-        "initials": "ك س"
-      },
-      "nour": {
-        "name": "نور حسن",
-        "initials": "ن ح"
-      },
-      "ahmed": {
-        "name": "أحمد سروت",
-        "initials": "أ س"
-      },
-      "farida": {
-        "name": "فريدة علي",
-        "initials": "ف ع"
-      },
-      "hany": {
-        "name": "هاني فتحي",
-        "initials": "ه ف"
-      },
-      "dina": {
-        "name": "دينا فؤاد",
-        "initials": "د ف"
+      "writeMessage": "اكتب رسالة",
+      "send": "إرسال",
+      "empty": "لا توجد رسائل بعد. ابدأ المحادثة!",
+      "demo": {
+        "omarStandup": "مساء الخير جميعًا، الاستوديو أ مفتوح لاجتماع الـ standup.",
+        "saraWalking": "في الطريق، أمشي إليكم الآن",
+        "lailaOfficeHours": "ساعات مكتب الباك إند انتقلت إلى الصالة اليوم.",
+        "meAfterSession": "حسنًا، سآتي إليك بعد الجلسة",
+        "omarNotes": "ملاحظات الاجتماع في المستند المشترك.",
+        "saraMentors": "مكاتب المرشدين متاحة بعد السادسة مساءً.",
+        "lailaReview": "هل يمكن تأجيل المراجعة إلى السابعة مساءً؟",
+        "saraThanks": "شكرًا على الموافقة على رابط الضيف."
       }
     },
     "attendance": {
@@ -1225,40 +1205,30 @@
         "actions": "الإجراءات"
       },
       "teams": {
-        "frontend": "فرونت إند",
-        "backend": "باك إند",
+        "frontend": "الواجهة الأمامية",
+        "backend": "الواجهة الخلفية",
         "uiux": "تصميم UI/UX"
       },
       "roles": {
-        "mentor": "مشرف",
-        "student": "متدرب"
+        "mentor": "مرشد",
+        "student": "طالب"
       },
       "filters": {
         "date": "اختر التاريخ",
         "allTeams": "كل الفرق",
         "allRoles": "كل الأدوار",
-        "allStatuses": "كل الحالات"
+        "allStatuses": "كل الحالات",
+        "status": "تصفية حسب الحالة",
+        "team": "تصفية حسب الفريق",
+        "role": "تصفية حسب الدور"
       },
       "duration": {
         "hoursMinutes": "{hours} س {minutes} د"
       },
-      "teams": {
-        "frontend": "الواجهة الأمامية",
-        "backend": "الواجهة الخلفية",
-        "uiux": "تصميم UI/UX"
-      },
-      "status": {
-        "onTime": "في الموعد",
-        "late": "متأخر",
-        "absent": "غائب",
-        "partial": "حضور جزئي",
-        "excused": "غياب بعذر",
-        "pending": "قيد الانتظار"
-      },
-
       "csv": {
         "title": "ملف CSV جاهز",
         "description": "انسخ البيانات إلى جدول بيانات. تتم مراعاة صلاحياتك والمنطقة الزمنية الخاصة بك.",
+        "close": "إغلاق",
         "copy": "نسخ CSV",
         "headers": {
           "member": "العضو",
@@ -1268,264 +1238,145 @@
           "counted_lateness_min": "مدة التأخير (دقيقة)",
           "connected_min": "مدة الاتصال (دقيقة)",
           "disconnects": "مرات الانقطاع",
-          "status": "الحالة"
-        },
-        "open": "فتح",
-        "close": "إغلاق"
-      },
-      "people": {
-        "omar": {
-          "name": "عمر حداد",
-          "initials": "ع ح"
-        },
-        "sara": {
-          "name": "سارة نبيل",
-          "initials": "س ن"
-        },
-        "youssef": {
-          "name": "يوسف",
-          "initials": "يو"
-        },
-        "laila": {
-          "name": "ليلى منصور",
-          "initials": "ل م"
-        },
-        "karim": {
-          "name": "كريم سعيد",
-          "initials": "ك س"
-        },
-        "nour": {
-          "name": "نور حسن",
-          "initials": "ن ح"
-        },
-        "hany": {
-          "name": "هاني فتحي",
-          "initials": "ه ف"
-        },
-        "mariam": {
-          "name": "مريم",
-          "initials": "مر"
-        },
-        "ahmedSamir": {
-          "name": "أحمد سمير",
-          "initials": "أ س"
-        },
-        "farida": {
-          "name": "فريدة علي",
-          "initials": "ف ع"
-        },
-        "ziad": {
-          "name": "زياد",
-          "initials": "زي"
-        },
-        "salma": {
-          "name": "سلمى",
-          "initials": "سل"
-        },
-        "tamer": {
-          "name": "تامر",
-          "initials": "تم"
-        },
-        "dina": {
-          "name": "دينا فؤاد",
-          "initials": "د ف"
+          "status": "الحالة",
+          "copied": "تم النسخ"
         }
       },
-      "attendance": {
-        "title": "حضور اليوم",
-        "subtitle": "تابع حضور فريقك والالتزام بالمواعيد ونشاط الجلسات.",
-        "statuses": {
-          "onTime": "في الموعد",
-          "late": "متأخر",
-          "absent": "غائب",
-          "partial": "حضور جزئي",
-          "excused": "غياب بعذر",
-          "pending": "قيد المراجعة"
-        },
+      "empty": "لا توجد سجلات حضور.",
+      "adjust": "تعديل",
+      "exportCsv": "تصدير CSV",
+      "csvReady": "ملف CSV جاهز",
+      "csvDescription": "انسخ البيانات إلى جدول بيانات. تتم مراعاة صلاحياتك والمنطقة الزمنية.",
+      "copyCsv": "نسخ CSV",
+      "close": "إغلاق"
+    },
+    "schedules": {
+      "title": "الجداول",
+      "subtitle": "جلسات أسبوعية متكررة بتوقيت {timezone}. التغييرات تسري مستقبلًا، وتحتفظ التقارير السابقة بسياستها الأصلية.",
+      "new": "جدول جديد",
+      "holiday": "إجازة رسمية",
+      "grace": "سماح {minutes} دقائق",
+      "tabs": {
+        "everyone": "الجميع",
+        "mentors": "المرشدون",
+        "students": "الطلاب"
+      },
+      "days": {
+        "sat": "سبت",
+        "sun": "أحد",
+        "mon": "اثنين",
+        "tue": "ثلاثاء",
+        "wed": "أربعاء",
+        "thu": "خميس",
+        "fri": "جمعة"
+      },
+      "names": {
+        "frontendCohort": "دفعة الفرونت إند",
+        "backendCohort": "دفعة الباك إند",
+        "uxStudio": "استوديو UX/UI",
+        "eveningTrack": "المسار المسائي",
+        "officeHours": "ساعات المكتب",
+        "dataReview": "مراجعة البيانات",
+        "labReview": "مراجعة المعمل"
+      },
+      "dialog": {
+        "title": "جدول جديد",
+        "description": "يتكرر كل أسبوع حتى تغيّره.",
+        "target": "الأعضاء أو الفريق",
+        "targetPlaceholder": "الأعضاء أو الفريق",
+        "start": "البداية",
+        "end": "النهاية",
+        "grace": "فترة السماح (دقيقة)",
+        "timezone": "المنطقة الزمنية",
+        "timezonePlaceholder": "المنطقة الزمنية",
+        "days": "التكرار في",
+        "decrease": "إنقاص",
+        "increase": "زيادة",
+        "cancel": "إلغاء",
+        "create": "إنشاء الجدول",
+        "creating": "جارٍ الإنشاء...",
+        "validation": {
+          "target": "اختر لمن هذا الجدول",
+          "start": "اختر وقت البداية",
+          "end": "اختر وقت النهاية",
+          "grace": "فترة السماح يجب أن تكون بين 0 و 60 دقيقة",
+          "timezone": "اختر المنطقة الزمنية",
+          "days": "اختر يومًا واحدًا على الأقل",
+          "endAfterStart": "وقت النهاية يجب أن يكون بعد وقت البداية"
+        }
+      }
+    },
+    "reports": {
+      "title": "التقارير",
+      "description": "تابع الساعات المجدولة والحضور والالتزام بالمواعيد ووقت الاتصال.",
+      "periods": {
+        "daily": "يومي",
+        "weekly": "أسبوعي",
+        "monthly": "شهري"
+      },
+      "filters": {
+        "allTeams": "كل الفرق",
+        "allWorkspaces": "كل مساحات العمل",
+        "allRoles": "كل الأدوار"
+      },
+      "labels": {
+        "sat": "السبت",
+        "sun": "الأحد",
+        "mon": "الإثنين",
+        "tue": "الثلاثاء",
+        "wed": "الأربعاء",
+        "thu": "الخميس",
+        "fri": "الجمعة",
+        "week1": "الأسبوع الأول",
+        "week2": "الأسبوع الثاني",
+        "week3": "الأسبوع الثالث",
+        "week4": "الأسبوع الرابع",
+        "jan": "يناير",
+        "feb": "فبراير",
+        "mar": "مارس",
+        "apr": "أبريل",
+        "may": "مايو",
+        "jun": "يونيو",
+        "jul": "يوليو"
+      },
+      "hours": {
+        "title": "الساعات المجدولة مقابل ساعات الاتصال",
+        "scheduled": "الساعات المجدولة",
+        "connected": "ساعات الاتصال"
+      },
+      "punctuality": {
+        "title": "معدل الالتزام بالمواعيد"
+      },
+      "members": {
+        "title": "أداء الأعضاء",
         "columns": {
           "member": "العضو",
-          "team": "الفريق",
-          "scheduled": "الموعد المحدد",
-          "firstJoin": "أول انضمام",
-          "lateness": "مدة التأخير",
-          "connected": "مدة الاتصال",
-          "disconnects": "مرات الانقطاع",
-          "status": "الحالة",
-          "actions": "الإجراءات"
+          "role": "الدور",
+          "sessions": "الجلسات",
+          "punctuality": "الالتزام بالمواعيد",
+          "late": "مرات التأخير",
+          "connected": "وقت الاتصال",
+          "disconnects": "مرات الانقطاع"
         },
-        "teams": {
-          "frontend": "الواجهة الأمامية",
-          "backend": "الواجهة الخلفية",
-          "uiux": "تصميم UI/UX"
-        },
-        "roles": {
-          "mentor": "مرشد",
-          "student": "طالب"
-        },
-        "filters": {
-          "date": "اختر التاريخ",
-          "allTeams": "كل الفرق",
-          "allRoles": "كل الأدوار",
-          "allStatuses": "كل الحالات",
-          "status": "تصفية حسب الحالة",
-          "team": "تصفية حسب الفريق",
-          "role": "تصفية حسب الدور"
-        },
-        "duration": {
-          "hoursMinutes": "{hours} س {minutes} د"
-        },
-        "csv": {
-          "title": "ملف CSV جاهز",
-          "description": "انسخ البيانات إلى جدول بيانات. تتم مراعاة صلاحياتك والمنطقة الزمنية الخاصة بك.",
-          "close": "إغلاق",
-          "copy": "نسخ CSV",
-          "headers": {
-            "member": "العضو",
-            "team": "الفريق",
-            "scheduled_start": "موعد البداية",
-            "first_join": "أول انضمام",
-            "counted_lateness_min": "مدة التأخير (دقيقة)",
-            "connected_min": "مدة الاتصال (دقيقة)",
-            "disconnects": "مرات الانقطاع",
-            "status": "الحالة",
-            "copied": "تم النسخ"
-          },
-          "schedules": {
-            "title": "الجداول",
-            "subtitle": "جلسات أسبوعية متكررة بتوقيت {timezone}. التغييرات تسري مستقبلًا، وتحتفظ التقارير السابقة بسياستها الأصلية.",
-            "new": "جدول جديد",
-            "holiday": "إجازة رسمية",
-            "grace": "سماح {minutes} دقائق",
-            "tabs": {
-              "everyone": "الجميع",
-              "mentors": "المرشدون",
-              "students": "الطلاب"
-            },
-            "days": {
-              "sat": "سبت",
-              "sun": "أحد",
-              "mon": "اثنين",
-              "tue": "ثلاثاء",
-              "wed": "أربعاء",
-              "thu": "خميس",
-              "fri": "جمعة"
-            },
-            "names": {
-              "frontendCohort": "دفعة الفرونت إند",
-              "backendCohort": "دفعة الباك إند",
-              "uxStudio": "استوديو UX/UI",
-              "eveningTrack": "المسار المسائي",
-              "officeHours": "ساعات المكتب",
-              "dataReview": "مراجعة البيانات",
-              "labReview": "مراجعة المعمل"
-            },
-            "dialog": {
-              "title": "جدول جديد",
-              "description": "يتكرر كل أسبوع حتى تغيّره.",
-              "target": "الأعضاء أو الفريق",
-              "targetPlaceholder": "الأعضاء أو الفريق",
-              "start": "البداية",
-              "end": "النهاية",
-              "grace": "فترة السماح (دقيقة)",
-              "timezone": "المنطقة الزمنية",
-              "timezonePlaceholder": "المنطقة الزمنية",
-              "days": "التكرار في",
-              "decrease": "إنقاص",
-              "increase": "زيادة",
-              "cancel": "إلغاء",
-              "create": "إنشاء الجدول",
-              "creating": "جارٍ الإنشاء...",
-              "validation": {
-                "target": "اختر لمن هذا الجدول",
-                "start": "اختر وقت البداية",
-                "end": "اختر وقت النهاية",
-                "grace": "فترة السماح يجب أن تكون بين 0 و 60 دقيقة",
-                "timezone": "اختر المنطقة الزمنية",
-                "days": "اختر يومًا واحدًا على الأقل",
-                "endAfterStart": "وقت النهاية يجب أن يكون بعد وقت البداية"
-              }
-            }
-          },
-          "reports": {
-            "title": "التقارير",
-            "description": "تابع الساعات المجدولة والحضور والالتزام بالمواعيد ووقت الاتصال.",
-            "periods": {
-              "daily": "يومي",
-              "weekly": "أسبوعي",
-              "monthly": "شهري"
-            },
-            "filters": {
-              "allTeams": "كل الفرق",
-              "allWorkspaces": "كل مساحات العمل",
-              "allRoles": "كل الأدوار"
-            },
-            "labels": {
-              "sat": "السبت",
-              "sun": "الأحد",
-              "mon": "الإثنين",
-              "tue": "الثلاثاء",
-              "wed": "الأربعاء",
-              "thu": "الخميس",
-              "fri": "الجمعة",
-              "week1": "الأسبوع الأول",
-              "week2": "الأسبوع الثاني",
-              "week3": "الأسبوع الثالث",
-              "week4": "الأسبوع الرابع",
-              "jan": "يناير",
-              "feb": "فبراير",
-              "mar": "مارس",
-              "apr": "أبريل",
-              "may": "مايو",
-              "jun": "يونيو",
-              "jul": "يوليو"
-            },
-            "hours": {
-              "title": "الساعات المجدولة مقابل ساعات الاتصال",
-              "scheduled": "الساعات المجدولة",
-              "connected": "ساعات الاتصال"
-            },
-            "punctuality": {
-              "title": "معدل الالتزام بالمواعيد"
-            },
-            "members": {
-              "title": "أداء الأعضاء",
-              "columns": {
-                "member": "العضو",
-                "role": "الدور",
-                "sessions": "الجلسات",
-                "punctuality": "الالتزام بالمواعيد",
-                "late": "مرات التأخير",
-                "connected": "وقت الاتصال",
-                "disconnects": "مرات الانقطاع"
-              },
-              "empty": "لا يوجد أعضاء."
-            },
-            "roles": {
-              "mentor": "مشرف",
-              "student": "طالب"
-            },
-            "email": {
-              "button": "جدولة إرسال التقرير",
-              "title": "جدولة التقرير",
-              "description": "اختَر عدد مرات إرسال هذا التقرير.",
-              "frequency": "معدل التكرار",
-              "recipients": "البريد الإلكتروني",
-              "emailPlaceholder": "name@company.com",
-              "daily": "يومي",
-              "weekly": "أسبوعي",
-              "monthly": "شهري",
-              "close": "إلغاء",
-              "submit": "حفظ الجدولة"
-            }
-          }
-        },
-        "empty": "لا توجد سجلات حضور.",
-        "adjust": "تعديل",
-        "exportCsv": "تصدير CSV",
-        "csvReady": "ملف CSV جاهز",
-        "csvDescription": "انسخ البيانات إلى جدول بيانات. تتم مراعاة صلاحياتك والمنطقة الزمنية.",
-        "copyCsv": "نسخ CSV",
-        "close": "إغلاق"
+        "empty": "لا يوجد أعضاء."
+      },
+      "roles": {
+        "mentor": "مرشد",
+        "student": "طالب"
+      },
+      "email": {
+        "error": "تعذر جدولة إرسال التقرير. يرجى المحاولة مرة أخرى.",
+        "button": "جدولة إرسال التقرير",
+        "title": "جدولة التقرير",
+        "description": "اختر عدد مرات إرسال هذا التقرير.",
+        "frequency": "معدل التكرار",
+        "recipients": "البريد الإلكتروني",
+        "emailPlaceholder": "name@company.com",
+        "daily": "يومي",
+        "weekly": "أسبوعي",
+        "monthly": "شهري",
+        "close": "إلغاء",
+        "submit": "حفظ الجدولة"
       }
     },
     "members": {
@@ -1625,23 +1476,28 @@
         "cancel": "إلغاء",
         "create": "إنشاء الغرفة",
         "creating": "جارٍ الإنشاء...",
+        "nameRequired": "اكتب اسم الغرفة",
         "validation": {
           "nameMin": "اسم الغرفة يجب ألا يقل عن حرفين.",
           "nameMax": "اسم الغرفة يجب ألا يزيد عن 40 حرفًا.",
           "privacyRequired": "يرجى اختيار مستوى الخصوصية."
-        },
-        "nameRequired": "اكتبي اسم الأوضة"
+        }
       }
     },
     "recordings": {
       "title": "التسجيلات",
+      "subtitle": "إدارة التسجيلات وعمليات الرفع إلى Google Drive.",
       "description": "يتم رفع التسجيلات المكتملة إلى Google Drive تلقائيًا.",
       "columns": {
         "recording": "التسجيل",
         "host": "المضيف",
         "duration": "المدة",
         "size": "الحجم",
-        "upload": "الرفع"
+        "upload": "الرفع",
+        "emptyState": {
+          "title": "لا توجد تسجيلات",
+          "message": "لا توجد تسجيلات متاحة حتى الآن."
+        }
       },
       "units": {
         "min": "دقيقة",
@@ -1659,17 +1515,18 @@
       "retryInfo": "المحاولة {attempt} من {max}. إعادة المحاولة خلال {seconds} ثانية.",
       "actions": {
         "openInDrive": "فتح في Drive",
-        "retryUpload": "إعادة الرفع"
+        "retryUpload": "إعادة الرفع",
+        "retry": "إعادة المحاولة"
       },
       "errors": {
         "driveFull": "مساحة التخزين على Drive ممتلئة. أفرغ بعض المساحة ثم أعد المحاولة."
       },
-      "subtitle": "إدارة التسجيلات وعمليات الرفع إلى Google Drive.",
       "disconnectDialog": {
         "title": "قطع الاتصال بـ Google Drive؟",
         "description": "ستظل التسجيلات الجديدة في انتظار إعادة الاتصال. وستبقى الملفات التي تم رفعها بالفعل على Drive.",
         "cancel": "الاحتفاظ بالاتصال",
-        "confirm": "قطع الاتصال"
+        "confirm": "قطع الاتصال",
+        "keep": "الاحتفاظ بالاتصال"
       },
       "drive": {
         "connectedTitle": "Google Drive متصل",
@@ -1699,8 +1556,8 @@
         "status": "الحالة",
         "actions": "الإجراءات",
         "emptyState": {
-          "title": "لا توجد تسجيلات",
-          "message": "لا توجد تسجيلات متاحة حتى الآن."
+          "title": "لا توجد روابط وصول",
+          "message": "لا توجد روابط وصول متاحة حتى الآن."
         }
       },
       "types": {
@@ -1841,8 +1698,8 @@
         }
       },
       "empty": {
-        "title": "No Audit Logs Found",
-        "message": "There are no audit logs available yet."
+        "title": "لا توجد سجلات تدقيق",
+        "message": "لا توجد سجلات تدقيق متاحة حتى الآن."
       }
     },
     "billing": {
@@ -1914,7 +1771,6 @@
           }
         }
       },
-
       "links": {
         "dailyEmail": {
           "label": "ملخص البريد الإلكتروني اليومي",
@@ -1929,7 +1785,6 @@
           "desc": "كل تغيير، مع توضيح من أجراه وسببه"
         }
       },
-
       "member": {
         "security": "الأمان",
         "twoStep": "التحقق بخطوتين",
@@ -1953,7 +1808,6 @@
         "yourChoice": "حسب اختيارك",
         "error": "حدث خطأ ما"
       },
-
       "security": {
         "title": "المظهر والأمان",
         "toggles": {
@@ -1989,14 +1843,18 @@
         "gracePeriod": "يجب أن تكون فترة السماح صفرًا أو أكثر.",
         "heartbeatSec": "يجب ألا يقل الفاصل الزمني للتحديث عن ثانية واحدة.",
         "minimumAttendance": "يجب أن تكون نسبة الحد الأدنى للحضور بين 0 و100.",
-        "recordingRetention": "اكتبي يوم واحد على الأقل",
+        "recordingRetention": "اكتب يومًا واحدًا على الأقل",
         "name": "أدخل الاسم",
         "days": "أدخل يومًا واحدًا على الأقل"
       }
     },
     "mentorHome": {
-      "greeting": "مساء الخير، {{name}}",
-      "subtitle": "لديك {{sessionsCount}} جلسات اليوم و{{studentsCount}} طلاب في دفعة الواجهة الأمامية (Frontend).",
+      "greeting": {
+        "morning": "صباح الخير، {name}",
+        "afternoon": "طاب يومك، {name}",
+        "evening": "مساء الخير، {name}"
+      },
+      "subtitle": "لديك {sessions} جلسات اليوم و{students} طلاب في دفعة {cohort}.",
       "nextSession": {
         "nextIn": "جلستك القادمة بعد {minutes} دقيقة",
         "title": "{cohort}، {start} – {end}",
@@ -2028,79 +1886,26 @@
         "title": "طلاب يحتاجون إلى متابعة",
         "viewAll": "عرض الكل",
         "details": {
-          "lateTwice": "تأخرت {minutes} دقيقة مرتين هذا الأسبوع",
+          "lateTwice": "تأخر {minutes} دقيقة مرتين هذا الأسبوع",
           "belowMinimum": "نسبة الحضور {percent}%، أقل من الحد الأدنى",
-          "reviewRequest": "طلبت مراجعة حضور {date}"
+          "reviewRequest": "طلب مراجعة حضور {date}"
         },
         "chips": {
           "late": "متأخر",
           "belowMinimum": "أقل من الحد الأدنى",
           "underReview": "قيد المراجعة"
-        }
-      }
-    },
-    "PrefernceStudent": {
-      "attendance": {
-        "title": "إعدادات المؤسسة والحضور",
-        "name": "الاسم",
-        "timezone": "المنطقة الزمنية",
-        "minimumAttendance": "الحد الأدنى للحضور (%)",
-        "recordingRetention": "الاحتفاظ بالتسجيلات (بالأيام)",
-        "attendanceRetention": "الاحتفاظ ببيانات الحضور (بالأيام)"
-      },
-      "validation": {
-        "name": "أدخل اسمًا",
-        "days": "أدخل يومًا واحدًا على الأقل"
-      },
-      "links": {
-        "dailyEmail": {
-          "label": "ملخص البريد الإلكتروني اليومي",
-          "desc": "المستلمون ووقت الإرسال والتنبيهات"
         },
-        "account": {
-          "label": "حسابك",
-          "desc": "التحقق بخطوتين لحسابك الشخصي"
-        },
-        "auditLog": {
-          "label": "سجل المراجعة",
-          "desc": "كل تغيير، مع توضيح من أجراه وسببه"
+        "empty": "لا يوجد طلاب يحتاجون إلى متابعة",
+        "status": {
+          "late": "متأخر",
+          "absent": "غائب",
+          "pending_review": "قيد المراجعة"
         }
       },
-      "member": {
-        "security": "المظهر والأمان",
-        "twoStep": "التحقق بخطوتين",
-        "password": "كلمة المرور الحالية",
-        "rulesTitle": "قواعد {name}",
-        "minimum": "الحد الأدنى للحضور",
-        "breaks": "فترات الراحة",
-        "idle": "وقت عدم النشاط",
-        "recordings": "التسجيلات",
-        "allowed": "يمكنك بدء فترة راحة وإنهاؤها",
-        "notAllowed": "غير مسموح",
-        "tracked": "يتم تتبعه",
-        "notTracked": "لا يتم تتبعه",
-        "told": "يتم إشعارك عند بدء التسجيل",
-        "notTold": "بدون إشعار",
-        "required": "مطلوب",
-        "yourChoice": "حسب اختيارك",
-        "error": "حدث خطأ ما",
-        "title": "التفضيلات",
-        "subtitle": "حسابك والقواعد التي تحددها مؤسستك.",
-        "darkMode": "الوضع الداكن",
-        "darkModeDesc": "يتم حفظه على هذا الجهاز",
-        "twoStepDesc": "رمز يصلك في رسالة نصية بعد إدخال كلمة المرور عند تسجيل الدخول",
-        "confirm": "تأكيد",
-        "avatar": "الصورة الرمزية",
-        "avatarDesc": "شخصيتك في المكتب والقوائم والرسائل",
-        "devices": "الأجهزة المسجل الدخول منها",
-        "devicesDesc": "راجع الجلسات الأخرى وسجّل الخروج منها",
-        "thisDevice": "هذا الجهاز",
-        "signOut": "تسجيل الخروج",
-        "connected": "متصل",
-        "notConnected": "غير متصل",
-        "connect": "ربط",
-        "disconnect": "إلغاء الربط",
-        "calendarDesc": "جلساتك القادمة، تتم مزامنتها باستمرار مع تقويم Google الخاص بك باسم {name}."
+      "chips": {
+        "late": "متأخر",
+        "belowMinimum": "أقل من الحد الأدنى",
+        "underReview": "قيد المراجعة"
       }
     },
     "mySessions": {
@@ -2310,7 +2115,6 @@
         "reviewRoom": "غرفة المراجعة B"
       }
     },
-
     "studentAttendanceReview": {
       "title": "حضوري",
       "subtitle": "إذا بدت الحالة غير صحيحة، أرسل طلب مراجعة مع ذكر السبب ليصل إلى المسؤول.",
@@ -2376,6 +2180,70 @@
           "reasonMin": "يجب أن يحتوي السبب على 5 أحرف على الأقل.",
           "reasonMax": "يجب ألا يزيد السبب عن 300 حرف."
         }
+      }
+    },
+    "PrefernceStudent": {
+      "attendance": {
+        "title": "إعدادات المؤسسة والحضور",
+        "name": "الاسم",
+        "timezone": "المنطقة الزمنية",
+        "minimumAttendance": "الحد الأدنى للحضور (%)",
+        "recordingRetention": "الاحتفاظ بالتسجيلات (بالأيام)",
+        "attendanceRetention": "الاحتفاظ ببيانات الحضور (بالأيام)"
+      },
+      "validation": {
+        "name": "أدخل اسمًا",
+        "days": "أدخل يومًا واحدًا على الأقل"
+      },
+      "links": {
+        "dailyEmail": {
+          "label": "ملخص البريد الإلكتروني اليومي",
+          "desc": "المستلمون ووقت الإرسال والتنبيهات"
+        },
+        "account": {
+          "label": "حسابك",
+          "desc": "التحقق بخطوتين لحسابك الشخصي"
+        },
+        "auditLog": {
+          "label": "سجل المراجعة",
+          "desc": "كل تغيير، مع توضيح من أجراه وسببه"
+        }
+      },
+      "member": {
+        "security": "المظهر والأمان",
+        "twoStep": "التحقق بخطوتين",
+        "password": "كلمة المرور الحالية",
+        "rulesTitle": "قواعد {name}",
+        "minimum": "الحد الأدنى للحضور",
+        "breaks": "فترات الراحة",
+        "idle": "وقت عدم النشاط",
+        "recordings": "التسجيلات",
+        "allowed": "يمكنك بدء فترة راحة وإنهاؤها",
+        "notAllowed": "غير مسموح",
+        "tracked": "يتم تتبعه",
+        "notTracked": "لا يتم تتبعه",
+        "told": "يتم إشعارك عند بدء التسجيل",
+        "notTold": "بدون إشعار",
+        "required": "مطلوب",
+        "yourChoice": "حسب اختيارك",
+        "error": "حدث خطأ ما",
+        "title": "التفضيلات",
+        "subtitle": "حسابك والقواعد التي تحددها مؤسستك.",
+        "darkMode": "الوضع الداكن",
+        "darkModeDesc": "يتم حفظه على هذا الجهاز",
+        "twoStepDesc": "رمز يصلك في رسالة نصية بعد إدخال كلمة المرور عند تسجيل الدخول",
+        "confirm": "تأكيد",
+        "avatar": "الصورة الرمزية",
+        "avatarDesc": "شخصيتك في المكتب والقوائم والرسائل",
+        "devices": "الأجهزة المسجل الدخول منها",
+        "devicesDesc": "راجع الجلسات الأخرى وسجّل الخروج منها",
+        "thisDevice": "هذا الجهاز",
+        "signOut": "تسجيل الخروج",
+        "connected": "متصل",
+        "notConnected": "غير متصل",
+        "connect": "ربط",
+        "disconnect": "إلغاء الربط",
+        "calendarDesc": "جلساتك القادمة، تتم مزامنتها باستمرار مع تقويم Google الخاص بك باسم {name}."
       }
     }
   },

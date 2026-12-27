@@ -1,9 +1,17 @@
 import { useTranslations } from "next-intl";
 import KpiCard from "../molecules/KpiCard";
-import { KPI } from "../data/adminOverview";
+import type { AttendanceRecord } from "../api/overView";
 
-const KpiGrid = () => {
+interface Props {
+  today: AttendanceRecord[];
+  expected: number;
+  presentNow: number;
+}
+
+const KpiGrid = ({ today, expected, presentNow }: Props) => {
   const t = useTranslations("dashboard.overview.kpi");
+  const count = (status: string) =>
+    today.filter((r) => r.status === status).length;
 
   return (
     <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
@@ -11,33 +19,25 @@ const KpiGrid = () => {
         featured
         className="col-span-2"
         label={t("presentNow")}
-        value={KPI.presentNow}
-        hint={t("ofExpected", { expected: KPI.expected })}
+        value={presentNow}
+        hint={t("ofExpected", { expected })}
       />
-
-      <KpiCard
-        label={t("onTime")}
-        value={KPI.onTime}
-        hint={<span className="ds-text-success">▲ {KPI.onTimeChange}%</span>}
-      />
-
+      <KpiCard label={t("onTime")} value={count("on_time")} hint="" />
       <KpiCard
         label={t("late")}
         labelClassName="ds-text-warning"
-        value={KPI.late}
-        hint={<span className="ds-text-warning">▲ {KPI.lateChange}</span>}
+        value={count("late")}
+        hint=""
       />
-
       <KpiCard
         label={t("absent")}
         labelClassName="ds-text-danger"
-        value={KPI.absent}
+        value={count("absent")}
         hint={t("finalAfterWindow")}
       />
-
       <KpiCard
         label={t("pending")}
-        value={KPI.pending}
+        value={count("pending_review")}
         hint={t("needsDecision")}
       />
     </div>

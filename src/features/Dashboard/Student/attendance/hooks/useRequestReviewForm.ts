@@ -37,7 +37,7 @@ export const useRequestReviewForm = ({
     try {
       await onSubmitReview(values);
     } catch {
-      return; // keep the modal open, the alert shows the error
+      return;
     }
     form.reset();
     onClose();

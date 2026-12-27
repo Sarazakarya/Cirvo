@@ -1,13 +1,10 @@
 "use client";
-
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-
 import {
   blueCircle,
   Logo,
   Logo3D,
-  orangeCircle,
   pinkCircle,
   purpleCircle,
   skyCircle,

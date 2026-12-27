@@ -5,7 +5,7 @@ import type {
   NextSession,
   SessionStatus,
   TodaySession,
-} from "..//types/MentorHomeTypes";
+} from "../types/MentorHomeTypes";
 
 export const COHORT = "frontend";
 export const SESSIONS_TODAY = 2;

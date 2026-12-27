@@ -38,8 +38,6 @@ const fields = [
 
 const AttendancePolicyCard = ({ register, control, errors }: Props) => {
   const t = useTranslations("dashboard.preferences");
-
-  // القيم اللي جت من الباك، مش اللي بتتكتب دلوقتي
   const { defaultValues } = useFormState({ control });
 
   const visibleFields = fields.filter((field) => {

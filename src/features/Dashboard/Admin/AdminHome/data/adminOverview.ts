@@ -4,7 +4,7 @@ export const KPI = {
   expected: 14,
   presentNow: 11,
   onTime: 6,
-  onTimeChange: 6, // %
+  onTimeChange: 6, 
   late: 4,
   lateChange: 1,
   absent: 1,

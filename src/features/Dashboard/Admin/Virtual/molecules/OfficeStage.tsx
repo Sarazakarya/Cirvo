@@ -38,7 +38,6 @@ const OfficeStage = ({ office, onJoinRoom }: Props) => {
   const place = currentRoom?.name ?? "Open area";
   const name = user?.name ?? "...";
 
-  // Turn a map box into CSS percentages
   const boxStyle = (box: Box) => ({
     left: `${(box.x / map.width) * 100}%`,
     top: `${(box.y / map.height) * 100}%`,
@@ -111,7 +110,6 @@ const OfficeStage = ({ office, onJoinRoom }: Props) => {
             <div
               key={i}
               title={item.kind}
-              // some items may come without a size
               style={boxStyle({ ...item, w: item.w ?? 1, h: item.h ?? 1 })}
               className="absolute rounded-md bg-violet-600/80"
             />

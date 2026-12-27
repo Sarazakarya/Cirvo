@@ -10,6 +10,8 @@ import SearchBox from "../molecules/SearchBox";
 import NotificationBell from "../molecules/NotificationBell";
 import { SessionUser } from "../data/session";
 import MobileSidebar from "./MobileSidebar";
+import LocaleSwitcher from "@/shared/components/molecule/LocalSwitcher";
+import LocaleSwitcherContainer from "@/shared/components/molecule/LocaleSwitcherContainer";
 
 const DashboardTopbar = ({ user }: { user: SessionUser }) => {
   const t = useTranslations("dashboard.shell");
@@ -34,7 +36,11 @@ const DashboardTopbar = ({ user }: { user: SessionUser }) => {
       </div>
 
       <div className="ms-auto flex items-center gap-1.5 sm:gap-2">
-        <SearchBox className="hidden w-64 xl:block" />
+        <SearchBox
+          orgId={user.organizationId}
+          role={user.role}
+          className="hidden w-64 xl:block"
+        />
 
         <ButtonLink
           href={`/${user.role}/virtual-office`}
@@ -46,7 +52,8 @@ const DashboardTopbar = ({ user }: { user: SessionUser }) => {
           <span className="hidden sm:inline">{t("enterOffice")}</span>
         </ButtonLink>
 
-        <NotificationBell />
+        <LocaleSwitcherContainer />
+        <NotificationBell orgId={user.organizationId} />
         <TopbarUser user={user} onLogout={logout} isLoggingOut={isLoggingOut} />
       </div>
     </header>

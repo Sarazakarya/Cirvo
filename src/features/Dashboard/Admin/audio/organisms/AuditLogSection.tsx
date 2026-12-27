@@ -12,7 +12,7 @@ import useAuditLogs from "../hooks/useAuditLogs";
 import AuditLogTimelineItem from "../molecules/AuditLogTimelineItem";
 
 const PER_VIEW = 10;
-const VIEWS_PER_API_PAGE = 5; // الباك بيرجع 50 في الصفحة
+const VIEWS_PER_API_PAGE = 5;
 
 const AuditLogSection = ({ orgId }: { orgId: string }) => {
   const t = useTranslations("dashboard.auditLog");

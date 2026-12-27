@@ -1,6 +1,4 @@
 import { z } from "zod";
-
-// The messages come from the translation files, so we pass "t" in
 export type Translate = (key: string) => string;
 
 export const createScheduleSchema = (t: Translate) =>

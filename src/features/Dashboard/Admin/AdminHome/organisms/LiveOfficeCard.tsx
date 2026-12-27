@@ -1,40 +1,39 @@
+"use client";
+
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button";
 import Panel from "../atoms/Panel";
-import PanelHeader from "../molecules/PanelHeader";
-import { LIVE_USERS } from "../data/adminOverview";
 import LiveUserRow from "../molecules/LiveUserRow";
+import type { PresenceResponse } from "../types/overView";
 
-const LiveOfficeCard = () => {
+const LiveOfficeCard = ({ users }: { users: PresenceResponse["data"] }) => {
   const t = useTranslations("dashboard.overview.live");
-  const tp = useTranslations("dashboard.people");
 
   return (
     <Panel className="space-y-5">
-      <PanelHeader
-        title={t("title")}
-        action={
-          <Button
-            asChild
-            variant="link"
-            size="sm"
-            className="ds-text-xs ds-text-brand h-auto p-0 font-medium"
-          >
-            <Link href="/admin/virtual-office">{t("enterOffice")}</Link>
-          </Button>
-        }
-      />
+      <div className="flex justify-between gap-3">
+        <h2 className="ds-text-primary font-bold">{t("title")}</h2>
+        <Link
+          href="/admin/virtual-office"
+          className="ds-text-xs ds-text-brand font-medium"
+        >
+          {t("enterOffice")}
+        </Link>
+      </div>
 
-      <ul className="space-y-4">
-        {LIVE_USERS.map((user) => (
+      {users.length === 0 && <p className="ds-text-xs ds-text-secondary">—</p>}
+
+      <ul className="max-h-64 space-y-4 overflow-y-auto">
+        {users.map((u) => (
           <LiveUserRow
-            key={user.person}
-            name={tp(`${user.person}.name`)}
-            initials={tp(`${user.person}.initials`)}
-            colorClass={user.color}
-            place={`${t(`places.${user.place}`)} · ${t(`states.${user.state}`)}`}
-            busy={user.state === "conversation"}
+            key={u.membership.id}
+            name={u.membership.name}
+            initials={u.membership.name.trim().slice(0, 2).toUpperCase()}
+            colorClass="bg-primary"
+            place={[u.place?.room?.name, u.place?.status ?? u.presence]
+              .filter(Boolean)
+              .join(" · ")}
+            busy={!!u.place?.in_conversation}
           />
         ))}
       </ul>

@@ -3,14 +3,15 @@
 import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useTranslations } from "next-intl";
-
+import { useMutation } from "@tanstack/react-query";
+import { useLocale, useTranslations } from "next-intl";
+import { isAxiosError } from "axios";
+import { useAlert } from "@/shared/hooks/useAlert";
+import { postContact } from "../api/postContact";
 import {
   createContactSchema,
   type ContactFormValues,
 } from "../schemas/contactSchema";
-
-import { useAlert } from "@/shared/hooks/useAlert";
 
 interface UseContactFormOptions {
   onSuccess?: () => void;
@@ -19,18 +20,10 @@ interface UseContactFormOptions {
 const useContactForm = (options?: UseContactFormOptions) => {
   const { showAlert } = useAlert();
   const t = useTranslations("contact.form");
-
+  const locale = useLocale();
   const schema = useMemo(() => createContactSchema(t), [t]);
 
-  const {
-    register,
-    control,
-    watch,
-    setValue,
-    handleSubmit,
-    reset,
-    formState: { errors, isSubmitting, isSubmitSuccessful },
-  } = useForm<ContactFormValues>({
+  const form = useForm<ContactFormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
       name: "",
@@ -43,27 +36,45 @@ const useContactForm = (options?: UseContactFormOptions) => {
     mode: "onTouched",
   });
 
-  const onSubmit = async (values: ContactFormValues) => {
-    console.log(values);
+  const mutation = useMutation({
+    mutationFn: (v: ContactFormValues) =>
+      postContact({
+        name: v.name,
+        organization: v.organization,
+        email: v.email,
+        phone: v.phone.replace(/[\s-]/g, ""),
+        team_size: v.teamSize,
+        message: v.message,
+        locale: locale === "ar" ? "ar" : "en",
+      }),
+    onSuccess: () => {
+      showAlert("success", t("successMessage"));
+      form.reset();
+      options?.onSuccess?.();
+    },
+    onError: (error) => {
+      const message = isAxiosError<{ message?: string }>(error)
+        ? error.response?.data?.message
+        : undefined;
 
-    await new Promise((resolve) => setTimeout(resolve, 600));
-
-    showAlert("success", t("successMessage"));
-
-    reset();
-    options?.onSuccess?.();
-  };
+      showAlert(
+        "error",
+        message ??
+          (locale === "ar" ? "الرسالة متبعتتش" : "Your message was not sent."),
+      );
+    },
+  });
 
   return {
-    register,
-    control,
-    watch,
-    setValue,
-    handleSubmit,
-    errors,
-    isSubmitting,
-    onSubmit,
-    isSubmitSuccessful,
+    register: form.register,
+    control: form.control,
+    watch: form.watch,
+    setValue: form.setValue,
+    handleSubmit: form.handleSubmit,
+    errors: form.formState.errors,
+    isSubmitting: mutation.isPending,
+    isSubmitSuccessful: mutation.isSuccess,
+    onSubmit: (values: ContactFormValues) => mutation.mutate(values),
   };
 };
 
