@@ -6,5 +6,5 @@ export interface SessionUser {
   role: Role;
   workspace: string;
   timezone: string;
-  organizationId: string;
+  organizationId?: string;
 }
