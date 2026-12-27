@@ -1,5 +1,4 @@
 import { Card, CardContent } from "@/components/ui/card";
-
 import Title from "@/shared/components/atoms/Title";
 import Text from "@/shared/components/atoms/Text";
 
@@ -30,7 +29,7 @@ const StudentHomeKpiCard = ({
         <Text
           size="xs"
           variant={featured ? undefined : "secondary"}
-          className={featured ? "font-medium text-white/75" : "font-medium"}
+          className={featured ? "!text-white font-medium" : "font-medium"}
         >
           {label}
         </Text>
@@ -40,7 +39,7 @@ const StudentHomeKpiCard = ({
           size="2xl"
           variant={featured ? undefined : "primary"}
           className={`mt-2 font-bold tracking-tight ${
-            featured ? "text-white" : ""
+            featured ? "!text-white" : ""
           }`}
         >
           {value}
@@ -51,7 +50,7 @@ const StudentHomeKpiCard = ({
             size="xs"
             className={`mt-1.5 text-[11px] ${
               featured
-                ? "text-white/75"
+                ? "!text-white/75"
                 : (descriptionClassName ?? "ds-text-secondary")
             }`}
           >

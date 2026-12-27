@@ -2063,7 +2063,8 @@
         "status": {
           "done": "Done",
           "next": "Next"
-        }
+        },
+        "empty": "No sessions scheduled for today"
       },
       "chips": {
         "late": "Late",

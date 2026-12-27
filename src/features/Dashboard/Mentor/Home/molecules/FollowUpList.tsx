@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -25,15 +26,19 @@ const FollowUpList = ({ orgId }: { orgId: string }) => {
 
   const from = new Date();
   from.setDate(from.getDate() - 13);
+
   const to = toYMD(new Date());
 
   const { data, isError } = useApiQuery({
     queryKey: ["follow-ups", orgId, to],
     queryFn: () =>
-      apiClient.get<{ data: AttendanceRecord[] }>(`/orgs/${orgId}/attendance`, {
-        from: toYMD(from),
-        to,
-      }),
+      apiClient.get<{ data: AttendanceRecord[] }>(
+        `/orgs/${orgId}/attendance`,
+        {
+          from: toYMD(from),
+          to,
+        },
+      ),
   });
 
   const items = (data?.data ?? [])
@@ -51,6 +56,7 @@ const FollowUpList = ({ orgId }: { orgId: string }) => {
         <Title as="h3" size="sm" variant="primary" className="font-semibold">
           {t("title")}
         </Title>
+
         <Link
           href="/mentor/student-attendance"
           className="ds-text-xs ds-text-brand font-medium hover:underline"
@@ -59,10 +65,10 @@ const FollowUpList = ({ orgId }: { orgId: string }) => {
         </Link>
       </div>
 
-      {!data && !isError ? (
-        <div className="h-24 animate-pulse rounded-xl bg-slate-200 dark:bg-slate-700" />
-      ) : items.length === 0 ? (
-        <p className="ds-text-xs ds-text-secondary">{t("empty")}</p>
+      {items.length === 0 || isError ? (
+        <p className="ds-text-xs ds-text-secondary text-center">
+          {t("empty")}
+        </p>
       ) : (
         <ul className="divide-y divide-border">
           {items.map((r) => (
@@ -74,10 +80,12 @@ const FollowUpList = ({ orgId }: { orgId: string }) => {
                 <span className="flex size-8 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
                   {r.membership.name.charAt(0)}
                 </span>
+
                 <span>
                   <span className="ds-text-sm ds-text-primary block">
                     {r.membership.name}
                   </span>
+
                   <span className="ds-text-xs ds-text-secondary block">
                     {formatDate(`${r.local_date}T00:00:00`, locale, {
                       month: "short",
@@ -86,6 +94,7 @@ const FollowUpList = ({ orgId }: { orgId: string }) => {
                   </span>
                 </span>
               </span>
+
               <span className="ds-text-xs ds-text-secondary rounded-full border border-border px-2 py-1">
                 {t(`status.${r.status}`)}
               </span>

@@ -3,8 +3,17 @@ import { LogOut } from "lucide-react";
 import { useTranslations } from "next-intl";
 import InitialsAvatar from "../atoms/InitialsAvatar";
 import { SessionUser } from "../data/session";
+import { Button } from "@/components/ui/button";
 
-const SidebarUser = ({ user }: { user: SessionUser }) => {
+const SidebarUser = ({
+  user,
+  onLogout,
+  isLoggingOut,
+}: {
+  user: SessionUser;
+  onLogout: () => void;
+  isLoggingOut: boolean;
+}) => {
   const t = useTranslations("dashboard.shell");
 
   return (
@@ -24,13 +33,18 @@ const SidebarUser = ({ user }: { user: SessionUser }) => {
         </p>
       </div>
 
-      <Link
-        href="/sign-in"
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        onClick={onLogout}
+        disabled={isLoggingOut}
         aria-label={t("logout")}
-        className="ds-text-secondary hover:text-foreground rounded-md p-1.5"
+        title={t("logout")}
+        className="ds-text-secondary size-9 rounded-lg hover:bg-muted"
       >
-        <LogOut className="size-4 rtl:-scale-x-100" />
-      </Link>
+        <LogOut className="size-4" />
+      </Button>
     </div>
   );
 };

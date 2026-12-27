@@ -7,6 +7,8 @@ import SidebarUser from "../molecules/SidebarUser";
 import DriveStatusCard from "../molecules/DriveStatusCard";
 import Logo from "../atoms/Logo";
 import { NAV_BY_ROLE } from "../config/navigation";
+import TopbarUser from "../molecules/TopbarUser";
+import { useLogout } from "@/features/auth/hooks/useLogout";
 
 interface Props {
   user: SessionUser;
@@ -15,6 +17,7 @@ interface Props {
 }
 
 const SidebarContent = ({ user, role, onNavigate }: Props) => {
+    const { logout, isLoggingOut } = useLogout();
   const t = useTranslations("dashboard");
   const tNav = useTranslations("nav");
   const activeRole = role ?? user.role;
@@ -66,7 +69,7 @@ const SidebarContent = ({ user, role, onNavigate }: Props) => {
       </nav>
 
       <DriveStatusCard workspace={user.workspace} />
-      <SidebarUser user={user} />
+    <SidebarUser user={user} onLogout={logout} isLoggingOut={isLoggingOut} />
     </div>
   );
 };
