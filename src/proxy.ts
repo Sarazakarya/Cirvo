@@ -26,9 +26,7 @@ async function getRole(req: NextRequest) {
     if (!res.ok) return undefined;
 
     const { data } = await res.json();
-    const memberships = data.memberships ?? [];
-
-    const active = memberships.filter(
+    const active = (data.memberships ?? []).filter(
       (m: { status: string }) => m.status === "active",
     );
     const orgId = req.cookies.get("orgId")?.value;
@@ -37,8 +35,10 @@ async function getRole(req: NextRequest) {
         (m: { organization: { id: string } }) => m.organization.id === orgId,
       ) ?? active[0];
 
-    return membership?.role as string | undefined;
-  } catch (error) {
+    // أدمن المنصة ملوش شركة
+    if (membership) return membership.role as string;
+    return data.is_platform_admin ? "platform" : undefined;
+  } catch {
     return undefined;
   }
 }

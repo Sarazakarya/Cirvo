@@ -24,10 +24,7 @@ const useSignInForm = () => {
     formState: { errors },
   } = useForm<SignInValues>({
     resolver: zodResolver(SignInSchema),
-    defaultValues: {
-      phone: "",
-      password: "",
-    },
+    defaultValues: { phone: "", password: "" },
   });
 
   const { isPending, mutate } = useApiMutation<LoginPayload, LoginResponse>({
@@ -42,8 +39,14 @@ const useSignInForm = () => {
 
         showAlert("success", t("loginSuccess"));
 
-        const role = response.data.memberships?.[0]?.role;
-        router.replace(role ? `/${role}` : "/admin");
+        const data = response.data as typeof response.data & {
+          is_platform_admin?: boolean;
+        };
+        const role = data.memberships?.[0]?.role;
+
+        if (role) router.replace(`/${role}`);
+        else if (data.is_platform_admin) router.replace("/platform");
+        else router.replace("/");
       },
       onError: (error) => {
         const message = isAxiosError<ApiErrorResponse>(error)
@@ -55,11 +58,9 @@ const useSignInForm = () => {
   });
 
   const onSubmit = (values: SignInValues) => {
-    mutate({
-      phone: values.phone,
-      password: values.password,
-    });
+    mutate({ phone: values.phone, password: values.password });
   };
+
   return {
     register,
     handleSubmit,

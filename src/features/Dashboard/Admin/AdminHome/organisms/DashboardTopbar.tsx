@@ -1,6 +1,6 @@
 "use client";
 
-import { DoorOpen } from "lucide-react";
+import { Building2, DoorOpen } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import ButtonLink from "@/shared/components/atoms/ButtonLink";
 import { useLogout } from "@/features/auth/hooks/useLogout";
@@ -10,7 +10,6 @@ import SearchBox from "../molecules/SearchBox";
 import NotificationBell from "../molecules/NotificationBell";
 import { SessionUser } from "../data/session";
 import MobileSidebar from "./MobileSidebar";
-import LocaleSwitcher from "@/shared/components/molecule/LocalSwitcher";
 import LocaleSwitcherContainer from "@/shared/components/molecule/LocaleSwitcherContainer";
 
 const DashboardTopbar = ({ user }: { user: SessionUser }) => {
@@ -41,6 +40,20 @@ const DashboardTopbar = ({ user }: { user: SessionUser }) => {
           role={user.role}
           className="hidden w-64 xl:block"
         />
+
+        {user.isPlatformAdmin && (
+          <ButtonLink
+            href="/platform"
+            variant="outline"
+            size="lg"
+            className="rounded-lg px-3"
+          >
+            <Building2 className="size-4" />
+            <span className="hidden sm:inline">
+              {locale === "ar" ? "طلبات التسجيل" : "Sign-up requests"}
+            </span>
+          </ButtonLink>
+        )}
 
         <ButtonLink
           href={`/${user.role}/virtual-office`}

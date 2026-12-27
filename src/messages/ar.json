@@ -2247,6 +2247,29 @@
       }
     }
   },
+  "platform": {
+    "brand": "Cirvo",
+    "panel": "لوحة المنصة",
+    "logout": "تسجيل الخروج",
+    "pages": {
+      "pending": "طلبات التسجيل",
+      "active": "الشركات النشطة",
+      "suspended": "الموقوفة",
+      "rejected": "المرفوضة"
+    },
+    "actions": {
+      "approve": "موافقة",
+      "reject": "رفض",
+      "suspend": "إيقاف",
+      "reactivate": "إعادة تفعيل"
+    },
+    "count": "عدد الشركات: {count}",
+    "empty": "مفيش شركات هنا",
+    "loadError": "مقدرناش نحمّل البيانات",
+    "reason": "اكتب السبب",
+    "success": "تم",
+    "failed": "العملية فشلت"
+  },
   "common": {
     "loginSuccess": "تم تسجيل الدخول بنجاح!",
     "loginError": "رقم الهاتف أو كلمة المرور غير صحيحة."

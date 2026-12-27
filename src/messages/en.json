@@ -2346,6 +2346,29 @@
       }
     }
   },
+  "platform": {
+    "brand": "Cirvo",
+    "panel": "Platform panel",
+    "logout": "Log out",
+    "pages": {
+      "pending": "Sign-up requests",
+      "active": "Active companies",
+      "suspended": "Suspended",
+      "rejected": "Rejected"
+    },
+    "actions": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "suspend": "Suspend",
+      "reactivate": "Reactivate"
+    },
+    "count": "{count} companies",
+    "empty": "No companies here",
+    "loadError": "Could not load data",
+    "reason": "Enter the reason",
+    "success": "Done",
+    "failed": "Action failed"
+  },
 
   "common": {
     "loginSuccess": "Login successful!",

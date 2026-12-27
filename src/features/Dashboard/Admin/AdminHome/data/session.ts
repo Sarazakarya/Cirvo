@@ -7,4 +7,5 @@ export interface SessionUser {
   workspace: string;
   timezone: string;
   organizationId?: string;
+  isPlatformAdmin?: boolean;
 }

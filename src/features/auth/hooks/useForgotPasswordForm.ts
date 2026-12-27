@@ -42,10 +42,10 @@ const useForgotPasswordForm = () => {
     mutationFn: (data) => postForgotPasswordCode({ data }),
     options: {
       onSuccess: (response, variables) => {
-        showAlert("success", response?.message ?? t("codeSent"));
         router.push(
-          `/reset-password?phone=${encodeURIComponent(variables.phone)}`
+          `/reset-password?phone=${encodeURIComponent(variables.phone)}`,
         );
+        showAlert("success", response?.message ?? t("codeSent"));
       },
       onError: (error) => {
         const message = isAxiosError<ApiErrorResponse>(error)
