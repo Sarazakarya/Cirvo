@@ -16,10 +16,21 @@ const nextConfig: NextConfig = {
     },
   },
   async rewrites() {
-    const backend = "https://web-production-80f2e45c.up.railway.app";
+    const backend = process.env.BACKEND_URL?.replace(/\/$/, "");
+
+    if (!backend) {
+      throw new Error("BACKEND_URL is not defined");
+    }
+
     return [
-      { source: "/api/v1/:path*", destination: `${backend}/api/v1/:path*` },
-      { source: "/sanctum/:path*", destination: `${backend}/sanctum/:path*` },
+      {
+        source: "/api/:path*",
+        destination: `${backend}/api/:path*`,
+      },
+      {
+        source: "/sanctum/:path*",
+        destination: `${backend}/sanctum/:path*`,
+      },
     ];
   },
 };

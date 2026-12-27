@@ -1,5 +1,5 @@
 export const ENV = {
-  API_URL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1",
+  API_URL: process.env.NEXT_PUBLIC_API_URL || "/api/v1",
   API_TIMEOUT: Number(process.env.NEXT_PUBLIC_API_TIMEOUT || 30000),
   APP_NAME: process.env.NEXT_PUBLIC_APP_NAME || "Cirvo",
   APP_VERSION: process.env.NEXT_PUBLIC_APP_VERSION || "v1.0",
