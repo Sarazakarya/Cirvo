@@ -41,13 +41,13 @@ export function ResetPasswordForm() {
             control={control}
             render={({ field }) => (
               <InputOTP
-                maxLength={4}
+                maxLength={6}
                 value={field.value}
                 onChange={field.onChange}
                 onBlur={field.onBlur}
               >
                 <InputOTPGroup className="gap-3">
-                  {[0, 1, 2, 3].map((index) => (
+                  {[0, 1, 2, 3,4,5].map((index) => (
                     <InputOTPSlot
                       key={index}
                       index={index}
