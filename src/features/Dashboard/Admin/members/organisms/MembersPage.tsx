@@ -11,6 +11,7 @@ export default function MembersPage({ orgId }: { orgId: string }) {
   const {
     members,
     isPending,
+    isInviting,
     isError,
     refetch,
     dialogOpen,
@@ -35,6 +36,7 @@ export default function MembersPage({ orgId }: { orgId: string }) {
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         onSubmit={handleInvite}
+        isSubmitting={isInviting}
       />
     </div>
   );

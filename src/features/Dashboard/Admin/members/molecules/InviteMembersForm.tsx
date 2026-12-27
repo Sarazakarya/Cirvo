@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -18,9 +17,14 @@ import Text from "@/shared/components/atoms/Text";
 interface Props {
   onSubmit: (values: InviteMembersValues) => void;
   onCancel: () => void;
+  isSubmitting?: boolean;
 }
 
-export default function InviteMembersForm({ onSubmit, onCancel }: Props) {
+export default function InviteMembersForm({
+  onSubmit,
+  onCancel,
+  isSubmitting = false,
+}: Props) {
   const t = useTranslations("dashboard.members.invite");
 
   const [phones, setPhones] = useState("");
@@ -29,6 +33,7 @@ export default function InviteMembersForm({ onSubmit, onCancel }: Props) {
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (isSubmitting) return;
 
     const phoneNumbers = phones
       .split(/[\n,;]+/)
@@ -55,6 +60,7 @@ export default function InviteMembersForm({ onSubmit, onCancel }: Props) {
           placeholder={t("phonePlaceholder")}
           rows={4}
           required
+          disabled={isSubmitting}
           className="flex w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm outline-none transition focus:border-[#6254e7] focus:ring-2 focus:ring-[#6254e7]/15"
         />
 
@@ -70,6 +76,7 @@ export default function InviteMembersForm({ onSubmit, onCancel }: Props) {
           <Select
             value={team}
             onValueChange={(value) => setTeam(value ?? "Frontend")}
+            disabled={isSubmitting}
           >
             <SelectTrigger className="h-11 rounded-xl bg-white">
               <SelectValue />
@@ -92,6 +99,7 @@ export default function InviteMembersForm({ onSubmit, onCancel }: Props) {
             onValueChange={(value) =>
               setRole((value ?? "student") as MemberRole)
             }
+            disabled={isSubmitting}
           >
             <SelectTrigger className="h-11 rounded-xl bg-white">
               <SelectValue />
@@ -105,12 +113,18 @@ export default function InviteMembersForm({ onSubmit, onCancel }: Props) {
       </div>
 
       <div className="flex justify-end gap-3 pt-2">
-        <Button type="button" variant="outline" onClick={onCancel}>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={onCancel}
+          disabled={isSubmitting}
+        >
           {t("cancel")}
         </Button>
 
         <Button
           type="submit"
+          disabled={isSubmitting}
           className="bg-gradient-to-r from-[#7E68FF] via-[#1AA5D3] to-[#2F8BFF] text-white hover:opacity-90"
         >
           {t("send")}

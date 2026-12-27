@@ -3,10 +3,25 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { isAxiosError } from "axios";
 import { useAlert } from "@/shared/hooks/useAlert";
 import { useApiMutation } from "@/shared/hooks/useApiMutation";
+import type { ApiErrorResponse } from "@/shared/types/api-error-response";
 import type { InviteMembersValues, Member } from "../types/member";
 import { getMembers, inviteMember, type ApiMember } from "../api/members";
+
+type ValidationErrorResponse = ApiErrorResponse & {
+  errors?: Record<string, string[]>;
+};
+
+const getApiErrorMessage = (error: unknown): string | undefined => {
+  if (!isAxiosError<ValidationErrorResponse>(error)) return undefined;
+  const data = error.response?.data;
+  const firstFieldError = data?.errors
+    ? Object.values(data.errors).flat()[0]
+    : undefined;
+  return firstFieldError ?? data?.message;
+};
 
 const STATUS: Record<ApiMember["status"], Member["status"]> = {
   invited: "pending",
@@ -45,7 +60,7 @@ export function useMembers(orgId: string) {
 
   const { mutate: invite, isPending: isInviting } = useApiMutation<
     InviteMembersValues,
-    { sent: number; failed: number }
+    { sent: number; failed: number; errorMessage?: string }
   >({
     mutationFn: async (values) => {
       const results = await Promise.allSettled(
@@ -58,13 +73,21 @@ export function useMembers(orgId: string) {
         ),
       );
 
+      const rejected = results.find(
+        (result): result is PromiseRejectedResult =>
+          result.status === "rejected",
+      );
+
       return {
         sent: results.filter((result) => result.status === "fulfilled").length,
         failed: results.filter((result) => result.status === "rejected").length,
+        errorMessage: rejected
+          ? getApiErrorMessage(rejected.reason)
+          : undefined,
       };
     },
     options: {
-      onSuccess: async ({ sent, failed }) => {
+      onSuccess: async ({ sent, failed, errorMessage }) => {
         await queryClient.invalidateQueries({
           queryKey: ["members", orgId],
         });
@@ -72,7 +95,8 @@ export function useMembers(orgId: string) {
         if (failed > 0) {
           showAlert(
             "error",
-            `Failed to invite ${failed} out of ${sent + failed} members`,
+            errorMessage ??
+              `Failed to invite ${failed} out of ${sent + failed} members`,
           );
           return;
         }
@@ -80,8 +104,8 @@ export function useMembers(orgId: string) {
         setDialogOpen(false);
         showAlert("success", t("invite.success", { count: sent }));
       },
-      onError: () => {
-        showAlert("error", t("invite.error"));
+      onError: (error) => {
+        showAlert("error", getApiErrorMessage(error) ?? t("invite.error"));
       },
     },
   });
