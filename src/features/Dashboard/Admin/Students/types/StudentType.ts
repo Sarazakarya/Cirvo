@@ -1,3 +1,4 @@
+
 export type CohortFilter = string;
 
 export type StudentStatus =
@@ -48,7 +49,7 @@ export type ApiStudent = {
     id: string;
     name: string;
   }[];
-  mentors?: string | null;
+  mentors?: unknown;
   last_seen_at: string | null;
   created_at: string;
 };
