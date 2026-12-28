@@ -35,7 +35,7 @@ const StudentHomeSection = ({ name, orgId }: Props) => {
   }
 
   if (isError) {
-    return <EmptyState/>
+    return <EmptyState />;
   }
 
   return (

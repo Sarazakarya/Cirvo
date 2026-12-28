@@ -1,26 +1,11 @@
 import apiClient from "@/services/ApiClient";
 import { addDays, toYMD } from "@/shared/utils/data";
-
-export type Session = {
-  scheduled_session_id: string;
-  schedule_name: string;
-  local_date: string;
-  starts_at: string;
-  ends_at: string;
-};
-
-export type Rec = {
-  id: string;
-  room_name: string;
-  duration_seconds: number | null;
-  drive_url: string | null;
-};
-
-export type Chat = {
-  kind: string;
-  other: { name: string; role: string } | null;
-  last_message: { body: string; created_at: string } | null;
-};
+import {
+  AttendanceDashboard,
+  Chat,
+  Rec,
+  Session,
+} from "../types/StudentHomeType";
 
 export const getSessions = (orgId: string) =>
   apiClient.get<{ data: Session[] }>(`/orgs/${orgId}/attendance`, {
@@ -33,3 +18,12 @@ export const getRecordings = (orgId: string) =>
 
 export const getChats = (orgId: string) =>
   apiClient.get<{ data: Chat[] }>(`/orgs/${orgId}/conversations`);
+
+export const getAttendanceDashboard = (orgId: string) =>
+  apiClient.get<{ data: AttendanceDashboard }>(
+    `/orgs/${orgId}/attendance/dashboard`,
+    {
+      from: toYMD(addDays(new Date(), -30)),
+      to: toYMD(new Date()),
+    },
+  );

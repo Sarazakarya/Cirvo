@@ -1,10 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-
 import StudentHomeKpiCard from "./StudentHomeKpiCard";
 
-interface StudentHomeKpisProps {
+export interface StudentHomeKpisProps {
   attendanceRate: number;
   timesLate: number;
   connectedHours: number;
