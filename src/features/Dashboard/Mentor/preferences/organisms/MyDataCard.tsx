@@ -25,9 +25,16 @@ const MyDataCard = () => {
 
       {d.confirming ? (
         <div className="space-y-3">
+          <input
+            type="text"
+            autoComplete="username"
+            className="hidden"
+            readOnly
+            tabIndex={-1}
+          />
           <Input
             type="password"
-            autoComplete="current-password"
+            autoComplete="new-password"
             value={d.password}
             onChange={(e) => d.setPassword(e.target.value)}
             placeholder={t("password")}

@@ -24,22 +24,34 @@ const TwoStepCard = ({ required }: { required: boolean }) => {
           {locked ? (
             <p className="ds-text-sm ds-text-secondary">{t("locked")}</p>
           ) : (
-            <>
+            <form
+              className="space-y-3"
+              onSubmit={(e) => {
+                e.preventDefault();
+                s.toggle();
+              }}
+            >
+              <input
+                type="text"
+                autoComplete="username"
+                className="hidden"
+                readOnly
+                tabIndex={-1}
+              />
               <Input
                 type="password"
-                autoComplete="current-password"
+                autoComplete="new-password"
                 value={s.password}
                 onChange={(e) => s.setPassword(e.target.value)}
                 placeholder={t("password")}
               />
               <Button
-                type="button"
+                type="submit"
                 disabled={!s.password || s.isSaving || s.isLoading}
-                onClick={s.toggle}
               >
                 {t(s.enabled ? "turnOff" : "turnOn")}
               </Button>
-            </>
+            </form>
           )}
         </>
       )}

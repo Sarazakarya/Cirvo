@@ -31,8 +31,14 @@ const SearchBox = ({ orgId, role, className = "" }: Props) => {
 
       <Input
         type="search"
+        name="dashboard-search"
         value={text}
-        onFocus={() => setOpen(true)}
+        autoComplete="off"
+        readOnly
+        onFocus={(e) => {
+          e.currentTarget.readOnly = false;
+          setOpen(true);
+        }}
         onChange={(e) => {
           setText(e.target.value);
           setOpen(true);
@@ -40,7 +46,6 @@ const SearchBox = ({ orgId, role, className = "" }: Props) => {
         placeholder={t("placeholder")}
         className="h-9 ps-9"
       />
-
       {showList && (
         <ul className="bg-popover absolute top-full z-50 mt-1 w-full rounded-lg border border-border p-1 shadow-md">
           {results.map((item) => (
