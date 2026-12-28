@@ -10,6 +10,7 @@ import Text from "@/shared/components/atoms/Text";
 import { StudentItem } from "../types/StudentType";
 import { dayColorMap, statusBadgeMap } from "../data/utils";
 import StudentAvatar from "./StudentAvatar";
+import { useRouter } from "next/navigation";
 
 interface StudentDetailsPanelProps {
   student:
@@ -28,6 +29,7 @@ const StudentDetailsPanel = ({
   onSendMessage,
 }: StudentDetailsPanelProps) => {
   const t = useTranslations("dashboard.students");
+  const router = useRouter();
 
   if (!student) return null;
 
@@ -182,7 +184,7 @@ const StudentDetailsPanel = ({
         <div className="mt-6 space-y-2.5">
           <Button
             type="button"
-            onClick={() => onOpenReport?.(student)}
+            onClick={() => router.push("/admin/reports")}
             variant="gradient"
             className="w-full"
           >
@@ -192,7 +194,7 @@ const StudentDetailsPanel = ({
           <Button
             type="button"
             variant="outline"
-            onClick={() => onSendMessage?.(student)}
+            onClick={() => router.push("/admin/messages")}
             className="h-10 w-full rounded-xl text-xs font-medium"
           >
             {t("details.sendMessage")}
