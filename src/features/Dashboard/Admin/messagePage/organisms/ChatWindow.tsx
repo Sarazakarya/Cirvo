@@ -5,6 +5,7 @@ import { Message } from "../types/messages";
 import { MessageListSkeleton } from "./MessagesSkeleton";
 
 interface Props {
+  myId: string;
   title: string;
   isChannel: boolean;
   messages: Message[];
@@ -13,6 +14,7 @@ interface Props {
 }
 
 const ChatWindow = ({
+  myId,
   title,
   isChannel,
   messages,
@@ -21,7 +23,11 @@ const ChatWindow = ({
 }: Props) => (
   <div className="flex min-h-0 min-w-0 flex-1 flex-col">
     <ChatHeader title={title} isChannel={isChannel} />
-    {isLoading ? <MessageListSkeleton /> : <MessageList messages={messages} />}
+    {isLoading ? (
+      <MessageListSkeleton />
+    ) : (
+      <MessageList messages={messages} myId={myId} />
+    )}
     <MessageInput onSend={onSend} />
   </div>
 );

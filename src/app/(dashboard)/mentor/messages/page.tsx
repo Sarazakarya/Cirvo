@@ -8,6 +8,9 @@ export const metadata = getSeoMetadata({
 
 export default async function AdminMessagesPage() {
   const user = await getServerUser();
-  if (!user?.organizationId) return null;
-  return <MessagesTemplate orgId={user.organizationId} />;
+  if (!user?.organizationId || !user.membershipId) return null;
+
+  return (
+    <MessagesTemplate orgId={user.organizationId} myId={user.membershipId} />
+  );
 }

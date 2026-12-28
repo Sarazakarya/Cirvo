@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { getMe } from "../api/getMe";
 
 export type CurrentUser = {
+  id: string;
   name: string;
   role?: string;
 };
@@ -20,7 +21,11 @@ export function useMe() {
         const { data } = await getMe();
 
         if (isMounted) {
-          setUser({ name: data.name, role: data.memberships?.[0]?.role });
+          setUser({
+            id: String(data.id ?? ""),
+            name: data.name,
+            role: data.memberships?.[0]?.role,
+          });
         }
       } catch (err) {
         console.error("GET ME ERROR:", err);

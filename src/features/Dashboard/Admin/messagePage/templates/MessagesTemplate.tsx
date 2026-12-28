@@ -3,7 +3,7 @@ import MessagesView from "../organisms/MessagesView";
 import Title from "@/shared/components/atoms/Title";
 import Text from "@/shared/components/atoms/Text";
 
-const MessagesTemplate = ({ orgId }: { orgId: string }) => {
+const MessagesTemplate = ({ orgId, myId }: { orgId: string; myId: string }) => {
   const t = useTranslations("dashboard.messages");
 
   return (
@@ -16,7 +16,7 @@ const MessagesTemplate = ({ orgId }: { orgId: string }) => {
         <Text className="ds-text-sm ds-text-secondary">{t("subtitle")}</Text>
       </div>
 
-      <MessagesView orgId={orgId} />
+      <MessagesView orgId={orgId} myId={myId} />
     </div>
   );
 };

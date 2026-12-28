@@ -2,6 +2,7 @@ export const USER_COOKIE = "cirvo-user";
 
 export type ServerUser = {
   id: string;
+  membershipId?: string;
   isPlatformAdmin: boolean;
   organizationId?: string;
   organizations: { id: string; name: string; role: string }[];
@@ -13,6 +14,7 @@ export type ServerUser = {
 };
 
 type Membership = {
+  id: string;
   role: string;
   status: string;
   organization: { id: string; name: string; timezone?: string };
@@ -49,6 +51,7 @@ export async function fetchUser(
 
   return {
     id: data.id,
+    membershipId: current?.id,
     isPlatformAdmin: Boolean(data.is_platform_admin),
     organizationId: current?.organization.id,
     organizations: active.map((m) => ({

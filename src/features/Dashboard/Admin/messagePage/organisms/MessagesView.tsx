@@ -11,7 +11,7 @@ import {
 } from "../hooks/useMessages";
 import Panel from "../../AdminHome/atoms/Panel";
 
-const MessagesView = ({ orgId }: { orgId: string }) => {
+const MessagesView = ({ orgId, myId }: { orgId: string; myId: string }) => {
   const [selectedId, setSelectedId] = useState<string>();
 
   const conversations = useConversations(orgId);
@@ -32,6 +32,7 @@ const MessagesView = ({ orgId }: { orgId: string }) => {
       />
 
       <ChatWindow
+        myId={myId}
         title={active?.other?.name ?? active?.name ?? ""}
         isChannel={!!active && active.kind !== "direct"}
         messages={messages.data?.data ?? []}
