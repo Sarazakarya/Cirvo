@@ -18,7 +18,7 @@ const MentorGreeting = ({ name, sessions, students }: Props) => {
         {tg(getGreetingKey(new Date().getHours()), { name })}
       </Title>
       <Text size="sm" variant="secondary">
-        {sessions} {students}
+        {tg("subtitle", { sessions, students })}
       </Text>
     </div>
   );

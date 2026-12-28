@@ -953,7 +953,8 @@
       "greeting": {
         "morning": "صباح الخير، {name}",
         "afternoon": "طاب يومك، {name}",
-        "evening": "مساء الخير، {name}"
+        "evening": "مساء الخير، {name}",
+        "subtitle": "لديك {sessions} جلسات و{students} طلاب."
       },
       "subtitle": "{date} · يُتوقع حضور {count} عضوًا اليوم",
       "teams": {
