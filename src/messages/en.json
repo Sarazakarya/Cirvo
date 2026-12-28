@@ -1496,13 +1496,18 @@
       },
       "actions": {
         "label": "Actions",
-        "mentor": "Make mentor",
-        "student": "Make student",
-        "suspended": "Suspend",
-        "active": "Reactivate",
+        "role": "Role",
+        "status": "Status",
+        "mentor": "Mentor",
+        "student": "Student",
+        "active": "Active",
+        "suspended": "Suspended",
         "signOut": "Sign out everywhere",
+        "cancel": "Cancel",
+        "save": "Save",
         "success": "Done.",
-        "error": "Could not update the member."
+        "error": "Could not update the member.",
+        "edit": "Edit member"
       },
       "add": {
         "button": "Add member",
