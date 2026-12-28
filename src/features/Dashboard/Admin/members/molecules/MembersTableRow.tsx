@@ -61,7 +61,7 @@ export default function MembersTableRow({ member, onResend }: Props) {
         <MemberStatus status={member.status} />
       </td>
 
-      <td className="px-5 py-4 text-end">
+      <td className="px-5 py-4 text-start">
         {member.status === "pending" ? (
           <Button
             variant="ghost"
