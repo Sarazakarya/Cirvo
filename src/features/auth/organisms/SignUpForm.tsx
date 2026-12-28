@@ -1,24 +1,27 @@
 "use client";
+
 import Link from "next/link";
-import { ArrowLeft } from "@/assets/icons/icons";
 import { useTranslations } from "next-intl";
+import { ArrowLeft } from "@/assets/icons/icons";
 import { Button } from "@/components/ui/button";
-import useSignUpForm from "../hooks/useSignUpForm";
 import Title from "@/shared/components/atoms/Title";
+import Text from "@/shared/components/atoms/Text";
+
 import AuthTextField from "../molecules/AuthTextField";
 import PasswordField from "../molecules/PasswordField";
-import Text from "@/shared/components/atoms/Text";
+import { PhoneField } from "../molecules/PhoneField";
+import useSignUpForm from "../hooks/useSignUpForm";
 
 const SignUpForm = () => {
   const t = useTranslations("auth.register");
 
-  const { register, handleSubmit, errors, isSubmitting, onSubmit } =
+  const { register, control, handleSubmit, errors, isSubmitting, onSubmit } =
     useSignUpForm();
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="w-full  space-y-5"
+      className="w-full space-y-5"
       noValidate
     >
       <Link
@@ -33,13 +36,11 @@ const SignUpForm = () => {
         <Title size="3xl" variant="primary" as="h1">
           {t("title")}
         </Title>
-
         <Text size="xs" variant="secondary">
           {t("description")}
         </Text>
       </div>
 
-      {/* Company Name */}
       <AuthTextField
         id="companyName"
         label={t("companyName")}
@@ -48,7 +49,6 @@ const SignUpForm = () => {
         error={errors.companyName?.message}
       />
 
-      {/* Full Name */}
       <AuthTextField
         id="fullName"
         label={t("fullName")}
@@ -57,14 +57,7 @@ const SignUpForm = () => {
         error={errors.fullName?.message}
       />
 
-      <AuthTextField
-        id="phone"
-        label={t("phone")}
-        placeholder={t("phonePlaceholder")}
-        type="tel"
-        registration={register("phone")}
-        error={errors.phone?.message}
-      />
+      <PhoneField control={control} error={errors.phone?.message} />
 
       <PasswordField
         id="password"
@@ -99,7 +92,6 @@ const SignUpForm = () => {
             className="mt-1 size-4 shrink-0 accent-violet-600"
             {...register("acceptTerms")}
           />
-
           <label
             htmlFor="acceptTerms"
             className="text-sm leading-6 text-slate-600"
@@ -129,7 +121,7 @@ const SignUpForm = () => {
       <Button
         type="submit"
         variant="gradient"
-        className="h-11 w-full rounded-lg cursor-pointer"
+        className="h-11 w-full cursor-pointer rounded-lg"
         disabled={isSubmitting}
       >
         {isSubmitting ? t("submitting") : t("submit")}
