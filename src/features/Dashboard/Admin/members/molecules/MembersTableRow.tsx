@@ -1,26 +1,27 @@
 import { Button } from "@/components/ui/button";
-import { MoreHorizontal, RefreshCw } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import MemberRoleBadge from "../atoms/MemberRoleBadge";
 import MemberStatus from "../atoms/MemberStatus";
 import { Member } from "../types/member";
 import Text from "@/shared/components/atoms/Text";
 import MemberAvatar from "../../Reports/atoms/MemberAvatar";
+import MemberActions from "./MemberActions";
 
 interface Props {
   member: Member;
   onResend: (id: string) => void;
 }
 
+const availabilityColors = {
+  online: "bg-green-500",
+  offline: "bg-gray-400",
+  busy: "bg-orange-500",
+  inMeeting: "bg-purple-500",
+};
+
 export default function MembersTableRow({ member, onResend }: Props) {
   const t = useTranslations("dashboard.members");
-
-  const availabilityColors = {
-    online: "bg-green-500",
-    offline: "bg-gray-400",
-    busy: "bg-orange-500",
-    inMeeting: "bg-purple-500",
-  };
 
   return (
     <tr className="border-b border-gray-100 transition-colors hover:bg-gray-50/70">
@@ -72,9 +73,7 @@ export default function MembersTableRow({ member, onResend }: Props) {
             {t("resendInvite")}
           </Button>
         ) : (
-          <Button variant="ghost" size="icon" className="size-9">
-            <MoreHorizontal className="size-4" />
-          </Button>
+          <MemberActions member={member} />
         )}
       </td>
     </tr>

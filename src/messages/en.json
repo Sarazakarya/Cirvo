@@ -1494,6 +1494,16 @@
         "status": "Status",
         "actions": "Actions"
       },
+      "actions": {
+        "label": "Actions",
+        "mentor": "Make mentor",
+        "student": "Make student",
+        "suspended": "Suspend",
+        "active": "Reactivate",
+        "signOut": "Sign out everywhere",
+        "success": "Done.",
+        "error": "Could not update the member."
+      },
       "add": {
         "button": "Add member",
         "title": "Add member",
