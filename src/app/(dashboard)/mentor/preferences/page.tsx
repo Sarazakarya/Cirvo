@@ -1,14 +1,15 @@
 import { getSeoMetadata } from "@/core/seo/getSeoMetadata";
-import PreferencesTemplate from "@/features/Dashboard/Admin/preferences/templates/PreferencesTemplate";
+import MentorPreferencesTemplate from "@/features/Dashboard/Mentor/preferences/templates/MentorPreferencesTemplate";
+
 import { getServerUser } from "@/services/session";
 
 export const metadata = getSeoMetadata({
-  title: "preferences · Cirvo",
+  title: "Preferences · Cirvo",
 });
 
-export default async function AdminpreferencesPage() {
+export default async function MentorPreferencesPage() {
   const user = await getServerUser();
-  if (!user?.organizationId) return null;
+  if (!user?.organizationId || user.role !== "mentor") return null;
 
-  return <PreferencesTemplate orgId={user.organizationId} />;
+  return <MentorPreferencesTemplate orgId={user.organizationId} />;
 }
