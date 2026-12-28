@@ -1,4 +1,3 @@
-
 export type CohortFilter = string;
 
 export type StudentStatus =
@@ -6,6 +5,12 @@ export type StudentStatus =
   | "below_min"
   | "watching"
   | "under_review";
+
+export type ApiMemberStatus =
+  | "invited"
+  | "active"
+  | "suspended"
+  | "deactivated";
 
 export type AttendanceDayStatus = "on_time" | "late" | "absent" | "none";
 
@@ -32,7 +37,7 @@ export interface StudentItem {
 export type ApiStudent = {
   id: string;
   role: "admin" | "mentor" | "student";
-  status: "invited" | "active" | "suspended" | "deactivated";
+  status: ApiMemberStatus;
   user: {
     id: string;
     name: string;
@@ -45,12 +50,16 @@ export type ApiStudent = {
       hair_color?: string | null;
     } | null;
   };
-  teams?: {
+  teams: {
     id: string;
     name: string;
   }[];
-  mentors?: unknown;
+  mentors: {
+    id: string;
+    name: string;
+  }[];
   last_seen_at: string | null;
+  sessions_revoked_at?: string | null;
   created_at: string;
 };
 
@@ -62,4 +71,35 @@ export type Summary = {
   late: number;
   connected_seconds: number;
   attendance_rate: number | null;
+};
+
+export type AttendanceRecord = {
+  scheduled_session_id: string;
+  attendance_session_id: string;
+  membership: {
+    id: string;
+    name: string;
+    role: "student" | "mentor" | "admin";
+    phone: string;
+  };
+  schedule_name: string;
+  local_date: string;
+  starts_at: string;
+  ends_at: string;
+  timezone: string;
+  status: "on_time" | "late" | "absent" | "partial" | "excused";
+  counted_late_seconds: number | null;
+  raw_late_seconds: number | null;
+  connected_seconds: number;
+  disconnected_seconds: number;
+  break_seconds: number;
+  idle_seconds: number;
+  audio_seconds: number;
+  video_seconds: number;
+  early_leave_seconds: number;
+  disconnect_count: number;
+  first_join_at: string | null;
+  last_leave_at: string | null;
+  finalized: boolean;
+  corrected: boolean;
 };

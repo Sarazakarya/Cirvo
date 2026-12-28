@@ -6,8 +6,8 @@ const AccessLinksSkeleton = () => (
   <div className="space-y-5" aria-busy="true">
     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
       <div className="space-y-2">
-        <Skeleton className="h-7 w-44" />
-        <Skeleton className="h-4 w-72 max-w-full" />
+        <Skeleton className="h-7 w-44 bg-white" />
+        <Skeleton className="h-4 w-72 max-w-full bg-white" />
       </div>
       <Skeleton className="h-10 w-36 rounded-lg" />
     </div>

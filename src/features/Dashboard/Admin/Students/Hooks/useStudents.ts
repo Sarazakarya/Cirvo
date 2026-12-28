@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -15,45 +16,6 @@ const getStudentStatus = (rate: number | null): StudentStatus => {
   return rate >= 80 ? "on_track" : "below_min";
 };
 
-const getMentorName = (mentors: unknown): string => {
-  if (typeof mentors === "string") {
-    return mentors.trim() || "—";
-  }
-
-  if (Array.isArray(mentors)) {
-    return (
-      mentors
-        .map((mentor) => {
-          if (typeof mentor === "string") return mentor;
-
-          if (mentor && typeof mentor === "object") {
-            const item = mentor as {
-              name?: string;
-              user?: { name?: string };
-            };
-
-            return item.name ?? item.user?.name ?? "";
-          }
-
-          return "";
-        })
-        .filter(Boolean)
-        .join(", ") || "—"
-    );
-  }
-
-  if (mentors && typeof mentors === "object") {
-    const item = mentors as {
-      name?: string;
-      user?: { name?: string };
-    };
-
-    return item.name ?? item.user?.name ?? "—";
-  }
-
-  return "—";
-};
-
 const useStudents = (orgId: string) => {
   const locale = useLocale();
 
@@ -66,69 +28,81 @@ const useStudents = (orgId: string) => {
   const week = useGetStudentsSummary(orgId, "week");
 
   const summaries = month.data?.data ?? [];
+  const weeklySummaries = week.data?.data ?? [];
 
-  const getStudentRecords = (member: ApiStudent) => {
-    const ids = [member.id, member.user.id].map(String);
-
-    return summaries.filter((record) =>
-      ids.includes(String(record.membership.id)),
+  const getStudentRecords = (member: ApiStudent) =>
+    summaries.filter(
+      (record) => record.membership.id === member.id,
     );
-  };
 
-  const date = (value: string | null) =>
+  const formatDate = (value: string | null) =>
     value ? new Date(value).toLocaleDateString(locale) : "—";
 
-  const students: StudentItem[] = (members.data?.data ?? []).map((member) => {
-    const records = getStudentRecords(member);
+  const students: StudentItem[] = (members.data?.data ?? []).map(
+    (member) => {
+      const records = getStudentRecords(member);
 
-    const rated = records.filter((record) => record.attendance_rate !== null);
+      const rated = records.filter(
+        (record) => record.attendance_rate !== null,
+      );
 
-    const expected = rated.reduce(
-      (total, record) => total + record.expected,
-      0,
-    );
+      const expected = rated.reduce(
+        (total, record) => total + record.expected,
+        0,
+      );
 
-    const rate =
-      expected > 0
-        ? Math.round(
-            rated.reduce(
-              (total, record) =>
-                total + (record.attendance_rate ?? 0) * record.expected,
-              0,
-            ) / expected,
-          )
-        : rated.length > 0
+      const rate =
+        expected > 0
           ? Math.round(
               rated.reduce(
-                (total, record) => total + (record.attendance_rate ?? 0),
+                (total, record) =>
+                  total +
+                  (record.attendance_rate ?? 0) * record.expected,
                 0,
-              ) / rated.length,
+              ) / expected,
             )
-          : null;
+          : rated.length > 0
+            ? Math.round(
+                rated.reduce(
+                  (total, record) =>
+                    total + (record.attendance_rate ?? 0),
+                  0,
+                ) / rated.length,
+              )
+            : null;
 
-    return {
-      id: member.id,
-      name: member.user.name,
-      phone: member.user.phone,
-      initials: member.user.name.trim().slice(0, 2).toUpperCase(),
-      avatarBg: "bg-primary",
-      cohort: member.teams?.[0]?.name ?? "—",
-      mentor: getMentorName(member.mentors),
-      joinedDate: date(member.created_at),
-      lastSeen: date(member.last_seen_at),
-      attendanceRate: rate ?? 0,
-      hasRate: rate !== null,
-      connectedHours: Math.round(
-        records.reduce((total, record) => total + record.connected_seconds, 0) /
-          3600,
-      ),
-      lateCount: records.reduce((total, record) => total + record.late, 0),
-      avatarFace: member.user.avatar?.face,
-      avatarColor: member.user.avatar?.color,
-      status: getStudentStatus(rate),
-      last4Weeks: [],
-    };
-  });
+      return {
+        id: member.id,
+        name: member.user.name,
+        phone: member.user.phone,
+        initials: member.user.name.trim().slice(0, 2).toUpperCase(),
+        avatarBg: "bg-primary",
+        cohort:
+          member.teams?.map((team) => team.name).join(", ") || "—",
+        mentor:
+          member.mentors?.map((mentor) => mentor.name).join(", ") ||
+          "—",
+        joinedDate: formatDate(member.created_at),
+        lastSeen: formatDate(member.last_seen_at),
+        attendanceRate: rate ?? 0,
+        hasRate: rate !== null,
+        connectedHours: Math.round(
+          records.reduce(
+            (total, record) => total + record.connected_seconds,
+            0,
+          ) / 3600,
+        ),
+        lateCount: records.reduce(
+          (total, record) => total + record.late,
+          0,
+        ),
+        avatarFace: member.user.avatar?.face,
+        avatarColor: member.user.avatar?.color,
+        status: getStudentStatus(rate),
+        last4Weeks: [],
+      };
+    },
+  );
 
   const teams = [
     ...new Set(
@@ -142,14 +116,17 @@ const useStudents = (orgId: string) => {
 
   const filteredStudents = students.filter(
     (student) =>
-      (selectedCohort === "all" || student.cohort === selectedCohort) &&
+      (selectedCohort === "all" ||
+        student.cohort.split(", ").includes(selectedCohort)) &&
       [student.name, student.mentor, student.phone].some((value) =>
         value.toLowerCase().includes(search),
       ),
   );
 
   const selectedStudent =
-    filteredStudents.find((student) => student.id === selectedStudentId) ??
+    filteredStudents.find(
+      (student) => student.id === selectedStudentId,
+    ) ??
     filteredStudents[0] ??
     null;
 
@@ -166,7 +143,7 @@ const useStudents = (orgId: string) => {
 
   const studentIds = new Set(students.map((student) => student.id));
 
-  const lateThisWeek = (week.data?.data ?? [])
+  const lateThisWeek = weeklySummaries
     .filter((record) => studentIds.has(record.membership.id))
     .reduce((total, record) => total + record.late, 0);
 
@@ -209,7 +186,11 @@ const useStudents = (orgId: string) => {
     isPending: members.isPending || month.isPending || week.isPending,
     isError: members.isError || month.isError || week.isError,
     refetch: () =>
-      Promise.all([members.refetch(), month.refetch(), week.refetch()]),
+      Promise.all([
+        members.refetch(),
+        month.refetch(),
+        week.refetch(),
+      ]),
     teams,
     totalStudents: students.length,
     lateThisWeek,

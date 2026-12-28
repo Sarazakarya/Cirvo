@@ -1,4 +1,6 @@
 "use client";
+
+import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocale } from "next-intl";
 import { useAlert } from "@/shared/hooks/useAlert";
@@ -31,6 +33,8 @@ export const useAccessLinks = (orgId: string) => {
   const locale = useLocale();
   const { showAlert } = useAlert();
   const queryClient = useQueryClient();
+
+  const [generatedLink, setGeneratedLink] = useState<string | null>(null);
 
   const refresh = () =>
     queryClient.invalidateQueries({
@@ -91,18 +95,18 @@ export const useAccessLinks = (orgId: string) => {
     options: {
       onSuccess: async (res) => {
         await refresh();
+
         const token = res.data.token ?? res.meta?.token;
+
         const url =
           res.data.url ??
           res.meta?.url ??
           (token ? `${window.location.origin}/links/${token}` : null);
 
         if (url) {
-          window.prompt(
-            "Copy the access link. It will not be shown again.",
-            url,
-          );
+          setGeneratedLink(url);
         } else {
+          showAlert("error", "Access link URL was not returned");
           console.log("Access link response:", res);
         }
       },
@@ -125,13 +129,26 @@ export const useAccessLinks = (orgId: string) => {
     },
   });
 
+  const createLink = (
+    values: CreateAccessLinkValues,
+    onSuccess?: () => void,
+  ) => {
+    create.mutate(values, {
+      onSuccess: () => {
+        onSuccess?.();
+      },
+    });
+  };
+
   return {
     links,
     rooms: rooms.data ?? [],
+    generatedLink,
+
+    closeGeneratedLink: () => setGeneratedLink(null),
 
     isPending: query.isPending || rooms.isPending,
     isError: query.isError || rooms.isError,
-
     refetch: query.refetch,
 
     stats: {
@@ -144,7 +161,7 @@ export const useAccessLinks = (orgId: string) => {
       revoked: links.filter((link) => link.status === "revoked").length,
     },
 
-    createLink: (values: CreateAccessLinkValues) => create.mutate(values),
+    createLink,
 
     revokeLink: (id: string) => revoke.mutate(id),
 

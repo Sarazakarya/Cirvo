@@ -1739,6 +1739,21 @@
         "guests": "Guests this month",
         "revoked": "Revoked links"
       },
+      "create": "Create link",
+      "createdDialog": {
+        "title": "Access link created",
+        "description": "Your access link is ready. Copy it and share it with others.",
+        "copy": "Copy link",
+        "copied": "Copied successfully",
+        "close": "Close"
+      },
+      "expiration": {
+        "never": "Never",
+        "15minutes": "15 minutes",
+        "1day": "1 day",
+        "7days": "7 days"
+      },
+
       "columns": {
         "link": "Link",
         "type": "Type",
@@ -1782,7 +1797,8 @@
         "typePlaceholder": "Select link type",
         "expiration": "Expiration",
         "cancel": "Cancel",
-        "submit": "Create link"
+        "submit": "Create link",
+        "creating": "Creating..."
       }
     },
     "students": {
