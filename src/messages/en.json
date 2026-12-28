@@ -1494,6 +1494,20 @@
         "status": "Status",
         "actions": "Actions"
       },
+      "add": {
+        "button": "Add member",
+        "title": "Add member",
+        "description": "The member gets an SMS invitation on this number.",
+        "name": "Name",
+        "phone": "Phone number",
+        "role": "Role",
+        "student": "Student",
+        "mentor": "Mentor",
+        "cancel": "Cancel",
+        "submit": "Add",
+        "success": "Member added.",
+        "error": "Could not add the member."
+      },
       "filters": {
         "team": "Filter by team",
         "role": "Filter by role",
