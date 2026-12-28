@@ -483,9 +483,9 @@
     },
     "resetPassword": {
       "title": "Reset Password",
-      "description": "Enter the 4-digit code sent to your phone and create a new password.",
+      "description": "Enter the 6-digit code sent to your phone and create a new password.",
       "code": "4-Digit Code",
-      "codeInvalid": "Please enter a valid 4-digit code",
+      "codeInvalid": "Please enter a valid 6-digit code",
       "newPassword": "New Password",
       "newPasswordPlaceholder": "Enter your new password",
       "confirmPassword": "Confirm New Password",
