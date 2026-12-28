@@ -2,7 +2,8 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Card, CardContent } from "@/components/ui/card";
-import type { Chat } from "../api/studentHome";
+import { Chat } from "../types/StudentHomeType";
+
 
 const FromMentorCard = ({ chat }: { chat?: Chat }) => {
   const t = useTranslations("dashboard.studentHome.fromMentor");

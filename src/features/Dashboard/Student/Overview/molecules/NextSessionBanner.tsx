@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import Title from "@/shared/components/atoms/Title";
 import Text from "@/shared/components/atoms/Text";
-import type { Session } from "../api/studentHome";
+import { Session } from "../types/StudentHomeType";
 
 interface NextSessionBannerProps {
   session?: Session;

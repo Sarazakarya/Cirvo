@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Video } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Card, CardContent } from "@/components/ui/card";
-import type { Rec } from "../api/studentHome";
+import { Rec } from "../types/StudentHomeType";
 
 const NewRecordingsCard = ({ recordings }: { recordings: Rec[] }) => {
   const t = useTranslations("dashboard.studentHome.newRecordings");
