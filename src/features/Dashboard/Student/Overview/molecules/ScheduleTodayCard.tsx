@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { Card, CardContent } from "@/components/ui/card";
-import type { Session } from "../api/studentHome";
+import { Session } from "../types/StudentHomeType";
+
 
 const ScheduleTodayCard = ({ sessions }: { sessions: Session[] }) => {
   const t = useTranslations("dashboard.studentHome.scheduleToday");
