@@ -109,7 +109,9 @@ const StudentsTable = ({
                           "h-full rounded-full",
                           getBarColor(student.attendanceRate),
                         )}
-                        style={{ width: `${student.attendanceRate}%` }}
+                        style={{
+                          width: `${student.attendanceRate}%`,
+                        }}
                       />
                     </div>
                   </div>
@@ -133,7 +135,7 @@ const StudentsTable = ({
                     )}
                   >
                     <span className="size-1.5 rounded-full bg-current" />
-                    {student.status}
+                    {t(`status.${student.status}`)}
                   </span>
                 </TableCell>
               </TableRow>

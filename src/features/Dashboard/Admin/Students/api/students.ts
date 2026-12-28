@@ -7,9 +7,16 @@ export const getStudents = (orgId: string) =>
     role: "student",
   });
 
-export const getSummary = (orgId: string, period: "week" | "month") =>
-  apiClient.get<{ data: Summary[] }>(`/orgs/${orgId}/attendance/summary`, {
-    period,
-    from: toYMD(addDays(new Date(), period === "week" ? -6 : -29)),
-    to: toYMD(new Date()),
-  });
+export const getSummary = (orgId: string, period: "week" | "month") => {
+  const today = new Date();
+  const from = addDays(today, period === "week" ? -6 : -29);
+
+  return apiClient.get<{ data: Summary[] }>(
+    `/orgs/${orgId}/attendance/summary`,
+    {
+      period,
+      from: toYMD(from),
+      to: toYMD(today),
+    },
+  );
+};

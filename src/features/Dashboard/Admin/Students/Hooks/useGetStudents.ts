@@ -8,7 +8,7 @@ const useGetStudents = (orgId: string) =>
     queryKey: ["students", orgId],
     queryFn: () => getStudents(orgId),
     options: {
-      enabled: !!orgId,
+      enabled: Boolean(orgId),
     },
   });
 

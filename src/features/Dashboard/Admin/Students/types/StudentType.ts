@@ -1,4 +1,4 @@
-export type CohortFilter = "all" | "Frontend" | "Backend" | "UI/UX";
+export type CohortFilter = string;
 
 export type StudentStatus =
   | "on_track"
@@ -14,9 +14,10 @@ export interface StudentItem {
   initials: string;
   avatarBg: string;
   phone: string;
-  cohort: Exclude<CohortFilter, "all">;
+  cohort: string;
   mentor: string;
   attendanceRate: number;
+  hasRate: boolean;
   lateCount: number;
   connectedHours: number;
   status: StudentStatus;
@@ -29,20 +30,33 @@ export interface StudentItem {
 
 export type ApiStudent = {
   id: string;
-  status: string;
+  role: "admin" | "mentor" | "student";
+  status: "invited" | "active" | "suspended" | "deactivated";
   user: {
+    id: string;
     name: string;
     phone: string;
-    avatar?: { color?: string | null; face?: string | null } | null;
+    avatar?: {
+      color?: string | null;
+      face?: string | null;
+      skin?: string | null;
+      hair?: string | null;
+      hair_color?: string | null;
+    } | null;
   };
-  teams?: { id: string; name: string }[];
-  mentors?: unknown;
+  teams?: {
+    id: string;
+    name: string;
+  }[];
+  mentors?: string | null;
   last_seen_at: string | null;
   created_at: string;
 };
 
 export type Summary = {
-  membership: { id: string };
+  membership: {
+    id: string;
+  };
   expected: number;
   late: number;
   connected_seconds: number;
